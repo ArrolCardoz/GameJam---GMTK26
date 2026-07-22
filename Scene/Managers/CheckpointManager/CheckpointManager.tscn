@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ccc35w22wuerg"]
+
+[ext_resource type="Script" uid="uid://dtvlap5bf5n3h" path="res://Scene/Managers/CheckpointManager/checkpointManager.gd" id="1_7xtxc"]
+
+[node name="CheckpointManager" type="Node" unique_id=961926608]
+script = ExtResource("1_7xtxc")
+
+[node name="Timer" type="Timer" parent="." unique_id=397391112]
+unique_name_in_owner = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

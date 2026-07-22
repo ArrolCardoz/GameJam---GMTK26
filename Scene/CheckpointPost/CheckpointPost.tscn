@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b830iblllo7em"]
+
+[ext_resource type="Script" uid="uid://143qnnn5wn8i" path="res://Scene/CheckpointPost/checkpointPost.gd" id="1_qiyhd"]
+[ext_resource type="Texture2D" uid="uid://cr7qvigrvb5fy" path="res://Assets/CheckpointPost_ph/Fences.png" id="2_oihx5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qiyhd"]
+size = Vector2(14, 20)
+
+[node name="CheckpointPost" type="Node2D" unique_id=228629831]
+script = ExtResource("1_qiyhd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1140498792]
+y_sort_enabled = true
+position = Vector2(0, -4)
+texture = ExtResource("2_oihx5")
+hframes = 4
+vframes = 4
+frame = 12
+
+[node name="CollisionShape2D" type="Area2D" parent="." unique_id=97235371]
+position = Vector2(0, -13.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionShape2D" unique_id=1922125759]
+position = Vector2(0, 3.5)
+shape = SubResource("RectangleShape2D_qiyhd")
+
+[node name="Marker" type="Marker2D" parent="." unique_id=1381250269]
+unique_name_in_owner = true

@@ -9,9 +9,11 @@
 script = ExtResource("1_s60e6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=394190693]
+position = Vector2(0, -8)
 texture = ExtResource("1_dsw18")
 hframes = 4
 vframes = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=654058848]
+position = Vector2(0, -8)
 shape = SubResource("CircleShape2D_p7e0v")
