@@ -15,3 +15,7 @@ func emit_update_wait_time(time_left: float)->void:
 signal modify_wait_time(time_left: float)
 func emit_modify_wait_time(time_left: float)->void:
 	modify_wait_time.emit(time_left)
+
+signal player_entered_checkpoint(id:int)
+func emit_player_entered_checkpoint(id:int)->void:
+	player_entered_checkpoint.emit(id)

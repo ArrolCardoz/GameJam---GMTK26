@@ -26,3 +26,5 @@ shape = SubResource("RectangleShape2D_qiyhd")
 
 [node name="Marker" type="Marker2D" parent="." unique_id=1381250269]
 unique_name_in_owner = true
+
+[connection signal="body_entered" from="CollisionShape2D" to="." method="_on_collision_shape_2d_body_entered"]

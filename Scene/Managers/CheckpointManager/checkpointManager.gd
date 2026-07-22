@@ -17,10 +17,11 @@ func _ready() -> void:
 	timer.wait_time=max_countdown
 	SignalHub.modify_wait_time.connect(on_modify_wait_time)
 	SignalHub.reset_time.connect(on_reset_wait_time)
+	SignalHub.player_entered_checkpoint.connect(on_player_entered_checkpoint)
 
 
 func sort_checkpoints(a:CheckpointPost,b:CheckpointPost)->bool:
-	if (a.order_id<b.order_id):
+	if (a._order_id<b._order_id):
 		return true
 	return false
 
@@ -40,6 +41,17 @@ func on_modify_wait_time(multiplier: float) -> void:
 	timer.wait_time=temp
 	timer.start()
 	timer.wait_time=max_countdown
+
+func cycle_checkpoint()->void:
+	var temp:CheckpointPost=_checkpoints.front()
+	_checkpoints.pop_front()
+	_checkpoints.push_back(temp)
+
+
+func on_player_entered_checkpoint(entered_id:int)->void:
+	if _checkpoints.front()._order_id==entered_id:
+		SignalHub.emit_reset_time()
+		cycle_checkpoint()
 
 
 func _on_timer_timeout() -> void:
