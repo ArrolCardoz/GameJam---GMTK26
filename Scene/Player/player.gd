@@ -8,7 +8,7 @@ const BASE_SPEED=200
 func _process(_delta: float) -> void:
 	var movement_vector:Vector2=get_movement_vector()
 	movement_vector.normalized()
-	velocity=movement_vector * BASE_SPEED
+	velocity=movement_vector * BASE_SPEED*_speedMultiplyer
 	move_and_slide()
 
 
