@@ -6,15 +6,20 @@ const BASE_SPEED=200
 @export var _speedMultiplyer:float=1.
 
 var _nearest_station:Station
+var _can_move: bool = true
 
 func _process(_delta: float) -> void:
+	if not _can_move:
+		return
 	var movement_vector:Vector2=get_movement_vector()
 	movement_vector.normalized()
 	velocity=movement_vector * BASE_SPEED*_speedMultiplyer
 	move_and_slide()
 
 func _input(event: InputEvent) -> void:
-	if(event.is_action_pressed("1")):
+	if not _can_move:
+		return
+	elif(event.is_action_pressed("1")):
 		SignalHub.emit_reset_time()
 	elif(event.is_action_pressed("2")):
 		SignalHub.emit_modify_wait_time(1.1)
@@ -27,11 +32,9 @@ func get_movement_vector()->Vector2:
 	return Vector2(x_movement,y_movement)
 
 func set_nearest_station(S:Station)->void:
-	print("STATIION SET")
 	_nearest_station=S
 
 func remove_nearest_station(S:Station)->void:
-	print("STATIION REMOVED")
 	if _nearest_station==S:
 		_nearest_station=null
 

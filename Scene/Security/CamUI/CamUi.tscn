@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cs5n5itsc3jqc"]
+
+[node name="CamUI" type="Node" unique_id=511029748]
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1639294153]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 2
