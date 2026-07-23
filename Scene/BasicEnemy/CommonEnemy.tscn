@@ -7,6 +7,8 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_bpwoo"]
 
 [node name="CommonEnemy" unique_id=1300175808 instance=ExtResource("1_c5kdw")]
+collision_layer = 2
+collision_mask = 0
 motion_mode = 1
 script = ExtResource("2_qgjj3")
 
@@ -17,6 +19,8 @@ hframes = 4
 vframes = 4
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=1537364378]
+light_mask = 0
+visibility_layer = 2
 shape = SubResource("CircleShape2D_bpwoo")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." index="2" unique_id=549659119]

@@ -56,6 +56,10 @@ folder_colors={
 Player=""
 PatrolManager=""
 
+[gui]
+
+theme/custom="uid://bn1duh2t5a7tm"
+
 [input]
 
 move_left={
@@ -138,6 +142,8 @@ Esc={
 
 2d_render/layer_1="Player"
 2d_render/layer_2="NPC"
+2d_physics/layer_1="Player"
+2d_physics/layer_2="NPC"
 
 [physics]
 

@@ -662,3 +662,6 @@ checkpoint_id = 3
 
 [node name="CommonEnemy" parent="Enemies" unique_id=1300175808 instance=ExtResource("10_y7je0")]
 position = Vector2(261, 185)
+
+[node name="CommonEnemy_2" parent="Enemies" unique_id=782217724 instance=ExtResource("10_y7je0")]
+position = Vector2(261, 185)
