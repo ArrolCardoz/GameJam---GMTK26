@@ -10,7 +10,7 @@ func _process(delta: float) -> void:
 	global_position = global_position.lerp(_target_position, 1.0 - exp(-delta / _lerp_duration))
 
 func acquire_target() -> void:
-	if not is_instance_valid(_player_node):
+	if not (_player_node):
 		_player_node = get_tree().get_first_node_in_group(Constants.GROUPS[Enums.GroupID.Player])
 		if not is_instance_valid(_player_node):
 			return
