@@ -27,6 +27,10 @@ func emit_open_cams()->void:
 signal close_cams()
 func emit_close_cams()->void:
 	close_cams.emit()
+
+signal init_cams(A:Array[Camera2D])
+func emit_init_cam(A:Array[Camera2D])->void:
+	init_cams.emit(A)
 #------------------------MiniGame------------------------------------
 signal curr_rect_size(size: Rect2i,pos:Vector2i)
 func emit_curr_rect_size(size: Rect2i,pos:Vector2i)->void:
