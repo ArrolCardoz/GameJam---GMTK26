@@ -7,6 +7,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_bpwoo"]
 
 [node name="CommonEnemy" unique_id=1300175808 instance=ExtResource("1_c5kdw")]
+motion_mode = 1
 script = ExtResource("2_qgjj3")
 
 [node name="Sprite2D" parent="." index="0" unique_id=1254400962]
@@ -19,6 +20,9 @@ vframes = 4
 shape = SubResource("CircleShape2D_bpwoo")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." index="2" unique_id=549659119]
+unique_name_in_owner = true
+path_desired_distance = 3.0
+target_desired_distance = 3.0
 
 [node name="WaitTimer" type="Timer" parent="." index="3" unique_id=1317609260]
 unique_name_in_owner = true

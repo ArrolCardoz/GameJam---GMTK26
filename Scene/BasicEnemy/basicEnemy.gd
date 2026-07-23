@@ -1,2 +1,4 @@
 extends CharacterBody2D
 class_name BasicEnemy
+
+var _current_destination:EnemyCheckpoint

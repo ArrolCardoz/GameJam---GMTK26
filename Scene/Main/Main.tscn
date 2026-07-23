@@ -6,7 +6,10 @@
 [ext_resource type="Script" uid="uid://bxl0hsesjpbe0" path="res://Scene/GameCamera/gameCamera.gd" id="2_jytrb"]
 [ext_resource type="Texture2D" uid="uid://b1r6la6e0ak6v" path="res://Assets/TileSet_ph/Grass.png" id="3_jm03u"]
 [ext_resource type="PackedScene" uid="uid://ccc35w22wuerg" path="res://Scene/Managers/CheckpointManager/CheckpointManager.tscn" id="5_l12wf"]
+[ext_resource type="PackedScene" uid="uid://dym4lxm0e6jjo" path="res://Scene/Managers/PatrolManager/PatrolManager.tscn" id="7_1qe3j"]
 [ext_resource type="PackedScene" uid="uid://b830iblllo7em" path="res://Scene/CheckpointPost/CheckpointPost.tscn" id="7_v7uor"]
+[ext_resource type="PackedScene" uid="uid://qev8fygctcl8" path="res://Scene/EnemyCheckpoint/EnemyCheckpoint.tscn" id="9_vf5fn"]
+[ext_resource type="PackedScene" uid="uid://bd6j5hxdgp0sk" path="res://Scene/BasicEnemy/CommonEnemy.tscn" id="10_y7je0"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_v7uor"]
 vertices = PackedVector2Array(8, -3.234375, 8, 8, -2.6953125, 8, -2.6953125, -3.4140625)
@@ -606,6 +609,7 @@ tile_map_data = PackedByteArray("AABRAC4AAAACAAEAAABRAC0AAAACAAEAAABRACwAAAACAAE
 tile_set = SubResource("TileSet_g4v7s")
 
 [node name="Player" parent="." unique_id=596404860 instance=ExtResource("1_o28sc")]
+position = Vector2(314, 162)
 motion_mode = 1
 
 [node name="GameCamera" type="Camera2D" parent="." unique_id=263679320]
@@ -615,6 +619,10 @@ metadata/_custom_type_script = "uid://bxl0hsesjpbe0"
 
 [node name="CheckpointManager" parent="." unique_id=961926608 node_paths=PackedStringArray("checkpointGroup") instance=ExtResource("5_l12wf")]
 checkpointGroup = NodePath("../CheckpointGroup")
+
+[node name="PatrolManager" parent="." unique_id=874082020 node_paths=PackedStringArray("patrol_points", "enemy_node") instance=ExtResource("7_1qe3j")]
+patrol_points = NodePath("../EnemyCheckPoint")
+enemy_node = NodePath("../Enemies")
 
 [node name="CheckpointGroup" type="Node" parent="." unique_id=1709416239]
 
@@ -634,3 +642,20 @@ position = Vector2(420, 332)
 _order_id = 3
 
 [node name="EnemyCheckPoint" type="Node" parent="." unique_id=606898898]
+
+[node name="EnemyCheckpoint" parent="EnemyCheckPoint" unique_id=805917588 instance=ExtResource("9_vf5fn")]
+position = Vector2(400, 208)
+
+[node name="EnemyCheckpoint_2" parent="EnemyCheckPoint" unique_id=1014558694 instance=ExtResource("9_vf5fn")]
+position = Vector2(569, 209)
+
+[node name="EnemyCheckpoint_3" parent="EnemyCheckPoint" unique_id=1087311948 instance=ExtResource("9_vf5fn")]
+position = Vector2(568, 328)
+
+[node name="EnemyCheckpoint_4" parent="EnemyCheckPoint" unique_id=217840049 instance=ExtResource("9_vf5fn")]
+position = Vector2(395, 330)
+
+[node name="Enemies" type="Node" parent="." unique_id=383216723]
+
+[node name="CommonEnemy" parent="Enemies" unique_id=1300175808 instance=ExtResource("10_y7je0")]
+position = Vector2(261, 185)

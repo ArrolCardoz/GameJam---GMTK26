@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 SignalHub="*uid://btjp2jajuvfk8"
+Constants="*uid://bhev3unyoi0eb"
+Enums="*uid://b3db1hca7nhf3"
 
 [debug]
 
