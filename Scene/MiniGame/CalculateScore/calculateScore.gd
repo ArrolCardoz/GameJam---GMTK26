@@ -1,0 +1,71 @@
+extends Node
+class_name CalculateScore
+
+
+var _grid: Array[int] = []
+var _visited: Array[int] = []
+var _width: int = 0
+var _height: int = 0
+
+
+func initialize_grid(tiles: TileMapLayer) -> void:
+	var used_rect:Rect2i = tiles.get_used_rect()
+	var rect_pos:Vector2i= used_rect.position
+	_width = used_rect.size.x+2
+	_height = used_rect.size.y+2
+	_grid.resize(_width * _height)
+	_visited.resize(_width * _height)
+	_grid.fill(0)
+	_visited.fill(0)
+	for y:int in range(_height):
+		for x:int in range(_width):
+			set_cell_value(x,y,rect_pos,tiles)
+	bfs()
+	debug_print_grid()
+
+
+func _get_index(x: int, y: int) -> int:
+	return x + (y * _width)
+
+func set_cell_value(x: int, y: int,rect_pos:Vector2i,tiles: TileMapLayer) -> void:
+		var cur_x:int=x-1+rect_pos.x
+		var cur_y:int=y-1+rect_pos.y
+		var tiledata:TileData= tiles.get_cell_tile_data(Vector2i(cur_x,cur_y))
+		if(!tiledata):_grid[_get_index(x,y)]=0
+		else: _grid[_get_index(x,y)]=tiledata.get_custom_data("tile_type")
+
+func debug_print_grid() -> void:
+	print("--- Current Grid State ---")
+	for y:int in range(_height):
+		var row_string: String = ""
+		for x:int in range(_width):
+			var value:int = _grid[_get_index(x, y)]
+			row_string += str(value) + " "
+		print(row_string)
+	print("--------------------------")
+
+func bfs()->void:
+	var qx:Array
+	var qy:Array
+	var dx:Array=[1,-1,0,0]
+	var dy:Array=[0,0,1,-1]
+	qx.push_back(0)
+	qy.push_back(0)
+	while(!qx.is_empty()):
+		var x:int=qx.front()
+		var y:int=qy.front()
+		var idx:int = _get_index(x,y)
+		_grid[idx]=9
+		_visited[_get_index(x,y)]=1
+		qx.pop_front()
+		qy.pop_front()
+		for i:int in range(4):
+			var neighbor_x: int = x + dx[i]
+			var neighbor_y: int = y + dy[i]
+			idx = _get_index(neighbor_x,neighbor_y)
+			#print(neighbor_x,' ',neighbor_y,' ',idx)
+			if neighbor_x >= 0 and neighbor_x < _width and neighbor_y >= 0 and neighbor_y < _height and idx>=0 and !_visited[idx] and _grid[idx]==0:
+				#print("Pass")
+				_visited[idx]=1
+				qx.push_back(neighbor_x)
+				qy.push_back(neighbor_y)

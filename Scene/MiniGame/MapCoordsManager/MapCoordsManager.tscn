@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bbcuop4h2akpm"]
+
+[ext_resource type="Script" uid="uid://dqq0rdfiuyvyj" path="res://Scenes/MapCoordsManager/mapCoordsManager.gd" id="1_iirax"]
+
+[node name="MapCoordsManager" type="Node" unique_id=1164404468]
+script = ExtResource("1_iirax")

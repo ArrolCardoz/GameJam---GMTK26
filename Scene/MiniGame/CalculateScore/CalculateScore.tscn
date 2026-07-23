@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cxwkohlo68vwr"]
+
+[ext_resource type="Script" uid="uid://dyxesfegjotwi" path="res://Scene/MiniGame/CalculateScore/calculateScore.gd" id="1_kgjtj"]
+
+[node name="CalculateScore" type="Node" unique_id=1831068570]
+script = ExtResource("1_kgjtj")

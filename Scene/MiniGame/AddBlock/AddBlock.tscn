@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dxju123p3rivx"]
+
+[ext_resource type="Script" uid="uid://6kk1l3e4jlqu" path="res://Scenes/AddBlock/addBlock.gd" id="1_ytp7b"]
+
+[node name="AddBlock" type="Node2D" unique_id=1944159377]
+script = ExtResource("1_ytp7b")

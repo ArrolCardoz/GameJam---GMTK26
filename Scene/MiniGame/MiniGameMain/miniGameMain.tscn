@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://cg1oqc72cnnqb"]
+
+[ext_resource type="Script" uid="uid://cre7h5ts7etkt" path="res://Scene/MiniGame/MiniGameMain/miniGameMain.gd" id="1_dpcku"]
+[ext_resource type="Script" uid="uid://6kk1l3e4jlqu" path="res://Scene/MiniGame/AddBlock/addBlock.gd" id="2_lixft"]
+[ext_resource type="Script" uid="uid://ccw3a3exsxj7x" path="res://Scene/MiniGame/RemoveBlock/removeBlock.gd" id="4_5yls4"]
+[ext_resource type="Script" uid="uid://0vm7h0vqwbcc" path="res://Scene/MiniGame/ResourceManager/ResourceManager.gd" id="5_p6jpk"]
+[ext_resource type="PackedScene" uid="uid://cxwkohlo68vwr" path="res://Scene/MiniGame/CalculateScore/CalculateScore.tscn" id="6_lp1ph"]
+[ext_resource type="PackedScene" uid="uid://mglu5qcrt38l" path="res://Scene/MiniGame/MiniGameCamera/MiniGameCamera.tscn" id="7_xlvfx"]
+[ext_resource type="PackedScene" uid="uid://cmjgoc8vxgmtv" path="res://Scene/MiniGame/MapManager/MapManager.tscn" id="8_y3v7k"]
+[ext_resource type="PackedScene" uid="uid://d1v0k7757krjk" path="res://Scene/MiniGame/StackLevelComponent/StackLevelComponent.tscn" id="9_hryqi"]
+
+[node name="Main" type="Node2D" unique_id=112346004]
+script = ExtResource("1_dpcku")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1598094153]
+
+[node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=2125559081]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TempScore" type="VBoxContainer" parent="UI/MarginContainer" unique_id=619823022]
+custom_minimum_size = Vector2(320, 180)
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="Score" type="Label" parent="UI/MarginContainer/TempScore" unique_id=452853580]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 64
+text = "score"
+horizontal_alignment = 2
+
+[node name="Energy" type="Label" parent="UI/MarginContainer/TempScore" unique_id=2031496330]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 64
+text = "Energy1234567890"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="GameCamera" parent="." unique_id=1423676699 instance=ExtResource("7_xlvfx")]
+
+[node name="AddBlockComponet" type="Node2D" parent="." unique_id=762581417]
+script = ExtResource("2_lixft")
+metadata/_custom_type_script = "uid://6kk1l3e4jlqu"
+
+[node name="RemoveBlockComponent" type="Node2D" parent="." unique_id=1653474760]
+script = ExtResource("4_5yls4")
+metadata/_custom_type_script = "uid://ccw3a3exsxj7x"
+
+[node name="ResourceManager" type="Node" parent="." unique_id=1995331017]
+script = ExtResource("5_p6jpk")
+metadata/_custom_type_script = "uid://0vm7h0vqwbcc"
+
+[node name="CalculateScore" parent="." unique_id=1831068570 instance=ExtResource("6_lp1ph")]
+
+[node name="MapManager" parent="." unique_id=1021651278 instance=ExtResource("8_y3v7k")]
+
+[node name="StackLevelComponent" parent="." unique_id=2117056615 instance=ExtResource("9_hryqi")]
+
+[node name="Maps" type="Node" parent="." unique_id=2061805987]

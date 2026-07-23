@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cmjgoc8vxgmtv"]
+
+[ext_resource type="Script" uid="uid://cyso6poe0li0j" path="res://Scenes/MapManager/mapManager.gd" id="1_cjngk"]
+
+[node name="MapManager" type="Node" unique_id=1021651278]
+script = ExtResource("1_cjngk")

@@ -19,3 +19,14 @@ func emit_modify_wait_time(time_left: float)->void:
 signal player_entered_checkpoint(id:int)
 func emit_player_entered_checkpoint(id:int)->void:
 	player_entered_checkpoint.emit(id)
+
+
+#------------------------MiniGame------------------------------------
+signal curr_rect_size(size: Rect2i,pos:Vector2i)
+func emit_curr_rect_size(size: Rect2i,pos:Vector2i)->void:
+	print("TEST CAMERA")
+	curr_rect_size.emit(size,pos)
+
+signal esc_pressed()
+func emit_esc_pressed()->void:
+	esc_pressed.emit()

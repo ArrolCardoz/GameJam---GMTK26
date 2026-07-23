@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://mglu5qcrt38l"]
+
+[ext_resource type="Script" uid="uid://bux7g7m1c38t" path="res://Scene/MiniGame/MiniGameCamera/miniGameCamera.gd" id="1_5xmc4"]
+
+[node name="GameCamera" type="Camera2D" unique_id=1423676699]
+script = ExtResource("1_5xmc4")

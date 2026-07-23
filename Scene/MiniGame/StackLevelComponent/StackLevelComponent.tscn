@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d1v0k7757krjk"]
+
+[ext_resource type="Script" uid="uid://binydipl7fhlp" path="res://Scenes/StackLevelComponent/stackLevelComponent.gd" id="1_k0ja8"]
+[ext_resource type="PackedScene" uid="uid://bbcuop4h2akpm" path="res://Scenes/MapCoordsManager/MapCoordsManager.tscn" id="2_wdjb1"]
+
+[node name="StackLevelComponent" type="Node" unique_id=2117056615]
+script = ExtResource("1_k0ja8")
+
+[node name="MapCoordsManager" parent="." unique_id=1164404468 instance=ExtResource("2_wdjb1")]
