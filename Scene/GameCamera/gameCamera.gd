@@ -12,6 +12,6 @@ func _process(delta: float) -> void:
 func acquire_target() -> void:
 	if not is_instance_valid(_player_node):
 		_player_node = get_tree().get_first_node_in_group(Constants.GROUPS[Enums.GroupID.Player])
-		if not _player_node:
+		if not is_instance_valid(_player_node):
 			return
 	_target_position=_player_node.global_position

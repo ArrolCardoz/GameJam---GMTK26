@@ -24,7 +24,6 @@ func emit_player_entered_checkpoint(id:int)->void:
 #------------------------MiniGame------------------------------------
 signal curr_rect_size(size: Rect2i,pos:Vector2i)
 func emit_curr_rect_size(size: Rect2i,pos:Vector2i)->void:
-	print("TEST CAMERA")
 	curr_rect_size.emit(size,pos)
 
 signal esc_pressed()

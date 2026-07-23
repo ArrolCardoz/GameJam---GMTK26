@@ -30,15 +30,13 @@ func get_start_coords(level:int)->Vector2i:
 		var next_x:int =int( prev_map.position.x) + prev_map_width_pixels + LEVEL_BUFFER.x
 
 		set_start_coords(cur_lvl, Vector2i(next_x, prev_rect.size.y * Constants.TILE_SIZE))
-		print("PREV")
-		print(prev_rect.end*Constants.TILE_SIZE)
+
 	@warning_ignore("integer_division")
 	var result:Vector2i=Vector2i(_row_start[cur_lvl],_col_start[(cur_lvl/COL_SIZE)])
 	return result
 
 func set_start_coords(level:int,pos:Vector2i)->void:
-	print("TEST")
-	print(pos)
+
 	_row_start[level]=pos.x
 	@warning_ignore("integer_division")
 	_col_start[(level/COL_SIZE)+1]=max(_col_start[level/COL_SIZE],pos.y+LEVEL_BUFFER.x)

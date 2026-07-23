@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dcv3axih1xqh0"]
+
+[ext_resource type="Script" uid="uid://ctx76idchky56" path="res://Scene/Security/Cams/cams.gd" id="1_0kewb"]
+[ext_resource type="PackedScene" uid="uid://t4rkyd8i668q" path="res://Scene/Station/Station.tscn" id="1_13x3o"]
+[ext_resource type="Texture2D" uid="uid://drr3kg0bmncdk" path="res://Assets/Cams_ph/pizzaStation.png" id="3_fwdpo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 28.160255
+
+[node name="Cams" unique_id=1740181047 instance=ExtResource("1_13x3o")]
+script = ExtResource("1_0kewb")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397506641]
+position = Vector2(0, -16)
+texture = ExtResource("3_fwdpo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UseStationComponent" parent_id_path=PackedInt32Array(244107122) index="0" unique_id=1125476002]
+shape = SubResource("CircleShape2D_g4v7s")

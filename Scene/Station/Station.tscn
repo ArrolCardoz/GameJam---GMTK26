@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://t4rkyd8i668q"]
+
+[ext_resource type="Script" uid="uid://bod55o5r5n112" path="res://Scene/Station/station.gd" id="1_5o4oj"]
+[ext_resource type="PackedScene" uid="uid://ckyh8n3myg2lo" path="res://Scene/UseStationComponent/UseStationComponent.tscn" id="2_vqjml"]
+
+[node name="Station" type="Node2D" unique_id=1740181047]
+script = ExtResource("1_5o4oj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1397506641]
+
+[node name="UseStationComponent" parent="." unique_id=244107122 node_paths=PackedStringArray("parent_station") instance=ExtResource("2_vqjml")]
+parent_station = NodePath("..")

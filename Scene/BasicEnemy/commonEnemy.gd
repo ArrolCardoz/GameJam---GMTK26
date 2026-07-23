@@ -13,7 +13,9 @@ func _ready() -> void:
 	_patrol_manager=get_tree().get_first_node_in_group(Constants.GROUPS[Enums.GroupID.PatrolManager])
 	if _current_destination:
 		navigation_agent.target_position = _current_destination.global_position
-func _physics_process(delta: float) -> void:
+
+
+func _physics_process(_delta: float) -> void:
 	if not _current_destination:
 		return
 	if !navigation_agent.is_target_reached():

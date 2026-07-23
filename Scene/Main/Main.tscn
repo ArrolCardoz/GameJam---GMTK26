@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://b830iblllo7em" path="res://Scene/CheckpointPost/CheckpointPost.tscn" id="7_v7uor"]
 [ext_resource type="PackedScene" uid="uid://qev8fygctcl8" path="res://Scene/EnemyCheckpoint/EnemyCheckpoint.tscn" id="9_vf5fn"]
 [ext_resource type="PackedScene" uid="uid://bd6j5hxdgp0sk" path="res://Scene/BasicEnemy/CommonEnemy.tscn" id="10_y7je0"]
+[ext_resource type="PackedScene" uid="uid://dcv3axih1xqh0" path="res://Scene/Security/Cams/Cams.tscn" id="11_y7je0"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_v7uor"]
 vertices = PackedVector2Array(8, -3.234375, 8, 8, -2.6953125, 8, -2.6953125, -3.4140625)
@@ -665,3 +666,6 @@ position = Vector2(261, 185)
 
 [node name="CommonEnemy_2" parent="Enemies" unique_id=782217724 instance=ExtResource("10_y7je0")]
 position = Vector2(261, 185)
+
+[node name="Cams" parent="." unique_id=1740181047 instance=ExtResource("11_y7je0")]
+position = Vector2(495, 104)

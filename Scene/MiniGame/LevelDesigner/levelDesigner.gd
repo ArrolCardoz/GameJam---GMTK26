@@ -35,7 +35,6 @@ func initialize_grid() -> void:
 func save_file()->void:
 	var FILE_PATH:String=LEVELS_PATH+str(level)+".txt"
 	if(FileAccess.file_exists(FILE_PATH)&&!override):
-		#print("Level Already Exists")
 		return
 	var writeFile:FileAccess=FileAccess.open(FILE_PATH,FileAccess.WRITE)
 	writeFile.store_string(_grid)

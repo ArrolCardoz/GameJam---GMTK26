@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ckyh8n3myg2lo"]
+
+[ext_resource type="Script" uid="uid://df7yxm7frkuw2" path="res://Scene/UseStationComponent/useStationComponent.gd" id="1_bhci5"]
+
+[node name="UseStationComponent" type="Area2D" unique_id=244107122]
+collision_layer = 0
+script = ExtResource("1_bhci5")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
