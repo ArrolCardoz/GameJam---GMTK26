@@ -20,7 +20,13 @@ signal player_entered_checkpoint(id:int)
 func emit_player_entered_checkpoint(id:int)->void:
 	player_entered_checkpoint.emit(id)
 
+signal open_cams()
+func emit_open_cams()->void:
+	open_cams.emit()
 
+signal close_cams()
+func emit_close_cams()->void:
+	close_cams.emit()
 #------------------------MiniGame------------------------------------
 signal curr_rect_size(size: Rect2i,pos:Vector2i)
 func emit_curr_rect_size(size: Rect2i,pos:Vector2i)->void:

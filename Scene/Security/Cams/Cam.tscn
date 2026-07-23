@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://brw1csk1i4skq"]
+
+[ext_resource type="Script" uid="uid://br1j2veckx8x" path="res://Scene/Security/Cams/cam.gd" id="1_5g01b"]
+
+[node name="Cam" type="Node2D" unique_id=759897557]
+script = ExtResource("1_5g01b")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=758420844]
+enabled = false
+limit_enabled = false
