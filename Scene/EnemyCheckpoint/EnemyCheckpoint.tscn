@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://qev8fygctcl8"]
+
+[ext_resource type="Script" uid="uid://byl6j8n18xmla" path="res://Scene/EnemyCheckpoint/enemyCheckpoint.gd" id="1_e60a4"]
+[ext_resource type="Texture2D" uid="uid://cr7qvigrvb5fy" path="res://Assets/CheckpointPost_ph/Fences.png" id="2_e636q"]
+
+[node name="EnemyCheckpoint" type="Marker2D" unique_id=805917588]
+script = ExtResource("1_e60a4")
+debug_mod = true
+
+[node name="DebugSprite" type="Sprite2D" parent="." unique_id=651585578]
+modulate = Color(0.5411765, 0, 0.13725491, 1)
+position = Vector2(0, -5)
+texture = ExtResource("2_e636q")
+region_enabled = true
+region_rect = Rect2(0, 45.741436, 17.01622, 18.258564)

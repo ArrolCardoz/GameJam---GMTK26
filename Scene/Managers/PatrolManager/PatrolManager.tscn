@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dym4lxm0e6jjo"]
+
+[ext_resource type="Script" uid="uid://bfqk37ah23yt8" path="res://Scene/Managers/PatrolManager/patrolManager.gd" id="1_x8syb"]
+
+[node name="PatrolManager" type="Node" unique_id=874082020 groups=["PatrolManager"]]
+script = ExtResource("1_x8syb")

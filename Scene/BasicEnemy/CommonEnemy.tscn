@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bd6j5hxdgp0sk"]
+
+[ext_resource type="PackedScene" uid="uid://c1px6yix4ic2k" path="res://Scene/BasicEnemy/BasicEnemy.tscn" id="1_c5kdw"]
+[ext_resource type="Script" uid="uid://ge3482wtwowf" path="res://Scene/BasicEnemy/commonEnemy.gd" id="2_qgjj3"]
+[ext_resource type="Texture2D" uid="uid://b24gmgpecfdw7" path="res://Assets/Character_ph/basic_charakter_spritesheet.png" id="3_nkkhs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bpwoo"]
+
+[node name="CommonEnemy" unique_id=1300175808 instance=ExtResource("1_c5kdw")]
+script = ExtResource("2_qgjj3")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1254400962]
+modulate = Color(1, 0, 0, 1)
+texture = ExtResource("3_nkkhs")
+hframes = 4
+vframes = 4
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1537364378]
+shape = SubResource("CircleShape2D_bpwoo")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." index="2" unique_id=549659119]
+
+[node name="WaitTimer" type="Timer" parent="." index="3" unique_id=1317609260]
+unique_name_in_owner = true
+
+[connection signal="timeout" from="WaitTimer" to="." method="_on_timer_timeout"]
