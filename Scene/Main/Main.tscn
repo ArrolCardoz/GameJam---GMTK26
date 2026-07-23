@@ -648,12 +648,15 @@ position = Vector2(400, 208)
 
 [node name="EnemyCheckpoint_2" parent="EnemyCheckPoint" unique_id=1014558694 instance=ExtResource("9_vf5fn")]
 position = Vector2(569, 209)
+checkpoint_id = 1
 
 [node name="EnemyCheckpoint_3" parent="EnemyCheckPoint" unique_id=1087311948 instance=ExtResource("9_vf5fn")]
 position = Vector2(568, 328)
+checkpoint_id = 2
 
 [node name="EnemyCheckpoint_4" parent="EnemyCheckPoint" unique_id=217840049 instance=ExtResource("9_vf5fn")]
 position = Vector2(395, 330)
+checkpoint_id = 3
 
 [node name="Enemies" type="Node" parent="." unique_id=383216723]
 

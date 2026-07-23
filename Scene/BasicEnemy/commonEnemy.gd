@@ -11,15 +11,18 @@ var _speed_multiplyer:float=1.
 
 func _ready() -> void:
 	_patrol_manager=get_tree().get_first_node_in_group(Constants.GROUPS[Enums.GroupID.PatrolManager])
-
+	if _current_destination:
+		navigation_agent.target_position = _current_destination.global_position
 func _physics_process(delta: float) -> void:
-	print(_current_destination)
-
+	if not _current_destination:
+		return
 	if !navigation_agent.is_target_reached():
-		var nav_point_firection=to_local(navigation_agent.get_next_path_position()).normalized()
-		velocity=nav_point_firection*BASE_SPEED*_speed_multiplyer*delta
+		var next_path_pos = navigation_agent.get_next_path_position()
+		var nav_point_direction = global_position.direction_to(next_path_pos)
+		velocity=nav_point_direction*BASE_SPEED*_speed_multiplyer
 		move_and_slide()
-	else: if wait_timer.is_stopped():wait_timer.start()
+	else: if wait_timer.is_stopped():
+		wait_timer.start()
 
 
 func _get_next_dest()->void:
@@ -27,11 +30,10 @@ func _get_next_dest()->void:
 		_patrol_manager = get_tree().get_first_node_in_group(Constants.GROUPS[Enums.GroupID.PatrolManager])
 		if not _patrol_manager:
 			return
-	_patrol_manager.get_next_enemy_checkpoint(_current_destination.checkpoint_id)
-	navigation_agent.target_position=_current_destination.position
+	_current_destination = _patrol_manager.get_next_enemy_checkpoint(_current_destination.checkpoint_id)
 
+	if _current_destination:
+		navigation_agent.target_position = _current_destination.global_position
 
 func _on_timer_timeout() -> void:
-	if position==_current_destination.position:
-		_get_next_dest()
-	wait_timer.start()
+	_get_next_dest()
