@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://ch24ek3j1fatc"]
 
-[ext_resource type="Script" uid="uid://clwviqnwqx0re" path="res://Scene/FileCabinet/files.gd" id="1_srlit"]
+[ext_resource type="Script" uid="uid://clwviqnwqx0re" path="res://Scene/FileCabinet/filesUI.gd" id="1_odf7u"]
 [ext_resource type="PackedScene" uid="uid://sq8dfqv4aope" path="res://Scene/FileCabinet/FileButton.tscn" id="2_eqtly"]
 [ext_resource type="PackedScene" uid="uid://bxdvo8hxrkdba" path="res://Scene/FileCabinet/DisplayFile.tscn" id="3_kgsmg"]
+[ext_resource type="Resource" uid="uid://guhifmjt55us" path="res://Resources/MiniGame/Files/Test2.tres" id="3_m6c7s"]
+[ext_resource type="Resource" uid="uid://c3l46wawfmk16" path="res://Resources/MiniGame/Files/Test3.tres" id="4_m7bfy"]
 
-[node name="Files" type="CanvasLayer" unique_id=508763593]
-script = ExtResource("1_srlit")
+[node name="FilesUI" type="CanvasLayer" unique_id=508763593]
+script = ExtResource("1_odf7u")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=661662133]
 anchors_preset = 15
@@ -26,27 +28,33 @@ layout_mode = 2
 
 [node name="FileButton_2" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=590563604 instance=ExtResource("2_eqtly")]
 layout_mode = 2
+file = ExtResource("3_m6c7s")
 
 [node name="FileButton_3" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=2124050742 instance=ExtResource("2_eqtly")]
 layout_mode = 2
+file = ExtResource("4_m7bfy")
 
 [node name="FileButton_4" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=92882269 instance=ExtResource("2_eqtly")]
 layout_mode = 2
 
 [node name="FileButton_5" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=197775399 instance=ExtResource("2_eqtly")]
 layout_mode = 2
+file = ExtResource("3_m6c7s")
 
 [node name="FileButton_6" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=2064455358 instance=ExtResource("2_eqtly")]
 layout_mode = 2
+file = ExtResource("4_m7bfy")
 
 [node name="FileButton_7" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=261684512 instance=ExtResource("2_eqtly")]
 layout_mode = 2
 
 [node name="FileButton_8" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=607969825 instance=ExtResource("2_eqtly")]
 layout_mode = 2
+file = ExtResource("3_m6c7s")
 
 [node name="FileButton_9" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1420819587 instance=ExtResource("2_eqtly")]
 layout_mode = 2
+file = ExtResource("4_m7bfy")
 
 [node name="DisplayFile" parent="." unique_id=619719968 instance=ExtResource("3_kgsmg")]
 unique_name_in_owner = true

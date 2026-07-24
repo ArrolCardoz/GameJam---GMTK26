@@ -12,6 +12,7 @@ var _can_move: bool = true
 func _ready() -> void:
 	SignalHub.close_cams.connect(on_close_cams)
 	SignalHub.mini_game_complete.connect(on_mini_game_complete)
+	SignalHub.close_file_cabinate.connect(on_close_file_cabinate)
 
 
 func _process(_delta: float) -> void:
@@ -57,4 +58,7 @@ func on_mini_game_complete(_b:bool)->void:
 	_can_move=true
 
 func on_close_cams()->void:
+	_can_move=true
+
+func on_close_file_cabinate()->void:
 	_can_move=true

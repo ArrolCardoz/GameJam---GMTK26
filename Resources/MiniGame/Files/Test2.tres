@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="File" format=3 uid="uid://guhifmjt55us"]
+
+[ext_resource type="Script" uid="uid://bu17phycgddpl" path="res://Classes/File/File.gd" id="1_xrpdh"]
+
+[resource]
+script = ExtResource("1_xrpdh")
+Title = "Test File 22"
+DiscriptionLeft = "THIS IS A TEST FILE  2222 222222222222222 222"
+DiscriptionRight = "DOES IT WORK?!?!? 2222222222222222222222222222222222222"
+metadata/_custom_type_script = "uid://bu17phycgddpl"

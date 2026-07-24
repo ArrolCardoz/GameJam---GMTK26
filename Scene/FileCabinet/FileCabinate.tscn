@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ebxb0103sqn6"]
+
+[ext_resource type="PackedScene" uid="uid://t4rkyd8i668q" path="res://Scene/Station/Station.tscn" id="1_tm2kb"]
+[ext_resource type="Texture2D" uid="uid://7c5hl1hkqyh" path="res://Assets/File_ph/Sprite-0001.png" id="2_myax0"]
+[ext_resource type="Script" uid="uid://drkgklh20ta0o" path="res://Scene/FileCabinet/fileCabinate.gd" id="2_pisp8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 18.027756
+
+[node name="FileCabinate" unique_id=1740181047 instance=ExtResource("1_tm2kb")]
+script = ExtResource("2_pisp8")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397506641]
+position = Vector2(0, -16)
+texture = ExtResource("2_myax0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UseStationComponent" parent_id_path=PackedInt32Array(244107122) index="0" unique_id=1521339151]
+shape = SubResource("CircleShape2D_g4v7s")

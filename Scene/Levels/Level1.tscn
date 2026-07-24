@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://brw1csk1i4skq" path="res://Scene/Security/Cams/Cam.tscn" id="12_hav8q"]
 [ext_resource type="PackedScene" uid="uid://3iwvtuprlkq1" path="res://Scene/ElectricBox/ElectricBox.tscn" id="13_fxwvd"]
 [ext_resource type="PackedScene" uid="uid://cnfx3csnyyhl6" path="res://Scene/Security/Security.tscn" id="14_5bc0c"]
+[ext_resource type="PackedScene" uid="uid://ebxb0103sqn6" path="res://Scene/FileCabinet/FileCabinate.tscn" id="14_t4hu5"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_v7uor"]
 vertices = PackedVector2Array(8, -3.234375, 8, 8, -2.6953125, 8, -2.6953125, -3.4140625)
@@ -690,3 +691,6 @@ position = Vector2(570, 317)
 
 [node name="Cam_4" parent="CamCollection/CamCollect" unique_id=1689787963 instance=ExtResource("12_hav8q")]
 position = Vector2(393, 317)
+
+[node name="FileCabinate" parent="." unique_id=867951334 instance=ExtResource("14_t4hu5")]
+position = Vector2(1002, 130)

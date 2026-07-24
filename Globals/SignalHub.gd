@@ -47,6 +47,15 @@ func emit_open_file(file:File)->void:
 signal close_file()
 func emit_close_file()->void:
 	close_file.emit()
+
+signal open_file_cabinate()
+func emit_open_file_cabinate()->void:
+	open_file_cabinate.emit()
+
+signal close_file_cabinate()
+func emit_close_file_cabinate()->void:
+	close_file_cabinate.emit()
+
 #------------------------MiniGame------------------------------------
 signal curr_rect_size(size: Rect2i,pos:Vector2i)
 func emit_curr_rect_size(size: Rect2i,pos:Vector2i)->void:

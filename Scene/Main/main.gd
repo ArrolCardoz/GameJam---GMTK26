@@ -13,6 +13,7 @@ class_name Main
 @onready var cam_viewport_3: CamViewport = $CanvasLayer/Cam/VBoxContainer/HBoxContainer_2/CamViewport_3
 @onready var cam_viewport_4: CamViewport = $CanvasLayer/Cam/VBoxContainer/HBoxContainer_2/CamViewport_4
 @onready var main_game: CanvasLayer = $CanvasLayer
+@onready var filesUI: FileUI = %FilesUI
 
 #temp for gameJam
 var cam_viewport_list:Array[CamViewport]
@@ -24,6 +25,8 @@ func _ready() -> void:
 	SignalHub.init_cams.connect(on_init_cams)
 	SignalHub.play_mini_game.connect(on_play_mini_game)
 	SignalHub.mini_game_complete.connect(on_mini_game_complete)
+	SignalHub.open_file_cabinate.connect(on_open_file_cabinate)
+
 
 	for ports in cam_viewport_list:
 		ports.sub_viewport.world_2d=sub_viewport.world_2d
@@ -35,7 +38,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		event.get_action_strength("Use"))
 		and cam.visible):
 		get_tree().root.set_input_as_handled()
+		#this is to close
 		on_open_cams()
+	if((event.get_action_strength("Esc")||
+		event.get_action_strength("Use"))
+		and filesUI.visible):
+		get_tree().root.set_input_as_handled()
+		on_close_file_cabinate()
 
 
 func on_open_cams()->void:
@@ -63,3 +72,10 @@ func on_play_mini_game(level:MiniGameLevel)->void:
 
 func on_mini_game_complete(_b:bool)->void:
 	main_game.visible=true
+
+func on_open_file_cabinate()->void:
+	filesUI.visible=true
+
+func on_close_file_cabinate()->void:
+	SignalHub.emit_close_file_cabinate()
+	filesUI.visible=false
