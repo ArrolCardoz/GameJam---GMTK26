@@ -48,7 +48,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func on_open_cams()->void:
-	print(cam.visible)
 	cam.visible=!cam.visible
 	if not cam.visible:
 		SignalHub.emit_close_cams()

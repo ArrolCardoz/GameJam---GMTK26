@@ -21,7 +21,6 @@ func _on_reset_time() -> void:
 
 
 func on_pick_item(i:ItemResource)->void:
-	print("ITEM PICKED UP")
 	item.visible=true
 	item_display.texture=i.Sprite
 	item_name.text=i.ItemName

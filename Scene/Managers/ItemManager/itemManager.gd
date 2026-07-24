@@ -1,7 +1,7 @@
 extends Node
 class_name ItemManager
 
-const ENERGY_DRINK_MOVEMENT_BUFF:float=1.50
+const ENERGY_DRINK_MOVEMENT_BUFF:float=1.75
 const ENERGY_DRINK_INVERSE :float= 1.0 / ENERGY_DRINK_MOVEMENT_BUFF
 const ITEM_PACKED_SCENE:PackedScene=preload("uid://bo1phcd6n6ol8")
 
@@ -31,9 +31,11 @@ func acquire_item_collection_node() -> void:
 
 
 func use()->void:
-	print("ITEM USED")
 	if not _item:return
 	if _item.ItemID=="EnergyDrink":
+		print("ITEM USED")
+		delete_item()
+		SignalHub.emit_remove_item()
 		_player.modify_movement_multiplyer(ENERGY_DRINK_MOVEMENT_BUFF)
 		energy_drink_timer.start()
 
@@ -43,6 +45,9 @@ func pick_item(pickedItem:Item)->void:
 	SignalHub.emit_pick_item(pickedItem._item_resource)
 	_item=pickedItem._item_resource
 	pickedItem.call_deferred("queue_free")
+
+func delete_item()->void:
+	_item=null
 
 func drop_item()->void:
 	print("ITEM DROPPED")

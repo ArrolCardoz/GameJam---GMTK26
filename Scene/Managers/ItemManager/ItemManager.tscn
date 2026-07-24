@@ -4,6 +4,7 @@
 
 [node name="ItemManager" type="Node" unique_id=320840373]
 script = ExtResource("1_blo7r")
+energy_drink_buff_duration = 5.0
 
 [node name="EnergyDrinkTimer" type="Timer" parent="." unique_id=1232990872]
 wait_time = 10.0

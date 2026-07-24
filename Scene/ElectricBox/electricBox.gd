@@ -14,7 +14,6 @@ func _ready() -> void:
 	call_deferred("_on_fully_ready")
 
 func _on_fully_ready() -> void:
-	print("TESTE")
 	scan_stations()
 
 func use()->void:
