@@ -10,6 +10,7 @@ radius = 6.0
 [node name="Cam" unique_id=1740181047 instance=ExtResource("1_ydf48")]
 script = ExtResource("1_5g01b")
 cam_zoom = 2.0
+_uses_electricity = true
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397506641]
 texture = ExtResource("2_ydf48")
@@ -22,8 +23,6 @@ shape = SubResource("CircleShape2D_f7s35")
 [node name="Camera" type="Camera2D" parent="." index="2" unique_id=1270278614]
 enabled = false
 limit_enabled = false
-
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Camera" index="0" unique_id=2057878433]
 
 [node name="Sprite2D_2" type="Sprite2D" parent="." index="3" unique_id=1786302084]
 modulate = Color(0, 0, 1, 1)

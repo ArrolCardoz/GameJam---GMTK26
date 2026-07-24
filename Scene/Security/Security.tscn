@@ -1,3 +1,51 @@
 [gd_scene format=3 uid="uid://cnfx3csnyyhl6"]
 
-[node name="Security" type="Node" unique_id=739974968]
+[ext_resource type="Script" uid="uid://bl6oiyad2fk1a" path="res://Scene/Security/security.gd" id="2_kn1qk"]
+[ext_resource type="Script" uid="uid://bbm12qoyce7uk" path="res://Scene/Security/houseLayer.gd" id="2_o2b6j"]
+[ext_resource type="Texture2D" uid="uid://ch71gremvuurd" path="res://Assets/Security_ph/Sprite-0001.png" id="3_o2b6j"]
+[ext_resource type="PackedScene" uid="uid://cqyaxc56fg27b" path="res://Scene/Components/SwitchLayerComponent/SwitchLayerComponent.tscn" id="4_1b43e"]
+[ext_resource type="PackedScene" uid="uid://dcv3axih1xqh0" path="res://Scene/Security/Cams/Cams.tscn" id="4_jviia"]
+[ext_resource type="Texture2D" uid="uid://c2rovk6h5p348" path="res://Assets/Security_ph/Sprite-0002.png" id="5_vbvro"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jviia"]
+texture = ExtResource("5_vbvro")
+0:0/size_in_atlas = Vector2i(3, 6)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_vbvro"]
+sources/0 = SubResource("TileSetAtlasSource_jviia")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vbvro"]
+texture = ExtResource("3_o2b6j")
+0:0/size_in_atlas = Vector2i(3, 6)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_g5xvr"]
+sources/0 = SubResource("TileSetAtlasSource_vbvro")
+
+[node name="Security" type="Node2D" unique_id=1154433361]
+script = ExtResource("2_kn1qk")
+
+[node name="Inside" type="TileMapLayer" parent="." unique_id=976063893]
+position = Vector2(0, -41)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+tile_set = SubResource("TileSet_vbvro")
+script = ExtResource("2_o2b6j")
+default = true
+
+[node name="Cams" parent="Inside" unique_id=1740181047 instance=ExtResource("4_jviia")]
+unique_name_in_owner = true
+position = Vector2(8, -17)
+
+[node name="Outside" type="TileMapLayer" parent="." unique_id=884280826]
+y_sort_enabled = true
+position = Vector2(0, -8)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 254, 255, 0, 0, 0, 0, 0, 0, 0, 0)
+tile_set = SubResource("TileSet_g5xvr")
+script = ExtResource("2_o2b6j")
+default = true
+
+[node name="SwitchLayerComponent" parent="." unique_id=2080643768 node_paths=PackedStringArray("layer1", "layer2") instance=ExtResource("4_1b43e")]
+position = Vector2(8, 8)
+layer1 = NodePath("../Outside")
+layer2 = NodePath("../Inside")

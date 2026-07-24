@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cqyaxc56fg27b"]
+
+[ext_resource type="Script" uid="uid://c003vkx0o2guy" path="res://Scene/Components/SwitchLayerComponent/switchLayerComponent.gd" id="1_g5xvr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(16, 16)
+
+[node name="SwitchLayerComponent" type="Area2D" unique_id=2080643768]
+script = ExtResource("1_g5xvr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=543914955]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

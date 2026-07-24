@@ -1,11 +1,12 @@
 extends Station
 class_name Cams
 
-
+#make cam as child of cams and it will load it in cams
+@export var cam_node:Node
 
 func use() -> void:
 	SignalHub.emit_open_cams()
-	var cams_list:Array[Node]=get_children()
+	var cams_list:Array[Node]=cam_node.get_children()
 	var final_list:Array[Camera2D]
 	for cam:Node in cams_list:
 		if not cam is Cam:

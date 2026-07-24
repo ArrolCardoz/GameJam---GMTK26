@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name Player
 
 const BASE_SPEED=200
+const GROUP_NAME="Player"
 
 @export var _speedMultiplyer:float=1.
 
@@ -31,7 +32,8 @@ func _input(event: InputEvent) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if(event.is_action_pressed("Use")):
-		use_station()
+		if _can_move:
+			use_station()
 
 func get_movement_vector()->Vector2:
 	var x_movement:float=Input.get_axis("move_left","move_right")
