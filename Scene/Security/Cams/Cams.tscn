@@ -9,6 +9,7 @@ radius = 28.160255
 
 [node name="Cams" unique_id=1740181047 instance=ExtResource("1_13x3o")]
 script = ExtResource("1_0kewb")
+_uses_electricity = true
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397506641]
 position = Vector2(0, -16)

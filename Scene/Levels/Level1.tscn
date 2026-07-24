@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bd6j5hxdgp0sk" path="res://Scene/BasicEnemy/CommonEnemy.tscn" id="9_o6f2b"]
 [ext_resource type="PackedScene" uid="uid://dcv3axih1xqh0" path="res://Scene/Security/Cams/Cams.tscn" id="10_jgmnm"]
 [ext_resource type="PackedScene" uid="uid://brw1csk1i4skq" path="res://Scene/Security/Cams/Cam.tscn" id="12_hav8q"]
+[ext_resource type="PackedScene" uid="uid://3iwvtuprlkq1" path="res://Scene/ElectricBox/ElectricBox.tscn" id="13_fxwvd"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_v7uor"]
 vertices = PackedVector2Array(8, -3.234375, 8, 8, -2.6953125, 8, -2.6953125, -3.4140625)
@@ -681,3 +682,6 @@ position = Vector2(81, 225)
 
 [node name="Cam_4" parent="Cams" unique_id=2050420882 instance=ExtResource("12_hav8q")]
 position = Vector2(-100, 223)
+
+[node name="ElectricBox" parent="." unique_id=764761797 instance=ExtResource("13_fxwvd")]
+position = Vector2(365, 111)

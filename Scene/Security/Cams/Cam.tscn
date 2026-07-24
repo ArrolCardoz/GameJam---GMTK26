@@ -1,18 +1,31 @@
 [gd_scene format=3 uid="uid://brw1csk1i4skq"]
 
 [ext_resource type="Script" uid="uid://br1j2veckx8x" path="res://Scene/Security/Cams/cam.gd" id="1_5g01b"]
+[ext_resource type="PackedScene" uid="uid://t4rkyd8i668q" path="res://Scene/Station/Station.tscn" id="1_ydf48"]
 [ext_resource type="Texture2D" uid="uid://cr7qvigrvb5fy" path="res://Assets/CheckpointPost_ph/Fences.png" id="2_ydf48"]
 
-[node name="Cam" type="Node2D" unique_id=759897557]
-script = ExtResource("1_5g01b")
+[sub_resource type="CircleShape2D" id="CircleShape2D_f7s35"]
+radius = 6.0
 
-[node name="Camera" type="Camera2D" parent="." unique_id=758420844]
+[node name="Cam" unique_id=1740181047 instance=ExtResource("1_ydf48")]
+script = ExtResource("1_5g01b")
+cam_zoom = 2.0
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397506641]
+texture = ExtResource("2_ydf48")
+region_enabled = true
+region_rect = Rect2(0, 46.33592, 14.605324, 17.664082)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UseStationComponent" parent_id_path=PackedInt32Array(244107122) index="0" unique_id=1775858235]
+shape = SubResource("CircleShape2D_f7s35")
+
+[node name="Camera" type="Camera2D" parent="." index="2" unique_id=1270278614]
 enabled = false
 limit_enabled = false
 
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Camera" unique_id=780625774]
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Camera" index="0" unique_id=2057878433]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=648407610]
+[node name="Sprite2D_2" type="Sprite2D" parent="." index="3" unique_id=1786302084]
 modulate = Color(0, 0, 1, 1)
 texture = ExtResource("2_ydf48")
 region_enabled = true

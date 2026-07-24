@@ -10,6 +10,8 @@ var _can_move: bool = true
 
 func _ready() -> void:
 	SignalHub.close_cams.connect(on_close_cams)
+	SignalHub.mini_game_complete.connect(on_mini_game_complete)
+
 
 func _process(_delta: float) -> void:
 	if not _can_move:
@@ -48,6 +50,9 @@ func use_station()->void:
 		get_tree().root.set_input_as_handled()
 		_can_move=false
 		_nearest_station.use()
+
+func on_mini_game_complete(_b:bool)->void:
+	_can_move=true
 
 func on_close_cams()->void:
 	_can_move=true

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://3iwvtuprlkq1"]
+
+[ext_resource type="Texture2D" uid="uid://n87fmiiras1l" path="res://Assets/Cams_ph/bottomLeft.png" id="1_8hcy7"]
+[ext_resource type="PackedScene" uid="uid://t4rkyd8i668q" path="res://Scene/Station/Station.tscn" id="1_xc5yd"]
+[ext_resource type="Script" uid="uid://cg15iued8ytep" path="res://Scene/ElectricBox/electricBox.gd" id="2_2lhbo"]
+[ext_resource type="Script" uid="uid://cnwiespokphlo" path="res://Classes/MiniGame/LevelResource.gd" id="3_q14h6"]
+[ext_resource type="Resource" uid="uid://s8bogpxnlw61" path="res://Resources/MiniGame/Level/Level_1.tres" id="4_887p7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xc5yd"]
+radius = 38.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2lhbo"]
+radius = 407.0049
+
+[node name="ElectricBox" unique_id=1740181047 instance=ExtResource("1_xc5yd")]
+script = ExtResource("2_2lhbo")
+_cooldown = 10.0
+_level_pool = Array[ExtResource("3_q14h6")]([ExtResource("4_887p7")])
+_uses_electricity = true
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397506641]
+position = Vector2(0, -14)
+texture = ExtResource("1_8hcy7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UseStationComponent" parent_id_path=PackedInt32Array(244107122) index="0" unique_id=1764576949]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_xc5yd")
+
+[node name="Electric_range" type="Area2D" parent="." index="2" unique_id=690148329]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Electric_range" index="0" unique_id=325849374]
+shape = SubResource("CircleShape2D_2lhbo")
+
+[node name="Timer" type="Timer" parent="." index="3" unique_id=1266121770]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

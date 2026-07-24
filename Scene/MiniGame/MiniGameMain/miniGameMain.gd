@@ -11,10 +11,14 @@ class_name MiniGameMain
 @onready var stack_level_component: StackLevelComponent = $StackLevelComponent
 @onready var game_camera: Camera2D = $GameCamera
 
-func _ready() -> void:
-	update_UI()
-	stack_level_component.new_level(1,map_manager)
+var _goal:int=0
 
+func _ready() -> void:
+	stack_level_component.new_level(1,map_manager)
+	update_UI()
+
+func load_level(entered_level:int)->void:
+	stack_level_component.new_level(entered_level,map_manager)
 
 
 func _input(event: InputEvent) -> void:
@@ -35,7 +39,9 @@ func _input(event: InputEvent) -> void:
 			resource_manager.get_energy(),map_manager._get_map(GameManager._level)))
 		update_UI()
 	elif(event.is_action_pressed("Enter")):
-		calculate_score.initialize_grid(map_manager._get_map(GameManager._level))
+		var result:int=calculate_score.initialize_grid(map_manager._get_map(GameManager._level))
+		SignalHub.emit_mini_game_complete(_goal<result)
+		call_deferred("queue_free")
 	elif(event.is_action_pressed("ResetLevel")):
 		stack_level_component.new_level(1,map_manager)
 	elif(event.is_action_pressed("1")):
@@ -60,3 +66,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func update_UI()->void:
 	score.text="score:"+str(resource_manager.get_score())
 	energy.text="Energy:"+str(resource_manager.get_energy())
+
+func set_goal(n:int)->void:
+	_goal=n
+
+func get_goal()->int:
+	return _goal

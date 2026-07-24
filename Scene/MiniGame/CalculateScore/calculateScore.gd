@@ -8,7 +8,7 @@ var _width: int = 0
 var _height: int = 0
 
 
-func initialize_grid(tiles: TileMapLayer) -> void:
+func initialize_grid(tiles: TileMapLayer) -> int:
 	var used_rect:Rect2i = tiles.get_used_rect()
 	var rect_pos:Vector2i= used_rect.position
 	_width = used_rect.size.x+2
@@ -22,6 +22,7 @@ func initialize_grid(tiles: TileMapLayer) -> void:
 			set_cell_value(x,y,rect_pos,tiles)
 	bfs()
 	debug_print_grid()
+	return _grid.count(0)
 
 
 func _get_index(x: int, y: int) -> int:

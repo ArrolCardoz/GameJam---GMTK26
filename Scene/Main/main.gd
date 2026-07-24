@@ -1,13 +1,18 @@
 extends Node
 class_name Main
 
+@export var mini_game:PackedScene
+
 @onready var sub_viewport: SubViewport = %SubViewport
 @onready var cam: ColorRect = %Cam
+@onready var main_level: SubViewportContainer = %MainLevel
+@onready var mini_game_node: Node = %MiniGameNode
 
 @onready var cam_viewport: CamViewport = $CanvasLayer/Cam/VBoxContainer/HBoxContainer/CamViewport
 @onready var cam_viewport_2: CamViewport = $CanvasLayer/Cam/VBoxContainer/HBoxContainer/CamViewport_2
 @onready var cam_viewport_3: CamViewport = $CanvasLayer/Cam/VBoxContainer/HBoxContainer_2/CamViewport_3
 @onready var cam_viewport_4: CamViewport = $CanvasLayer/Cam/VBoxContainer/HBoxContainer_2/CamViewport_4
+@onready var main_game: CanvasLayer = $CanvasLayer
 
 #temp for gameJam
 var cam_viewport_list:Array[CamViewport]
@@ -17,6 +22,9 @@ func _ready() -> void:
 	cam_viewport_list=[cam_viewport,cam_viewport_2,cam_viewport_3,cam_viewport_4]
 	SignalHub.open_cams.connect(on_open_cams)
 	SignalHub.init_cams.connect(on_init_cams)
+	SignalHub.play_mini_game.connect(on_play_mini_game)
+	SignalHub.mini_game_complete.connect(on_mini_game_complete)
+
 	for ports in cam_viewport_list:
 		ports.sub_viewport.world_2d=sub_viewport.world_2d
 
@@ -41,3 +49,17 @@ func on_init_cams(cams: Array[Camera2D]) -> void:
 	for i in range(min(cams.size(), cam_viewport_list.size())):
 		cam_viewport_list[i].camera.global_transform = cams[i].global_transform
 		cam_viewport_list[i].camera.zoom=cams[i].zoom
+
+
+func on_play_mini_game(level:MiniGameLevel)->void:
+	if not mini_game:
+		return
+	var mini_game_instance:MiniGameMain=mini_game.instantiate()
+	mini_game_node.add_child(mini_game_instance)
+	mini_game_instance.set_goal(level.number)
+	mini_game_instance.stack_level_component.new_level(1,mini_game_instance.map_manager)
+	main_game.visible=false
+	pass
+
+func on_mini_game_complete(_b:bool)->void:
+	main_game.visible=true

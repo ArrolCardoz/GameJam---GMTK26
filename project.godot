@@ -149,6 +149,7 @@ Use={
 2d_render/layer_2="NPC"
 2d_physics/layer_1="Player"
 2d_physics/layer_2="NPC"
+2d_physics/layer_3="Station"
 
 [physics]
 
