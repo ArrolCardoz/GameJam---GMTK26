@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bxdvo8hxrkdba"]
+
+[ext_resource type="Script" uid="uid://dseeniuovly10" path="res://Scene/FileCabinet/displayFile.gd" id="1_2jac6"]
+
+[node name="DisplayFile" type="PanelContainer" unique_id=619719968]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2jac6")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=333447983]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PanelContainerLeft" type="PanelContainer" parent="HBoxContainer" unique_id=722398372]
+custom_minimum_size = Vector2(337.5, 450)
+layout_mode = 2
+
+[node name="MarginContainerLeft" type="MarginContainer" parent="HBoxContainer/PanelContainerLeft" unique_id=1815746526]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainerLeft" type="VBoxContainer" parent="HBoxContainer/PanelContainerLeft/MarginContainerLeft" unique_id=1530360775]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="HBoxContainer/PanelContainerLeft/MarginContainerLeft/VBoxContainerLeft" unique_id=623693145]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "TITLE"
+horizontal_alignment = 1
+
+[node name="DiscriptionLeft" type="Label" parent="HBoxContainer/PanelContainerLeft/MarginContainerLeft/VBoxContainerLeft" unique_id=683940727]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "DISCRIPTION1"
+horizontal_alignment = 1
+
+[node name="PanelContainerRight" type="PanelContainer" parent="HBoxContainer" unique_id=579644748]
+custom_minimum_size = Vector2(337.5, 450)
+layout_mode = 2
+
+[node name="MarginContainerRight" type="MarginContainer" parent="HBoxContainer/PanelContainerRight" unique_id=1954834688]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainerRight" type="VBoxContainer" parent="HBoxContainer/PanelContainerRight/MarginContainerRight" unique_id=909891349]
+layout_mode = 2
+
+[node name="DiscriptionRight" type="Label" parent="HBoxContainer/PanelContainerRight/MarginContainerRight/VBoxContainerRight" unique_id=664676177]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "DISCRIPTION2"
+horizontal_alignment = 1

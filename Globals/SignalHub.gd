@@ -39,6 +39,14 @@ func emit_play_mini_game(level:MiniGameLevel)->void:
 signal mini_game_complete(result:bool)
 func emit_mini_game_complete(result:bool)->void:
 	mini_game_complete.emit(result)
+
+signal open_file(file:File)
+func emit_open_file(file:File)->void:
+	open_file.emit(file)
+
+signal close_file()
+func emit_close_file()->void:
+	close_file.emit()
 #------------------------MiniGame------------------------------------
 signal curr_rect_size(size: Rect2i,pos:Vector2i)
 func emit_curr_rect_size(size: Rect2i,pos:Vector2i)->void:

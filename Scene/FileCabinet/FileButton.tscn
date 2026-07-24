@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://sq8dfqv4aope"]
+
+[ext_resource type="Script" uid="uid://dotc317u0l6l5" path="res://Scene/FileCabinet/fileButton.gd" id="1_tflel"]
+[ext_resource type="Resource" uid="uid://cv3f3x2eeinut" path="res://Resources/MiniGame/Files/Test.tres" id="2_t2g6o"]
+
+[node name="FileButton" type="Button" unique_id=1872986673]
+offset_right = 10.0
+offset_bottom = 8.0
+size_flags_horizontal = 3
+script = ExtResource("1_tflel")
+file = ExtResource("2_t2g6o")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
