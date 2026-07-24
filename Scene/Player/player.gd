@@ -1,12 +1,15 @@
 extends CharacterBody2D
 class_name Player
 
-const BASE_SPEED=200
-const GROUP_NAME="Player"
+const BASE_SPEED:float=100.
+const GROUP_NAME:String="Player"
+
+@onready var item_manager: ItemManager = $ItemManager
 
 @export var _speedMultiplyer:float=1.
 
 var _nearest_station:Station
+var _nearest_Items:Array[Item]=[]
 var _can_move: bool = true
 
 func _ready() -> void:
@@ -32,9 +35,21 @@ func _input(event: InputEvent) -> void:
 		SignalHub.emit_modify_wait_time(1.1)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if(event.is_action_pressed("Use")):
+	if event.is_action_pressed("Use"):
 		if _can_move:
-			use_station()
+			var _nearest_item: Item = get_nearest_item()
+
+			if _nearest_station != null:
+				use_station()
+			elif _nearest_item != null and not _nearest_Items.is_empty():
+				item_manager.pick_item(_nearest_Items[0])
+				_nearest_Items.remove_at(0)
+
+	elif event.get_action_strength("UseItem") > 0.0:
+		item_manager.use()
+
+	elif event.get_action_strength("DropItem") > 0.0:
+		item_manager.drop_item()
 
 func get_movement_vector()->Vector2:
 	var x_movement:float=Input.get_axis("move_left","move_right")
@@ -54,6 +69,23 @@ func use_station()->void:
 		_can_move=false
 		_nearest_station.use()
 
+func set_nearest_item(I:Item)->void:
+	_nearest_Items.push_back(I)
+
+func remove_nearest_item(I: Item) -> void:
+	_nearest_Items.erase(I)
+
+func get_nearest_item()->Item:
+	if _nearest_Items.is_empty():
+		return null
+	_nearest_Items.sort_custom(sort_items)
+	if not _nearest_Items[0]:
+		return
+	return _nearest_Items[0]
+
+func sort_items(a:Item,b:Item)->bool:
+	return position.distance_to(a.position)<position.distance_to(b.position)
+
 func on_mini_game_complete(_b:bool)->void:
 	_can_move=true
 
@@ -62,3 +94,6 @@ func on_close_cams()->void:
 
 func on_close_file_cabinate()->void:
 	_can_move=true
+
+func modify_movement_multiplyer(muliplyer:float)->void:
+	_speedMultiplyer=_speedMultiplyer*muliplyer

@@ -56,11 +56,19 @@ signal close_file_cabinate()
 func emit_close_file_cabinate()->void:
 	close_file_cabinate.emit()
 
+signal pick_item(i:ItemResource)
+func emit_pick_item(i:ItemResource)->void:
+	pick_item.emit(i)
+
+signal remove_item()
+func emit_remove_item()->void:
+	remove_item.emit()
+
 #------------------------MiniGame------------------------------------
 signal curr_rect_size(size: Rect2i,pos:Vector2i)
 func emit_curr_rect_size(size: Rect2i,pos:Vector2i)->void:
 	curr_rect_size.emit(size,pos)
 
-signal esc_pressed()
-func emit_esc_pressed()->void:
-	esc_pressed.emit()
+signal pause_pressed()
+func emit_pause_pressed()->void:
+	pause_pressed.emit()

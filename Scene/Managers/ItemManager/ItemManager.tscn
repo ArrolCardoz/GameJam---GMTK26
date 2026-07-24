@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://de8abigwu0ny5"]
+
+[ext_resource type="Script" uid="uid://q8x1o4sa3vbt" path="res://Scene/Managers/ItemManager/itemManager.gd" id="1_blo7r"]
+
+[node name="ItemManager" type="Node" unique_id=320840373]
+script = ExtResource("1_blo7r")
+
+[node name="EnergyDrinkTimer" type="Timer" parent="." unique_id=1232990872]
+wait_time = 10.0
+
+[connection signal="timeout" from="EnergyDrinkTimer" to="." method="_on_energy_drink_timer_timeout"]

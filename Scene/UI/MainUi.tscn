@@ -11,12 +11,36 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2039724808]
+[node name="Time" type="VBoxContainer" parent="MarginContainer" unique_id=2039724808]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 
-[node name="Time" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1155757592]
+[node name="Time" type="Label" parent="MarginContainer/Time" unique_id=1155757592]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="Item" type="VBoxContainer" parent="MarginContainer" unique_id=742652504]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="ItemDisplay" type="TextureRect" parent="MarginContainer/Item" unique_id=761483373]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ItemName" type="Label" parent="MarginContainer/Item" unique_id=718226282]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(37.315, 42.395)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+autowrap_mode = 2

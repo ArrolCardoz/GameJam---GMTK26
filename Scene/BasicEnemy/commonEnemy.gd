@@ -19,8 +19,8 @@ func _physics_process(_delta: float) -> void:
 	if not _current_destination:
 		return
 	if !navigation_agent.is_target_reached():
-		var next_path_pos = navigation_agent.get_next_path_position()
-		var nav_point_direction = global_position.direction_to(next_path_pos)
+		var next_path_pos:Vector2 = navigation_agent.get_next_path_position()
+		var nav_point_direction:Vector2 = global_position.direction_to(next_path_pos)
 		velocity=nav_point_direction*BASE_SPEED*_speed_multiplyer
 		move_and_slide()
 	else: if wait_timer.is_stopped():

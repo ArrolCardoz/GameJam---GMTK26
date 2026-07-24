@@ -13,7 +13,7 @@ var _checkpoints:Array[CheckpointPost]
 func _ready() -> void:
 	if not is_instance_valid(checkpointGroup):
 		assert(false,"CheckpointGroup not initialized")
-	for point in checkpointGroup.get_children():
+	for point:CheckpointPost in checkpointGroup.get_children():
 		_checkpoints.push_back(point)
 	_checkpoints.sort_custom(sort_checkpoints)
 	timer.wait_time=max_countdown

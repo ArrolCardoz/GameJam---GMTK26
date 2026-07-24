@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dp4ttpy6g2q58"]
+
+[ext_resource type="Script" uid="uid://de0bwjasdqsey" path="res://Scene/ItemCollectionNode/itemCollectionNode.gd" id="1_2772l"]
+
+[node name="ItemCollectionNode" type="Node" unique_id=176455890 groups=["ItemCollectionNode"]]
+script = ExtResource("1_2772l")

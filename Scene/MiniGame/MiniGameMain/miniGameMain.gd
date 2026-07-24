@@ -22,7 +22,7 @@ func load_level(entered_level:int)->void:
 
 
 func _input(event: InputEvent) -> void:
-	if(event.is_action_pressed("RightClick")):
+	if(event.is_action_pressed("LeftClick")):
 		var mouse_pos:Vector2=get_global_mouse_position()
 		resource_manager.spend_energy(
 			add_block_component.place_tile(
@@ -32,7 +32,7 @@ func _input(event: InputEvent) -> void:
 				map_manager._get_map(GameManager._level))
 				)
 		update_UI()
-	elif(event.is_action_pressed("LeftClick")):
+	elif(event.is_action_pressed("RightClick")):
 		var mouse_pos:Vector2=get_global_mouse_position()
 		resource_manager.add_energy(
 			remove_block_component.remove_tile(mouse_pos,
@@ -61,7 +61,7 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if(event.is_action_pressed("Esc")):
 		get_tree().root.set_input_as_handled()
-		SignalHub.emit_esc_pressed()
+		SignalHub.emit_pause_pressed()
 
 func update_UI()->void:
 	score.text="score:"+str(resource_manager.get_score())

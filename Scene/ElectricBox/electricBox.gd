@@ -28,17 +28,17 @@ func on_mini_game_complete(result:bool)->void:
 	if result:
 		timer.start()
 		_usable=false
-		for stations in _stations_in_range:
+		for stations:Station in _stations_in_range:
 			stations.disable()
 
 
 func scan_stations()->void:
 	var overlapping_areas:Array[Area2D]=electric_range.get_overlapping_areas()
-	for areas in overlapping_areas:
+	for areas:Area2D in overlapping_areas:
 		if areas.get_parent() is Station:
 			_stations_in_range.push_back(areas.get_parent())
 
 func _on_timer_timeout() -> void:
 	_usable=true
-	for stations in _stations_in_range:
+	for stations:Station in _stations_in_range:
 		stations.enable()

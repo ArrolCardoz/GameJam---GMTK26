@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://3iwvtuprlkq1" path="res://Scene/ElectricBox/ElectricBox.tscn" id="13_fxwvd"]
 [ext_resource type="PackedScene" uid="uid://cnfx3csnyyhl6" path="res://Scene/Security/Security.tscn" id="14_5bc0c"]
 [ext_resource type="PackedScene" uid="uid://ebxb0103sqn6" path="res://Scene/FileCabinet/FileCabinate.tscn" id="14_t4hu5"]
+[ext_resource type="PackedScene" uid="uid://dp4ttpy6g2q58" path="res://Scene/ItemCollectionNode/ItemCollectionNode.tscn" id="15_xm42i"]
+[ext_resource type="PackedScene" uid="uid://du5gpvkmeulh8" path="res://Scene/Item/Items/EnergyDrink.tscn" id="16_5hsaf"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_v7uor"]
 vertices = PackedVector2Array(8, -3.234375, 8, 8, -2.6953125, 8, -2.6953125, -3.4140625)
@@ -694,3 +696,8 @@ position = Vector2(393, 317)
 
 [node name="FileCabinate" parent="." unique_id=867951334 instance=ExtResource("14_t4hu5")]
 position = Vector2(1002, 130)
+
+[node name="ItemCollection" parent="." unique_id=176455890 instance=ExtResource("15_xm42i")]
+
+[node name="EnergyDrink" parent="." unique_id=1078103799 instance=ExtResource("16_5hsaf")]
+position = Vector2(902, 257)

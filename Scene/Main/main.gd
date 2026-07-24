@@ -28,7 +28,7 @@ func _ready() -> void:
 	SignalHub.open_file_cabinate.connect(on_open_file_cabinate)
 
 
-	for ports in cam_viewport_list:
+	for ports:CamViewport in cam_viewport_list:
 		ports.sub_viewport.world_2d=sub_viewport.world_2d
 
 
@@ -40,7 +40,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().root.set_input_as_handled()
 		#this is to close
 		on_open_cams()
-	if((event.get_action_strength("Esc")||
+	elif((event.get_action_strength("Esc")||
 		event.get_action_strength("Use"))
 		and filesUI.visible):
 		get_tree().root.set_input_as_handled()
@@ -55,7 +55,7 @@ func on_open_cams()->void:
 
 
 func on_init_cams(cams: Array[Camera2D]) -> void:
-	for i in range(min(cams.size(), cam_viewport_list.size())):
+	for i:int in range(min(cams.size(), cam_viewport_list.size())):
 		cam_viewport_list[i].camera.global_transform = cams[i].global_transform
 		cam_viewport_list[i].camera.zoom=cams[i].zoom
 
