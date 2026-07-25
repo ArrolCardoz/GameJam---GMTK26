@@ -21,7 +21,9 @@ shape = SubResource("CircleShape2D_p7e0v")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1563830920]
 sprite_frames = ExtResource("3_vitwr")
-animation = &"IdelDown"
+animation = &"Drink"
+frame = 8
+frame_progress = 1.0
 offset = Vector2(0, -16)
 
 [node name="AnimationComponent" parent="." unique_id=592712301 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("4_vitwr")]

@@ -390,7 +390,7 @@ animations = [{
 
 [node name="CommonEnemy" unique_id=1300175808 instance=ExtResource("1_c5kdw")]
 y_sort_enabled = true
-collision_mask = 8
+collision_mask = 0
 motion_mode = 1
 script = ExtResource("2_qgjj3")
 

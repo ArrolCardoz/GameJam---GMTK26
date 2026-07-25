@@ -2,7 +2,7 @@ extends Node
 class_name CheckpointManager
 
 static var _cur_time: float = 0.0
-static var max_countdown: float = 15.0
+static var max_countdown: float = 60.0
 
 @onready var timer: Timer = %Timer
 
