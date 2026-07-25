@@ -51,6 +51,8 @@ func delete_item()->void:
 
 func drop_item()->void:
 	print("ITEM DROPPED")
+	if not _item:
+		return
 	var item_instance:Item=ITEM_PACKED_SCENE.instantiate()
 	acquire_item_collection_node()
 	if not is_instance_valid(_item_collection_node):
