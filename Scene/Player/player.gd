@@ -13,7 +13,7 @@ var _nearest_Items:Array[Item]=[]
 var _can_move: bool = true
 
 func _ready() -> void:
-	SignalHub.close_cams.connect(on_close_cams)
+	SignalHub.stop_using_station.connect(on_stop_using_station)
 	SignalHub.mini_game_complete.connect(on_mini_game_complete)
 	SignalHub.close_file_cabinate.connect(on_close_file_cabinate)
 
@@ -45,11 +45,14 @@ func _unhandled_input(event: InputEvent) -> void:
 				item_manager.pick_item(_nearest_Items[0])
 				_nearest_Items.remove_at(0)
 
-	elif event.get_action_strength("UseItem") > 0.0:
-		item_manager.use()
+			elif _nearest_station.position.distance_to(position)>\
+			_nearest_item.position.distance_to(position):
+				item_manager.pick_item(_nearest_Items[0])
+				_nearest_Items.remove_at(0)
+			else :
+				use_station()
 
-	elif event.get_action_strength("DropItem") > 0.0:
-		item_manager.drop_item()
+
 
 func get_movement_vector()->Vector2:
 	var x_movement:float=Input.get_axis("move_left","move_right")
@@ -89,7 +92,7 @@ func sort_items(a:Item,b:Item)->bool:
 func on_mini_game_complete(_b:bool)->void:
 	_can_move=true
 
-func on_close_cams()->void:
+func on_stop_using_station()->void:
 	_can_move=true
 
 func on_close_file_cabinate()->void:

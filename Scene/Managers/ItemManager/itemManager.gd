@@ -40,6 +40,7 @@ func use()->void:
 		energy_drink_timer.start()
 
 func pick_item(pickedItem:Item)->void:
+	if not pickedItem:return
 	if _item:
 		drop_item()
 	SignalHub.emit_pick_item(pickedItem._item_resource)
@@ -57,8 +58,8 @@ func drop_item()->void:
 	acquire_item_collection_node()
 	if not is_instance_valid(_item_collection_node):
 		return
-	_item_collection_node.add_child(item_instance)
 	item_instance._item_resource=_item
+	_item_collection_node.add_child(item_instance)
 	item_instance.init()
 	item_instance.position=_player.position
 	SignalHub.emit_remove_item()

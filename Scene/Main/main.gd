@@ -50,7 +50,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func on_open_cams()->void:
 	cam.visible=!cam.visible
 	if not cam.visible:
-		SignalHub.emit_close_cams()
+		SignalHub.emit_stop_using_station()
 
 
 func on_init_cams(cams: Array[Camera2D]) -> void:

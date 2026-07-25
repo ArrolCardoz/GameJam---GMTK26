@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://ebxb0103sqn6" path="res://Scene/FileCabinet/FileCabinate.tscn" id="14_t4hu5"]
 [ext_resource type="PackedScene" uid="uid://dp4ttpy6g2q58" path="res://Scene/ItemCollectionNode/ItemCollectionNode.tscn" id="15_xm42i"]
 [ext_resource type="PackedScene" uid="uid://du5gpvkmeulh8" path="res://Scene/Item/Items/EnergyDrink.tscn" id="16_5hsaf"]
+[ext_resource type="PackedScene" uid="uid://dhwucm4ebbxkq" path="res://Scene/VendingMachine/VendingMachine.tscn" id="17_5hsaf"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_v7uor"]
 vertices = PackedVector2Array(8, -3.234375, 8, 8, -2.6953125, 8, -2.6953125, -3.4140625)
@@ -710,3 +711,6 @@ y_sort_enabled = true
 
 [node name="EnergyDrink" parent="Entities" unique_id=1078103799 instance=ExtResource("16_5hsaf")]
 position = Vector2(902, 257)
+
+[node name="VendingMachine" parent="Entities" unique_id=5672425 instance=ExtResource("17_5hsaf")]
+position = Vector2(1083, 135)

@@ -24,9 +24,9 @@ signal open_cams()
 func emit_open_cams()->void:
 	open_cams.emit()
 
-signal close_cams()
-func emit_close_cams()->void:
-	close_cams.emit()
+signal stop_using_station()
+func emit_stop_using_station()->void:
+	stop_using_station.emit()
 
 signal init_cams(A:Array[Camera2D])
 func emit_init_cam(A:Array[Camera2D])->void:

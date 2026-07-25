@@ -2,16 +2,35 @@
 
 [ext_resource type="PackedScene" uid="uid://t4rkyd8i668q" path="res://Scene/Station/Station.tscn" id="1_d8jxb"]
 [ext_resource type="Script" uid="uid://br5owwi8er3rx" path="res://Scene/VendingMachine/vendingMachine.gd" id="2_jr7dp"]
+[ext_resource type="PackedScene" uid="uid://du5gpvkmeulh8" path="res://Scene/Item/Items/EnergyDrink.tscn" id="3_c8te3"]
+[ext_resource type="Texture2D" uid="uid://ctcljplki3vpa" path="res://Assets/WendingMachine_ph/VendingMachine.png" id="3_dmb18"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jr7dp"]
+radius = 19.026299
 
 [node name="VendingMachine" unique_id=1740181047 instance=ExtResource("1_d8jxb")]
+y_sort_enabled = true
 script = ExtResource("2_jr7dp")
-energy_drink_scene = null
+energy_drink_scene = ExtResource("3_c8te3")
 
-[node name="UseStationComponent" parent="." index="1" unique_id=244107122]
-script = null
+[node name="Sprite2D" parent="." index="0" unique_id=1397506641]
+position = Vector2(0, -14)
+texture = ExtResource("3_dmb18")
+offset = Vector2(0, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UseStationComponent" parent_id_path=PackedInt32Array(244107122) index="0" unique_id=1337834788]
+position = Vector2(0, -25)
+shape = SubResource("CircleShape2D_jr7dp")
 
 [node name="UsingVending" type="Timer" parent="." index="2" unique_id=293017643]
+unique_name_in_owner = true
 wait_time = 2.0
+one_shot = true
 
 [node name="CanDropping" type="Timer" parent="." index="3" unique_id=1137537865]
+unique_name_in_owner = true
 wait_time = 5.0
+one_shot = true
+
+[connection signal="timeout" from="UsingVending" to="." method="_on_using_vending_timeout"]
+[connection signal="timeout" from="CanDropping" to="." method="_on_can_dropping_timeout"]
