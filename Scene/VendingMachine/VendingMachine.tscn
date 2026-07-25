@@ -12,6 +12,7 @@ radius = 19.026299
 y_sort_enabled = true
 script = ExtResource("2_jr7dp")
 energy_drink_scene = ExtResource("3_c8te3")
+_uses_electricity = true
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397506641]
 texture = ExtResource("3_dmb18")

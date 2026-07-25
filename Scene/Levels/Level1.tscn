@@ -635,7 +635,7 @@ position = Vector2(1133, 127)
 camParentNode = NodePath("../CamCollection/CamCollect")
 
 [node name="Player" parent="Entities" unique_id=596404860 instance=ExtResource("4_fxwvd")]
-position = Vector2(371, 138)
+position = Vector2(1015, 157)
 motion_mode = 1
 
 [node name="CheckpointGroup" type="Node2D" parent="Entities" unique_id=1047208893]
@@ -686,12 +686,15 @@ position = Vector2(261, 185)
 [node name="ElectricBox" parent="Entities" unique_id=764761797 instance=ExtResource("13_fxwvd")]
 position = Vector2(365, 111)
 
+[node name="ElectricBox_2" parent="Entities" unique_id=1740181047 instance=ExtResource("13_fxwvd")]
+position = Vector2(1040, 106)
+
 [node name="CamCollection" type="Node2D" parent="Entities" unique_id=952847281]
 y_sort_enabled = true
 
 [node name="CamCollect" type="Node2D" parent="Entities/CamCollection" unique_id=1510978832]
 
-[node name="Cam" parent="Entities/CamCollection/CamCollect" unique_id=1740181047 instance=ExtResource("12_hav8q")]
+[node name="Cam" parent="Entities/CamCollection/CamCollect" unique_id=408607367 instance=ExtResource("12_hav8q")]
 position = Vector2(403, 206)
 
 [node name="Cam_2" parent="Entities/CamCollection/CamCollect" unique_id=423182802 instance=ExtResource("12_hav8q")]

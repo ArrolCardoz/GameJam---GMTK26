@@ -41,28 +41,31 @@ func _input(event: InputEvent) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("Use"):
-		if _can_move:
-			var _nearest_item: Item = get_nearest_item()
+		if not _can_move: return
 
-			if _nearest_station == null and _nearest_item == null:
-				return
+		var valid_station:Station= _nearest_station\
+		 if (_nearest_station != null and _nearest_station._usable) else null
+		var _nearest_item: Item = get_nearest_item()
 
-			elif _nearest_station == null:
+		if valid_station == null and _nearest_item == null:
+			return
+
+		elif valid_station == null and _nearest_item != null:
+			item_manager.pick_item(_nearest_item)
+			_nearest_Items.erase(_nearest_item)
+
+		elif _nearest_item == null and valid_station != null:
+			use_station()
+
+		else:
+			var dist_to_station: float = valid_station.global_position.distance_to(global_position)
+			var dist_to_item: float = _nearest_item.global_position.distance_to(global_position)
+
+			if dist_to_item < dist_to_station:
 				item_manager.pick_item(_nearest_item)
 				_nearest_Items.erase(_nearest_item)
-
-			elif _nearest_item == null:
-				use_station()
-
 			else:
-				var dist_to_station: float = _nearest_station.global_position.distance_to(global_position)
-				var dist_to_item: float = _nearest_item.global_position.distance_to(global_position)
-
-				if dist_to_item < dist_to_station:
-					item_manager.pick_item(_nearest_item)
-					_nearest_Items.erase(_nearest_item)
-				else:
-					use_station()
+				use_station()
 
 func get_movement_vector()->Vector2:
 	var x_movement:float=Input.get_axis("move_left","move_right")
