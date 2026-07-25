@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dpkc3gfhcog38" path="res://Scene/Levels/Level1.tscn" id="2_jytrb"]
 [ext_resource type="PackedScene" uid="uid://delo6b4tdad4l" path="res://Scene/Security/CamViewport/CamViewport.tscn" id="3_jm03u"]
 [ext_resource type="PackedScene" uid="uid://ch24ek3j1fatc" path="res://Scene/FileCabinet/FilesUI.tscn" id="5_66shk"]
+[ext_resource type="PackedScene" uid="uid://btaant8tisysb" path="res://Scene/UI/PauseMenu.tscn" id="6_l12wf"]
 
 [node name="Main" type="Node" unique_id=36756469]
 script = ExtResource("1_l12wf")
@@ -71,3 +72,5 @@ layout_mode = 2
 [node name="FilesUI" parent="." unique_id=508763593 instance=ExtResource("5_66shk")]
 unique_name_in_owner = true
 visible = false
+
+[node name="PauseMenu" parent="." unique_id=1410402844 instance=ExtResource("6_l12wf")]

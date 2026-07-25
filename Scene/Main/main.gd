@@ -26,7 +26,7 @@ func _ready() -> void:
 	SignalHub.play_mini_game.connect(on_play_mini_game)
 	SignalHub.mini_game_complete.connect(on_mini_game_complete)
 	SignalHub.open_file_cabinate.connect(on_open_file_cabinate)
-
+	SignalHub.emit_start_game()
 
 	for ports:CamViewport in cam_viewport_list:
 		ports.sub_viewport.world_2d=sub_viewport.world_2d
@@ -45,6 +45,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		and filesUI.visible):
 		get_tree().root.set_input_as_handled()
 		on_close_file_cabinate()
+	elif(event.is_action_pressed("Esc")):
+		SignalHub.emit_esc_pressed()
+		get_tree().root.set_input_as_handled()
 
 
 func on_open_cams()->void:

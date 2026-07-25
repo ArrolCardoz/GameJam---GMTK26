@@ -653,18 +653,6 @@ position = Vector2(425, 7)
 [node name="CommonEnemy_6" parent="Entities/Enemies" unique_id=610341814 instance=ExtResource("9_o6f2b")]
 position = Vector2(495, 180)
 
-[node name="ElectricBox" parent="Entities" unique_id=764761797 instance=ExtResource("13_fxwvd")]
-position = Vector2(167, -357)
-
-[node name="ElectricBox_2" parent="Entities" unique_id=2120427562 instance=ExtResource("13_fxwvd")]
-position = Vector2(-265, -402)
-
-[node name="ElectricBox_3" parent="Entities" unique_id=1740181047 instance=ExtResource("13_fxwvd")]
-position = Vector2(-312, 414)
-
-[node name="ElectricBox_4" parent="Entities" unique_id=704262391 instance=ExtResource("13_fxwvd")]
-position = Vector2(265, 368)
-
 [node name="CamCollection" type="Node2D" parent="Entities" unique_id=952847281]
 y_sort_enabled = true
 
@@ -685,11 +673,57 @@ position = Vector2(393, 317)
 [node name="FileCabinate" parent="Entities" unique_id=867951334 instance=ExtResource("14_t4hu5")]
 position = Vector2(1002, 130)
 
+[node name="VendingMachines" type="Node2D" parent="Entities" unique_id=458790253]
+
+[node name="VendingMachine" parent="Entities/VendingMachines" unique_id=5672425 instance=ExtResource("17_5hsaf")]
+position = Vector2(605, 411)
+
+[node name="VendingMachine_2" parent="Entities/VendingMachines" unique_id=970141303 instance=ExtResource("17_5hsaf")]
+position = Vector2(506, 636)
+
+[node name="VendingMachine_3" parent="Entities/VendingMachines" unique_id=985745860 instance=ExtResource("17_5hsaf")]
+position = Vector2(561, -37)
+
+[node name="VendingMachine_4" parent="Entities/VendingMachines" unique_id=1374574418 instance=ExtResource("17_5hsaf")]
+position = Vector2(-560, -37)
+
+[node name="VendingMachine_5" parent="Entities/VendingMachines" unique_id=1736712784 instance=ExtResource("17_5hsaf")]
+position = Vector2(-746, -467)
+
+[node name="VendingMachine_6" parent="Entities/VendingMachines" unique_id=2068070191 instance=ExtResource("17_5hsaf")]
+position = Vector2(-354, -664)
+
+[node name="VendingMachine_7" parent="Entities/VendingMachines" unique_id=1196025751 instance=ExtResource("17_5hsaf")]
+position = Vector2(284, -664)
+
+[node name="VendingMachine_8" parent="Entities/VendingMachines" unique_id=972944803 instance=ExtResource("17_5hsaf")]
+position = Vector2(-70, -38)
+
+[node name="VendingMachine_9" parent="Entities/VendingMachines" unique_id=260396343 instance=ExtResource("17_5hsaf")]
+position = Vector2(-305, -238)
+
+[node name="VendingMachine_10" parent="Entities/VendingMachines" unique_id=212322394 instance=ExtResource("17_5hsaf")]
+position = Vector2(268, -286)
+
+[node name="VendingMachine_11" parent="Entities/VendingMachines" unique_id=1024698249 instance=ExtResource("17_5hsaf")]
+position = Vector2(-224, 633)
+
+[node name="ElectricBox_5" type="Node2D" parent="Entities" unique_id=131789473]
+
+[node name="ElectricBox" parent="Entities/ElectricBox_5" unique_id=764761797 instance=ExtResource("13_fxwvd")]
+position = Vector2(167, -357)
+
+[node name="ElectricBox_2" parent="Entities/ElectricBox_5" unique_id=2120427562 instance=ExtResource("13_fxwvd")]
+position = Vector2(-265, -402)
+
+[node name="ElectricBox_3" parent="Entities/ElectricBox_5" unique_id=1740181047 instance=ExtResource("13_fxwvd")]
+position = Vector2(-312, 414)
+
+[node name="ElectricBox_4" parent="Entities/ElectricBox_5" unique_id=704262391 instance=ExtResource("13_fxwvd")]
+position = Vector2(265, 368)
+
 [node name="ItemCollection" parent="Entities" unique_id=176455890 instance=ExtResource("15_xm42i")]
 y_sort_enabled = true
-
-[node name="VendingMachine" parent="Entities" unique_id=5672425 instance=ExtResource("17_5hsaf")]
-position = Vector2(1083, 135)
 
 [node name="DoorGenerator" parent="Entities" unique_id=437059155 instance=ExtResource("11_o6f2b")]
 position = Vector2(183, -687)

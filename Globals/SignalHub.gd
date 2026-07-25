@@ -64,6 +64,18 @@ signal remove_item()
 func emit_remove_item()->void:
 	remove_item.emit()
 
+signal start_game()
+func emit_start_game()->void:
+	start_game.emit()
+
+signal game_over(b:bool)
+func emit_game_over(b:bool)->void:
+	game_over.emit(b)
+
+signal esc_pressed()
+func emit_esc_pressed()->void:
+	esc_pressed.emit()
+
 #------------------------MiniGame------------------------------------
 signal curr_rect_size(size: Rect2i,pos:Vector2i)
 func emit_curr_rect_size(size: Rect2i,pos:Vector2i)->void:

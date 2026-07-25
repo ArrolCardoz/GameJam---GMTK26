@@ -16,15 +16,28 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="Time" type="VBoxContainer" parent="MarginContainer" unique_id=2039724808]
+[node name="CheckpointTime" type="VBoxContainer" parent="MarginContainer" unique_id=2039724808]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 
-[node name="Time" type="Label" parent="MarginContainer/Time" unique_id=1155757592]
+[node name="Time" type="Label" parent="MarginContainer/CheckpointTime" unique_id=1155757592]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
+
+[node name="GameTime" type="VBoxContainer" parent="MarginContainer" unique_id=431232279]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="GameTime" type="Label" parent="MarginContainer/GameTime" unique_id=710229332]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "11:00 AM"
 
 [node name="Item" type="VBoxContainer" parent="MarginContainer" unique_id=742652504]
 layout_mode = 2

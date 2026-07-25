@@ -15,6 +15,8 @@ const levels:Array[MiniGameLevel]=[
 @export var threshold: float = 0.2
 @export var freq:float=0.8
 
+
+
 func set_level(level:int)->void:_level=level
 
 func initilize_level(level:int,tileMap:TileMapLayer)->void:
