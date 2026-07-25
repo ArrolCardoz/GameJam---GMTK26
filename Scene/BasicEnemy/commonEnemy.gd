@@ -44,7 +44,6 @@ func _get_next_dest()->void:
 		navigation_agent.target_position = _current_destination.global_position
 
 func investigate(location:Vector2)->void:
-	print("INVESTIGATE")
 	stop_inspecting()
 	navigation_agent.target_position = location
 

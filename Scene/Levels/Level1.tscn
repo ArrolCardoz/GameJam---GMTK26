@@ -665,6 +665,7 @@ position = Vector2(400, 208)
 [node name="EnemyCheckpoint_2" parent="Entities/EnemyPertrolPoint" unique_id=1670461185 instance=ExtResource("8_5hsaf")]
 position = Vector2(569, 209)
 checkpoint_id = 1
+routing_post = true
 
 [node name="EnemyCheckpoint_3" parent="Entities/EnemyPertrolPoint" unique_id=920378192 instance=ExtResource("8_5hsaf")]
 position = Vector2(568, 328)
@@ -673,6 +674,7 @@ checkpoint_id = 2
 [node name="EnemyCheckpoint_4" parent="Entities/EnemyPertrolPoint" unique_id=1309675829 instance=ExtResource("8_5hsaf")]
 position = Vector2(395, 330)
 checkpoint_id = 3
+routing_post = true
 
 [node name="Enemies" type="Node2D" parent="Entities" unique_id=904218466]
 y_sort_enabled = true
