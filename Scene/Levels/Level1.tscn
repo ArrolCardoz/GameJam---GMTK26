@@ -709,8 +709,17 @@ position = Vector2(1002, 130)
 [node name="ItemCollection" parent="Entities" unique_id=176455890 instance=ExtResource("15_xm42i")]
 y_sort_enabled = true
 
-[node name="EnergyDrink" parent="Entities" unique_id=1078103799 instance=ExtResource("16_5hsaf")]
-position = Vector2(902, 257)
+[node name="EnergyDrink" parent="Entities/ItemCollection" unique_id=1078103799 instance=ExtResource("16_5hsaf")]
+position = Vector2(893, 255)
+
+[node name="EnergyDrink_2" parent="Entities/ItemCollection" unique_id=998913163 instance=ExtResource("16_5hsaf")]
+position = Vector2(928, 255)
+
+[node name="EnergyDrink_3" parent="Entities/ItemCollection" unique_id=1069848079 instance=ExtResource("16_5hsaf")]
+position = Vector2(931, 294)
+
+[node name="EnergyDrink_4" parent="Entities/ItemCollection" unique_id=1115490148 instance=ExtResource("16_5hsaf")]
+position = Vector2(889, 296)
 
 [node name="VendingMachine" parent="Entities" unique_id=5672425 instance=ExtResource("17_5hsaf")]
 position = Vector2(1083, 135)

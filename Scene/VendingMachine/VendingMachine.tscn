@@ -14,12 +14,11 @@ script = ExtResource("2_jr7dp")
 energy_drink_scene = ExtResource("3_c8te3")
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397506641]
-position = Vector2(0, -14)
 texture = ExtResource("3_dmb18")
 offset = Vector2(0, -16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UseStationComponent" parent_id_path=PackedInt32Array(244107122) index="0" unique_id=1337834788]
-position = Vector2(0, -25)
+position = Vector2(0, -16)
 shape = SubResource("CircleShape2D_jr7dp")
 
 [node name="UsingVending" type="Timer" parent="." index="2" unique_id=293017643]

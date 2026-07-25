@@ -10,4 +10,6 @@ energy_drink_buff_duration = 5.0
 wait_time = 10.0
 one_shot = true
 
+[node name="TimerCollection" type="Node" parent="." unique_id=1827136614]
+
 [connection signal="timeout" from="EnergyDrinkTimer" to="." method="_on_energy_drink_timer_timeout"]

@@ -19,6 +19,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	print(_speedMultiplyer)
 	if not _can_move:
 		return
 	var movement_vector:Vector2=get_movement_vector()
@@ -33,26 +34,36 @@ func _input(event: InputEvent) -> void:
 		SignalHub.emit_reset_time()
 	elif(event.is_action_pressed("2")):
 		SignalHub.emit_modify_wait_time(1.1)
+	elif event.is_action_pressed("UseItem"):
+		item_manager.use()
+
+	elif event.is_action_pressed("DropItem"):
+		item_manager.drop_item()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("Use"):
 		if _can_move:
 			var _nearest_item: Item = get_nearest_item()
 
-			if _nearest_station != null:
-				use_station()
-			elif _nearest_item != null and not _nearest_Items.is_empty():
-				item_manager.pick_item(_nearest_Items[0])
-				_nearest_Items.remove_at(0)
+			if _nearest_station == null and _nearest_item == null:
+				return
 
-			elif _nearest_station.position.distance_to(position)>\
-			_nearest_item.position.distance_to(position):
-				item_manager.pick_item(_nearest_Items[0])
-				_nearest_Items.remove_at(0)
-			else :
+			elif _nearest_station == null:
+				item_manager.pick_item(_nearest_item)
+				_nearest_Items.erase(_nearest_item)
+
+			elif _nearest_item == null:
 				use_station()
 
+			else:
+				var dist_to_station: float = _nearest_station.global_position.distance_to(global_position)
+				var dist_to_item: float = _nearest_item.global_position.distance_to(global_position)
 
+				if dist_to_item < dist_to_station:
+					item_manager.pick_item(_nearest_item)
+					_nearest_Items.erase(_nearest_item)
+				else:
+					use_station()
 
 func get_movement_vector()->Vector2:
 	var x_movement:float=Input.get_axis("move_left","move_right")

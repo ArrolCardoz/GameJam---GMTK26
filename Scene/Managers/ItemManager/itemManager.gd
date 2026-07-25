@@ -6,6 +6,7 @@ const ENERGY_DRINK_INVERSE :float= 1.0 / ENERGY_DRINK_MOVEMENT_BUFF
 const ITEM_PACKED_SCENE:PackedScene=preload("uid://bo1phcd6n6ol8")
 
 @onready var energy_drink_timer: Timer = $EnergyDrinkTimer
+@onready var timer_collection: Node = $TimerCollection
 
 @export var energy_drink_buff_duration:float=10.
 
@@ -33,11 +34,16 @@ func acquire_item_collection_node() -> void:
 func use()->void:
 	if not _item:return
 	if _item.ItemID=="EnergyDrink":
-		print("ITEM USED")
 		delete_item()
 		SignalHub.emit_remove_item()
 		_player.modify_movement_multiplyer(ENERGY_DRINK_MOVEMENT_BUFF)
-		energy_drink_timer.start()
+		var drink_timer :Timer= Timer.new()
+		drink_timer.wait_time = energy_drink_buff_duration
+		drink_timer.one_shot = true
+		drink_timer.autostart=true
+		add_child(drink_timer)
+		drink_timer.timeout.connect(_on_energy_drink_timer_timeout)
+
 
 func pick_item(pickedItem:Item)->void:
 	if not pickedItem:return
@@ -51,7 +57,6 @@ func delete_item()->void:
 	_item=null
 
 func drop_item()->void:
-	print("ITEM DROPPED")
 	if not _item:
 		return
 	var item_instance:Item=ITEM_PACKED_SCENE.instantiate()
