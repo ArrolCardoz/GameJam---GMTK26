@@ -7,6 +7,7 @@
 size = Vector2(14, 20)
 
 [node name="CheckpointPost" type="Node2D" unique_id=228629831]
+y_sort_enabled = true
 script = ExtResource("1_qiyhd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1140498792]

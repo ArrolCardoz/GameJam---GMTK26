@@ -7,10 +7,12 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_p7e0v"]
 
 [node name="Player" type="CharacterBody2D" unique_id=596404860 groups=["Player"]]
+y_sort_enabled = true
 collision_mask = 0
 script = ExtResource("1_s60e6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=394190693]
+y_sort_enabled = true
 position = Vector2(0, -8)
 texture = ExtResource("1_dsw18")
 hframes = 4

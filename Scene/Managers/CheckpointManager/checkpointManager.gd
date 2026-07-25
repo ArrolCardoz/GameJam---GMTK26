@@ -6,7 +6,7 @@ static var max_countdown: float = 15.0
 
 @onready var timer: Timer = %Timer
 
-@export var checkpointGroup:Node
+@export var checkpointGroup:Node2D
 
 var _checkpoints:Array[CheckpointPost]
 

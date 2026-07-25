@@ -1,4 +1,4 @@
-extends Node
+extends Node2D
 class_name Level
 
 @onready var checkpoint_manager: CheckpointManager = $CheckpointManager

@@ -13,6 +13,7 @@ radius = 38.0
 radius = 407.0049
 
 [node name="ElectricBox" unique_id=1740181047 instance=ExtResource("1_xc5yd")]
+y_sort_enabled = true
 script = ExtResource("2_2lhbo")
 _cooldown = 10.0
 _level_pool = Array[ExtResource("3_q14h6")]([ExtResource("4_887p7")])

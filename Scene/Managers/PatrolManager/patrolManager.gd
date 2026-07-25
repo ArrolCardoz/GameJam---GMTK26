@@ -2,8 +2,8 @@ extends Node
 class_name PatrolManager
 
 
-@export var patrol_points:Node
-@export var enemy_node:Node
+@export var patrol_points:Node2D
+@export var enemy_node:Node2D
 
 
 var _checkpoints:Array[EnemyCheckpoint]

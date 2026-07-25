@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dhwucm4ebbxkq"]
+
+[ext_resource type="PackedScene" uid="uid://t4rkyd8i668q" path="res://Scene/Station/Station.tscn" id="1_d8jxb"]
+[ext_resource type="Script" uid="uid://br5owwi8er3rx" path="res://Scene/VendingMachine/vendingMachine.gd" id="2_jr7dp"]
+
+[node name="VendingMachine" unique_id=1740181047 instance=ExtResource("1_d8jxb")]
+script = ExtResource("2_jr7dp")
+energy_drink_scene = null
+
+[node name="UseStationComponent" parent="." index="1" unique_id=244107122]
+script = null
+
+[node name="UsingVending" type="Timer" parent="." index="2" unique_id=293017643]
+wait_time = 2.0
+
+[node name="CanDropping" type="Timer" parent="." index="3" unique_id=1137537865]
+wait_time = 5.0

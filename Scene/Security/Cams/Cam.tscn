@@ -8,11 +8,13 @@
 radius = 6.0
 
 [node name="Cam" unique_id=1740181047 instance=ExtResource("1_ydf48")]
+y_sort_enabled = true
 script = ExtResource("1_5g01b")
 cam_zoom = 2.0
 _uses_electricity = true
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397506641]
+y_sort_enabled = true
 texture = ExtResource("2_ydf48")
 region_enabled = true
 region_rect = Rect2(0, 46.33592, 14.605324, 17.664082)

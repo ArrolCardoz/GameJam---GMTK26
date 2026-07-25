@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" uid="uid://de0bwjasdqsey" path="res://Scene/ItemCollectionNode/itemCollectionNode.gd" id="1_2772l"]
 
-[node name="ItemCollectionNode" type="Node" unique_id=176455890 groups=["ItemCollectionNode"]]
+[node name="ItemCollectionNode" type="Node2D" unique_id=2041302426 groups=["ItemCollectionNode"]]
 script = ExtResource("1_2772l")
