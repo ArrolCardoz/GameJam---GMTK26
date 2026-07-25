@@ -10,6 +10,7 @@ var _inspect_step: int = 0
 @onready var navigation_agent: NavigationAgent2D = %NavigationAgent2D
 @onready var wait_timer: Timer = %WaitTimer
 @onready var sight: Area2D = $Sight
+@onready var animation_component: AnimationComponent = $AnimationComponent
 
 func _ready() -> void:
 	_patrol_manager=get_tree().get_first_node_in_group(Constants.GROUPS[Enums.GroupID.PatrolManager])
@@ -24,12 +25,14 @@ func _physics_process(_delta: float) -> void:
 		var next_path_pos:Vector2 = navigation_agent.get_next_path_position()
 		var nav_point_direction:Vector2 = global_position.direction_to(next_path_pos)
 		velocity=nav_point_direction*BASE_SPEED*_speed_multiplyer
+		animation_component.update_animation_and_direction(nav_point_direction)
 		move_and_slide()
 		if velocity.length_squared() > 0.0:
 			sight.look_at(global_position + velocity)
 	else:
 		if wait_timer.is_stopped():
 			_inspect_step=0
+			animation_component.playIdel()
 			wait_timer.start()
 
 

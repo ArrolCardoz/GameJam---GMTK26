@@ -6,6 +6,6 @@
 collision_layer = 2
 script = ExtResource("1_2jn22")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1254400962]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1159047421]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1537364378]

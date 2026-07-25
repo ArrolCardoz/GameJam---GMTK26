@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://bbgmptp7rwmyu"]
 
-[ext_resource type="Texture2D" uid="uid://b24gmgpecfdw7" path="res://Assets/Character_ph/basic_charakter_spritesheet.png" id="1_dsw18"]
 [ext_resource type="Script" uid="uid://bp572xjvyk0w3" path="res://Scene/Player/player.gd" id="1_s60e6"]
 [ext_resource type="PackedScene" uid="uid://de8abigwu0ny5" path="res://Scene/Managers/ItemManager/ItemManager.tscn" id="3_e35vl"]
+[ext_resource type="SpriteFrames" uid="uid://dmkapfai23u64" path="res://Resources/Animation/PlayerAnimation.tres" id="3_vitwr"]
+[ext_resource type="PackedScene" uid="uid://bc45jy0lfcioq" path="res://Scene/Components/AnimationComponent/AnimationComponent.tscn" id="4_vitwr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_p7e0v"]
 
@@ -11,16 +12,17 @@ y_sort_enabled = true
 collision_mask = 0
 script = ExtResource("1_s60e6")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=394190693]
-y_sort_enabled = true
-position = Vector2(0, -8)
-texture = ExtResource("1_dsw18")
-hframes = 4
-vframes = 4
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=654058848]
 light_mask = 2
-position = Vector2(0, -8)
+position = Vector2(0, -10)
 shape = SubResource("CircleShape2D_p7e0v")
 
 [node name="ItemManager" parent="." unique_id=320840373 instance=ExtResource("3_e35vl")]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1563830920]
+sprite_frames = ExtResource("3_vitwr")
+animation = &"IdelDown"
+offset = Vector2(0, -16)
+
+[node name="AnimationComponent" parent="." unique_id=592712301 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("4_vitwr")]
+animated_sprite = NodePath("../AnimatedSprite2D")

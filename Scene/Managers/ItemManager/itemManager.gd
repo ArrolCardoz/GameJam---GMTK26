@@ -36,6 +36,8 @@ func use()->void:
 	if _item.ItemID=="EnergyDrink":
 		delete_item()
 		SignalHub.emit_remove_item()
+		if _player.animation_component.animated_sprite.animation=="IdelDown":
+			_player.animation_component.playDrink()
 		_player.modify_movement_multiplyer(ENERGY_DRINK_MOVEMENT_BUFF)
 		var drink_timer :Timer= Timer.new()
 		drink_timer.wait_time = energy_drink_buff_duration

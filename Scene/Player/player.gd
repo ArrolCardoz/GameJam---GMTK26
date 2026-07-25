@@ -5,6 +5,7 @@ const BASE_SPEED:float=200.
 const GROUP_NAME:String="Player"
 
 @onready var item_manager: ItemManager = $ItemManager
+@onready var animation_component: AnimationComponent = $AnimationComponent
 
 @export var _speedMultiplyer:float=1.
 
@@ -21,11 +22,25 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if not _can_move:
+		animation_component.playIdel()
 		return
-	var movement_vector:Vector2=get_movement_vector()
-	movement_vector.normalized()
-	velocity=movement_vector * BASE_SPEED*_speedMultiplyer
-	move_and_slide()
+
+	var movement_vector:Vector2 = get_movement_vector()
+
+	if movement_vector != Vector2.ZERO:
+		movement_vector = movement_vector.normalized()
+		velocity = movement_vector * BASE_SPEED * _speedMultiplyer
+
+		animation_component.update_animation_and_direction(movement_vector)
+
+		move_and_slide()
+	else:
+		velocity = Vector2.ZERO
+		if animation_component.animated_sprite.animation=="Drink" and \
+		animation_component.animated_sprite.is_playing():return
+		animation_component.playIdel()
+
+
 
 func _input(event: InputEvent) -> void:
 	if not _can_move:
