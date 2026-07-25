@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name Player
 
-const BASE_SPEED:float=100.
+const BASE_SPEED:float=200.
 const GROUP_NAME:String="Player"
 
 @onready var item_manager: ItemManager = $ItemManager

@@ -50,7 +50,6 @@ func scan_stations_and_enemies()->void:
 		elif areas.get_parent() is CommonEnemy:
 			_enemies_in_range.push_back(areas.get_parent())
 	print(_enemies_in_range)
-	print(_stations_in_range)
 
 
 

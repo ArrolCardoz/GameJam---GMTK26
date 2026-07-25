@@ -20,7 +20,6 @@ func use() -> void:
 		SignalHub.emit_stop_using_station()
 		return
 	_using=true
-	print("USING VENDING MACHINE")
 	using_vending.start()
 
 

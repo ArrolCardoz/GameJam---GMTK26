@@ -3,12 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://c1px6yix4ic2k" path="res://Scene/BasicEnemy/BasicEnemy.tscn" id="1_c5kdw"]
 [ext_resource type="Script" uid="uid://ge3482wtwowf" path="res://Scene/BasicEnemy/commonEnemy.gd" id="2_qgjj3"]
 [ext_resource type="Texture2D" uid="uid://b24gmgpecfdw7" path="res://Assets/Character_ph/basic_charakter_spritesheet.png" id="3_nkkhs"]
+[ext_resource type="PackedScene" uid="uid://rqd6pr0jmedq" path="res://Scene/Components/DetectEnemyComponent/DetectEnemyComponent.tscn" id="4_bpwoo"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bpwoo"]
 
 [node name="CommonEnemy" unique_id=1300175808 instance=ExtResource("1_c5kdw")]
 y_sort_enabled = true
-collision_layer = 2
 collision_mask = 0
 motion_mode = 1
 script = ExtResource("2_qgjj3")
@@ -39,5 +39,8 @@ collision_layer = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sight" index="0" unique_id=1228276691]
 polygon = PackedVector2Array(0, 0, 64, 64, 64, -64)
+
+[node name="DetectEnemyComponent" parent="." index="5" unique_id=1978522477 node_paths=PackedStringArray("parent_item") instance=ExtResource("4_bpwoo")]
+parent_item = NodePath("..")
 
 [connection signal="timeout" from="WaitTimer" to="." method="_on_timer_timeout"]

@@ -40,7 +40,6 @@ func _input(event: InputEvent) -> void:
 		update_UI()
 	elif(event.is_action_pressed("Enter")):
 		var result:int=calculate_score.initialize_grid(map_manager._get_map(GameManager._level))
-		print(_goal,' ',result)
 		SignalHub.emit_mini_game_complete(_goal<=result)
 		call_deferred("queue_free")
 	elif(event.is_action_pressed("ResetLevel")):

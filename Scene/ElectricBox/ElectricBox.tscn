@@ -28,7 +28,7 @@ position = Vector2(0, 1)
 shape = SubResource("CircleShape2D_xc5yd")
 
 [node name="Electric_range" type="Area2D" parent="." index="2" unique_id=690148329]
-collision_layer = 4
+collision_layer = 0
 collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Electric_range" index="0" unique_id=325849374]

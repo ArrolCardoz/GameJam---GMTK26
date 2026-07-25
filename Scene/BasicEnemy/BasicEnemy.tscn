@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cj55qwpdkrcpu" path="res://Scene/BasicEnemy/basicEnemy.gd" id="1_2jn22"]
 
 [node name="BasicEnemy" type="CharacterBody2D" unique_id=1300175808]
+collision_layer = 2
 script = ExtResource("1_2jn22")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1254400962]
