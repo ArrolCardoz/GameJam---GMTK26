@@ -27,6 +27,8 @@ func _ready() -> void:
 	for enemy:BasicEnemy in enemy_node.get_children():
 		if !enemy || not enemy is BasicEnemy:continue
 		var checkpoint_index:int = int(floor(float(i) / float(num_enemy) * _checkpoints.size()))
+		print(checkpoint_index)
+		print(_checkpoints[checkpoint_index])
 		enemy._current_destination = _checkpoints[checkpoint_index]
 		i += 1
 

@@ -12,6 +12,7 @@ const ALERT_OFFEST:Vector2=Vector2(0.,32.)
 var _stations_in_range:Array[Station]
 var _enemies_in_range:Array[CommonEnemy]
 var _player:Player
+var _using:bool=false
 
 func _ready() -> void:
 	SignalHub.mini_game_complete.connect(on_mini_game_complete)
@@ -25,12 +26,14 @@ func _on_fully_ready() -> void:
 func use()->void:
 	if _level_pool.size()<1:return
 	if _usable:
+		_using=true
 		var rand_level:MiniGameLevel=_level_pool.pick_random()
 		acquire_player()
 		SignalHub.emit_play_mini_game(rand_level,_player._minigame_energy)
 
 func on_mini_game_complete(result:bool)->void:
-	if result:
+	if result and _using:
+		_using=false
 		scan_stations_and_enemies()
 		timer.start()
 		_usable=false
