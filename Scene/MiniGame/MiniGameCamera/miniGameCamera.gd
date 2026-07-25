@@ -10,9 +10,10 @@ func _ready() -> void:
 
 
 func move_cam(used_rect: Rect2i,pos:Vector2i)->void:
-	if(used_rect.size.x==0||used_rect.size.y%2==1):
+	if(used_rect.size==Vector2i.ZERO):
 		zoom=DEFAULT_ZOOM
 		return
+
 	if(used_rect.size.x%2==1||used_rect.size.y%2==1):
 		@warning_ignore("integer_division")
 		position=used_rect.get_center()*Constants.TILE_SIZE+\
