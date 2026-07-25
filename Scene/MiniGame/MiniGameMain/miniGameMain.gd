@@ -14,7 +14,6 @@ class_name MiniGameMain
 var _goal:int=0
 
 func _ready() -> void:
-	stack_level_component.new_level(1,map_manager)
 	update_UI()
 
 func load_level(entered_level:int)->void:
@@ -41,21 +40,10 @@ func _input(event: InputEvent) -> void:
 	elif(event.is_action_pressed("Enter")):
 		var result:int=calculate_score.initialize_grid(map_manager._get_map(GameManager._level))
 		SignalHub.emit_mini_game_complete(_goal<=result)
+		print(result)
 		call_deferred("queue_free")
 	elif(event.is_action_pressed("ResetLevel")):
 		stack_level_component.new_level(1,map_manager)
-	elif(event.is_action_pressed("1")):
-		stack_level_component.new_level(1,map_manager)
-	elif(event.is_action_pressed("2")):
-		stack_level_component.new_level(2,map_manager)
-	elif(event.is_action_pressed("3")):
-		stack_level_component.new_level(3,map_manager)
-	elif(event.is_action_pressed("4")):
-		stack_level_component.new_level(4,map_manager)
-	elif(event.is_action_pressed("5")):
-		stack_level_component.new_level(5,map_manager)
-	elif(event.is_action_pressed("6")):
-		stack_level_component.new_level(6,map_manager)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -72,3 +60,6 @@ func set_goal(n:int)->void:
 
 func get_goal()->int:
 	return _goal
+
+func set_energy(i:int)->void:
+	resource_manager.set_energy(i)

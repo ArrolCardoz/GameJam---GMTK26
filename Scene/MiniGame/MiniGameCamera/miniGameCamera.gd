@@ -1,12 +1,18 @@
 extends Camera2D
 class_name MiniGameCamera
 const PADDING_MULTIPLIER:float=0.5
+const DEFAULT_ZOOM:Vector2=Vector2(5.63,5.63)
+
 
 func _ready() -> void:
 	SignalHub.curr_rect_size.connect(move_cam)
+	pass
 
 
 func move_cam(used_rect: Rect2i,pos:Vector2i)->void:
+	if(used_rect.size.x==0||used_rect.size.y%2==1):
+		zoom=DEFAULT_ZOOM
+		return
 	if(used_rect.size.x%2==1||used_rect.size.y%2==1):
 		@warning_ignore("integer_division")
 		position=used_rect.get_center()*Constants.TILE_SIZE+\

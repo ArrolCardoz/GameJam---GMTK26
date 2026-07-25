@@ -32,9 +32,9 @@ signal init_cams(A:Array[Camera2D])
 func emit_init_cam(A:Array[Camera2D])->void:
 	init_cams.emit(A)
 
-signal play_mini_game(level:MiniGameLevel)
-func emit_play_mini_game(level:MiniGameLevel)->void:
-	play_mini_game.emit(level)
+signal play_mini_game(level:MiniGameLevel,energy:int)
+func emit_play_mini_game(level:MiniGameLevel,energy:int)->void:
+	play_mini_game.emit(level,energy)
 
 signal mini_game_complete(result:bool)
 func emit_mini_game_complete(result:bool)->void:

@@ -8,8 +8,8 @@ const levels:Array[MiniGameLevel]=[
  preload("uid://wmxknu3it0wh"),
  preload("uid://2inmwt6oj3ai"),
  preload("uid://bplb3phd7fxh3"),
- preload("uid://dl1jcak2oxm74")
-
+ preload("uid://dl1jcak2oxm74"),
+ preload("uid://b2t1qgj8urj5w")
 	]
 @export var seed_value: int = 12345
 @export var threshold: float = 0.2
@@ -44,4 +44,5 @@ func initilize_level(level:int,tileMap:TileMapLayer)->void:
 			else:
 				var TileCoord:Vector2i=Constants.TILE_SET_MAPPING[currTile]
 				tileMap.set_cell(Vector2i(x, y), 0,TileCoord)
+	print(tileMap.get_used_rect(),tileMap.position)
 	SignalHub.emit_curr_rect_size(tileMap.get_used_rect(),tileMap.position)

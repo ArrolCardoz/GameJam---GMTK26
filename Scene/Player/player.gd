@@ -11,6 +11,7 @@ const GROUP_NAME:String="Player"
 var _nearest_station:Station
 var _nearest_Items:Array[Item]=[]
 var _can_move: bool = true
+var _minigame_energy:int=60
 
 func _ready() -> void:
 	SignalHub.stop_using_station.connect(on_stop_using_station)
@@ -103,6 +104,7 @@ func sort_items(a:Item,b:Item)->bool:
 	return position.distance_to(a.position)<position.distance_to(b.position)
 
 func on_mini_game_complete(_b:bool)->void:
+	_minigame_energy+=5
 	_can_move=true
 
 func on_stop_using_station()->void:

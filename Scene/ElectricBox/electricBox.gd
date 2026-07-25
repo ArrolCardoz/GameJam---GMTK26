@@ -11,11 +11,12 @@ const ALERT_OFFEST:Vector2=Vector2(0.,32.)
 
 var _stations_in_range:Array[Station]
 var _enemies_in_range:Array[CommonEnemy]
-
+var _player:Player
 
 func _ready() -> void:
 	SignalHub.mini_game_complete.connect(on_mini_game_complete)
 	timer.wait_time=_cooldown
+	acquire_player()
 	call_deferred("_on_fully_ready")
 
 func _on_fully_ready() -> void:
@@ -25,11 +26,10 @@ func use()->void:
 	if _level_pool.size()<1:return
 	if _usable:
 		var rand_level:MiniGameLevel=_level_pool.pick_random()
-		SignalHub.emit_play_mini_game(rand_level)
+		acquire_player()
+		SignalHub.emit_play_mini_game(rand_level,_player._minigame_energy)
 
 func on_mini_game_complete(result:bool)->void:
-	print(result)
-	print(_enemies_in_range)
 	if result:
 		scan_stations_and_enemies()
 		timer.start()
@@ -51,7 +51,9 @@ func scan_stations_and_enemies()->void:
 			_enemies_in_range.push_back(areas.get_parent())
 	print(_enemies_in_range)
 
-
+func acquire_player() -> void:
+	if not (_player):
+		_player = get_tree().get_first_node_in_group(Player.GROUP_NAME)
 
 func _on_timer_timeout() -> void:
 	_usable=true

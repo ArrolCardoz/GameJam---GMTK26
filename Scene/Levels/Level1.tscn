@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://b830iblllo7em" path="res://Scene/CheckpointPost/CheckpointPost.tscn" id="7_xm42i"]
 [ext_resource type="PackedScene" uid="uid://qev8fygctcl8" path="res://Scene/EnemyCheckpoint/EnemyCheckpoint.tscn" id="8_5hsaf"]
 [ext_resource type="PackedScene" uid="uid://bd6j5hxdgp0sk" path="res://Scene/BasicEnemy/CommonEnemy.tscn" id="9_o6f2b"]
+[ext_resource type="PackedScene" uid="uid://c6hm1vd0e88fr" path="res://Scene/ElectricBox/DoorGenerator/DoorGenerator.tscn" id="11_o6f2b"]
 [ext_resource type="PackedScene" uid="uid://brw1csk1i4skq" path="res://Scene/Security/Cams/Cam.tscn" id="12_hav8q"]
 [ext_resource type="PackedScene" uid="uid://3iwvtuprlkq1" path="res://Scene/ElectricBox/ElectricBox.tscn" id="13_fxwvd"]
 [ext_resource type="PackedScene" uid="uid://cnfx3csnyyhl6" path="res://Scene/Security/Security.tscn" id="14_5bc0c"]
@@ -635,7 +636,7 @@ position = Vector2(1133, 127)
 camParentNode = NodePath("../CamCollection/CamCollect")
 
 [node name="Player" parent="Entities" unique_id=596404860 instance=ExtResource("4_fxwvd")]
-position = Vector2(1015, 157)
+position = Vector2(1116, 186)
 motion_mode = 1
 
 [node name="CheckpointGroup" type="Node2D" parent="Entities" unique_id=1047208893]
@@ -688,7 +689,7 @@ position = Vector2(261, 185)
 [node name="ElectricBox" parent="Entities" unique_id=764761797 instance=ExtResource("13_fxwvd")]
 position = Vector2(365, 111)
 
-[node name="ElectricBox_2" parent="Entities" unique_id=1740181047 instance=ExtResource("13_fxwvd")]
+[node name="ElectricBox_2" parent="Entities" unique_id=2120427562 instance=ExtResource("13_fxwvd")]
 position = Vector2(1040, 106)
 
 [node name="CamCollection" type="Node2D" parent="Entities" unique_id=952847281]
@@ -728,3 +729,6 @@ position = Vector2(889, 296)
 
 [node name="VendingMachine" parent="Entities" unique_id=5672425 instance=ExtResource("17_5hsaf")]
 position = Vector2(1083, 135)
+
+[node name="DoorGenerator" parent="Entities" unique_id=1740181047 instance=ExtResource("11_o6f2b")]
+position = Vector2(1202, 196)

@@ -59,15 +59,16 @@ func on_init_cams(cams: Array[Camera2D]) -> void:
 		cam_viewport_list[i].camera.zoom=cams[i].zoom
 
 
-func on_play_mini_game(level:MiniGameLevel)->void:
+func on_play_mini_game(level:MiniGameLevel,player_energy:int)->void:
 	if not mini_game:
 		return
 	var mini_game_instance:MiniGameMain=mini_game.instantiate()
 	mini_game_node.add_child(mini_game_instance)
+	mini_game_instance.set_energy(player_energy)
 	mini_game_instance.set_goal(level.number)
-	mini_game_instance.stack_level_component.new_level(1,mini_game_instance.map_manager)
+	mini_game_instance.stack_level_component.new_level(level.number,mini_game_instance.map_manager)
+	mini_game_instance.update_UI()
 	main_game.visible=false
-	pass
 
 func on_mini_game_complete(_b:bool)->void:
 	main_game.visible=true

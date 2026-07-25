@@ -27,3 +27,6 @@ func get_energy()->int:
 
 func get_score()->int:
 	return _score
+
+func set_energy(i:int)->void:
+	_energy=i

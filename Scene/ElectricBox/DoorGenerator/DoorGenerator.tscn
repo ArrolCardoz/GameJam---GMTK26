@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c6hm1vd0e88fr"]
+
+[ext_resource type="PackedScene" uid="uid://3iwvtuprlkq1" path="res://Scene/ElectricBox/ElectricBox.tscn" id="1_f235f"]
+[ext_resource type="Script" uid="uid://dnr0es5e0o66p" path="res://Scene/ElectricBox/DoorGenerator/doorGenerator.gd" id="2_kfmbd"]
+[ext_resource type="Script" uid="uid://cnwiespokphlo" path="res://Classes/MiniGame/LevelResource.gd" id="3_1q3xq"]
+[ext_resource type="Resource" uid="uid://b2t1qgj8urj5w" path="res://Resources/MiniGame/Level/DoorGeneratorLevel.tres" id="4_1q3xq"]
+
+[node name="DoorGenerator" unique_id=1740181047 instance=ExtResource("1_f235f")]
+script = ExtResource("2_kfmbd")
+_cooldown = 0.0
+_level_pool = Array[ExtResource("3_1q3xq")]([ExtResource("4_1q3xq")])
+_uses_electricity = false
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397506641]
+modulate = Color(0, 0.37, 0.018499983, 1)

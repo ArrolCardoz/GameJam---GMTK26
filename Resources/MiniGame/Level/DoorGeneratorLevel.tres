@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MiniGameLevel" format=3 uid="uid://b2t1qgj8urj5w"]
+
+[ext_resource type="Script" uid="uid://cnwiespokphlo" path="res://Classes/MiniGame/LevelResource.gd" id="1_flpx1"]
+
+[resource]
+script = ExtResource("1_flpx1")
+number = 7
+level_file_path = "res://Resources/MiniGame/LevelText/Level_-1.txt"
+goal = 25
+metadata/_custom_type_script = "uid://cnwiespokphlo"

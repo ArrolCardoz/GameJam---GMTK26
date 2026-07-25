@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cmjgoc8vxgmtv" path="res://Scene/MiniGame/MapManager/MapManager.tscn" id="8_y3v7k"]
 [ext_resource type="PackedScene" uid="uid://d1v0k7757krjk" path="res://Scene/MiniGame/StackLevelComponent/StackLevelComponent.tscn" id="9_hryqi"]
 
-[node name="Main" type="Node2D" unique_id=112346004]
+[node name="MiniGameMain" type="Node2D" unique_id=112346004]
 script = ExtResource("1_dpcku")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1598094153]
