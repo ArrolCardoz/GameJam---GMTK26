@@ -19,7 +19,6 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	print(_speedMultiplyer)
 	if not _can_move:
 		return
 	var movement_vector:Vector2=get_movement_vector()

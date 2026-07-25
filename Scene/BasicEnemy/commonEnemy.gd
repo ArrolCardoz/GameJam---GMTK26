@@ -5,9 +5,11 @@ const BASE_SPEED:float=100.
 
 var _patrol_manager:PatrolManager
 var _speed_multiplyer:float=1.
+var _inspect_step: int = 0
 
 @onready var navigation_agent: NavigationAgent2D = %NavigationAgent2D
 @onready var wait_timer: Timer = %WaitTimer
+@onready var sight: Area2D = $Sight
 
 func _ready() -> void:
 	_patrol_manager=get_tree().get_first_node_in_group(Constants.GROUPS[Enums.GroupID.PatrolManager])
@@ -23,8 +25,12 @@ func _physics_process(_delta: float) -> void:
 		var nav_point_direction:Vector2 = global_position.direction_to(next_path_pos)
 		velocity=nav_point_direction*BASE_SPEED*_speed_multiplyer
 		move_and_slide()
-	else: if wait_timer.is_stopped():
-		wait_timer.start()
+		if velocity.length_squared() > 0.0:
+			sight.look_at(global_position + velocity)
+	else:
+		if wait_timer.is_stopped():
+			_inspect_step=0
+			wait_timer.start()
 
 
 func _get_next_dest()->void:
@@ -37,5 +43,28 @@ func _get_next_dest()->void:
 	if _current_destination:
 		navigation_agent.target_position = _current_destination.global_position
 
+func investigate(location:Vector2)->void:
+	stop_inspecting()
+	navigation_agent.target_position = location
+
+
+func stop_inspecting() -> void:
+	wait_timer.stop()
+	_inspect_step = 0
+	sight.rotation = 0.0
+
+
 func _on_timer_timeout() -> void:
-	_get_next_dest()
+	match _inspect_step:
+		0:
+			sight.rotation = deg_to_rad(-60.0)
+			_inspect_step += 1
+			wait_timer.start()
+		1:
+			sight.rotation = deg_to_rad(60.0)
+			_inspect_step += 1
+			wait_timer.start()
+		_:
+			sight.rotation = 0.0
+			_inspect_step = 0
+			_get_next_dest()

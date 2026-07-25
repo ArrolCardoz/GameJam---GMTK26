@@ -18,7 +18,7 @@ texture = ExtResource("3_dmb18")
 offset = Vector2(0, -16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UseStationComponent" parent_id_path=PackedInt32Array(244107122) index="0" unique_id=1337834788]
-position = Vector2(0, -16)
+position = Vector2(0, 2)
 shape = SubResource("CircleShape2D_jr7dp")
 
 [node name="UsingVending" type="Timer" parent="." index="2" unique_id=293017643]
