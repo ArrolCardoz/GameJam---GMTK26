@@ -15,20 +15,14 @@ func interact() -> void:
 	else:
 		open_door()
 
-func _input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("1"):
-		interact()
-
 func open_door() -> void:
 	is_open = true
 	collision_shape.set_deferred("disabled", true)
 	sprite.texture=END_GATE_OPEN
-	print("Door opened")
 
 func close_door() -> void:
 	is_open = false
 	collision_shape.set_deferred("disabled", false)
-	print("Door closed")
 
 
 func on_all_door_generator_destroyed()->void:
