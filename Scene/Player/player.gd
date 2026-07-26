@@ -14,6 +14,7 @@ var _nearest_station:Station
 var _nearest_Items:Array[Item]=[]
 var _can_move: bool = true
 var _minigame_energy:int=60
+var _is_rep_immunity:bool=false
 
 func _ready() -> void:
 	SignalHub.stop_using_station.connect(on_stop_using_station)
@@ -24,6 +25,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	print(_is_rep_immunity)
 	if not _can_move:
 		animation_component.playIdel()
 		return
@@ -138,4 +140,8 @@ func on_add_rep()->void:
 	rep_manager.add_rep()
 
 func on_remove_rep()->void:
+	if(_is_rep_immunity):return
 	rep_manager.remove_rep()
+
+func set_immunity(b:bool)->void:
+	_is_rep_immunity=b

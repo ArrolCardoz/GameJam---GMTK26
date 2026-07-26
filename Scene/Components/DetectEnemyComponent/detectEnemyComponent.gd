@@ -26,7 +26,6 @@ func _on_body_exited(_body: Node2D) -> void:
 	_player_in_range=false
 
 func has_line_of_sight() -> bool:
-	print("TEST")
 	var space_state: PhysicsDirectSpaceState2D= get_world_2d().direct_space_state
 	var query :PhysicsRayQueryParameters2D= \
 	PhysicsRayQueryParameters2D.create(global_position, _player.global_position)

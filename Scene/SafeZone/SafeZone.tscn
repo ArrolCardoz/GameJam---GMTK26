@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ctka6bwma3ypf"]
+
+[ext_resource type="Script" uid="uid://dnk2805ad2bop" path="res://Scene/SafeZone/safeZone.gd" id="1_2eitl"]
+
+[node name="SafeZone" type="Area2D" unique_id=760652720]
+script = ExtResource("1_2eitl")
+
+[node name="SafeTime" type="Timer" parent="." unique_id=194276045]
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
