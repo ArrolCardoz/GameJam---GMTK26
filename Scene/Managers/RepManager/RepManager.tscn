@@ -4,3 +4,6 @@
 
 [node name="RepManager" type="Node" unique_id=2057861384]
 script = ExtResource("1_1mng8")
+
+[node name="GracePeriod" type="Timer" parent="." unique_id=1659139240]
+one_shot = true

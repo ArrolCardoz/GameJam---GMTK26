@@ -5,7 +5,7 @@ const MORNING_TIME:float= 720.
 const START_LEVEL_TIME:float= 360.
 const END_LEVEL_TIME:float=1080.
 
-const REP_UI = preload("uid://bjdg8pmhwh0l6")
+const REP_UI:PackedScene = preload("uid://bjdg8pmhwh0l6")
 
 @onready var time_label: Label = %Time
 @onready var item_display: TextureRect = %ItemDisplay
@@ -24,7 +24,7 @@ func _ready() -> void:
 	SignalHub.remove_item.connect(on_remove_item)
 	SignalHub.start_game.connect(on_start_game)
 	SignalHub.add_rep.connect(on_add_rep)
-	SignalHub.remove_rep.connect(on_remove_rep)
+	SignalHub.remove_rep_UI.connect(on_remove_rep)
 
 
 func _process(_delta: float) -> void:

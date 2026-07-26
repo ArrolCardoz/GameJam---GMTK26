@@ -9,8 +9,8 @@ var _inspect_step: int = 0
 
 @onready var navigation_agent: NavigationAgent2D = %NavigationAgent2D
 @onready var wait_timer: Timer = %WaitTimer
-@onready var sight: Area2D = $Sight
 @onready var animation_component: AnimationComponent = $AnimationComponent
+@onready var detect_enemy_component: DetectEnemyComponent = %DetectEnemyComponent
 
 func _ready() -> void:
 	_patrol_manager=get_tree().get_first_node_in_group(Constants.GROUPS[Enums.GroupID.PatrolManager])
@@ -28,7 +28,7 @@ func _physics_process(_delta: float) -> void:
 		animation_component.update_animation_and_direction(nav_point_direction)
 		move_and_slide()
 		if velocity.length_squared() > 0.0:
-			sight.look_at(global_position + velocity)
+			detect_enemy_component.look_at(global_position + velocity)
 	else:
 		if wait_timer.is_stopped():
 			_inspect_step=0
@@ -54,20 +54,20 @@ func investigate(location:Vector2)->void:
 func stop_inspecting() -> void:
 	wait_timer.stop()
 	_inspect_step = 0
-	sight.rotation = 0.0
+	detect_enemy_component.rotation = 0.0
 
 
 func _on_timer_timeout() -> void:
 	match _inspect_step:
 		0:
-			sight.rotation = deg_to_rad(-60.0)
+			detect_enemy_component.rotation = deg_to_rad(-60.0)
 			_inspect_step += 1
 			wait_timer.start()
 		1:
-			sight.rotation = deg_to_rad(60.0)
+			detect_enemy_component.rotation = deg_to_rad(60.0)
 			_inspect_step += 1
 			wait_timer.start()
 		_:
-			sight.rotation = 0.0
+			detect_enemy_component.rotation = 0.0
 			_inspect_step = 0
 			_get_next_dest()

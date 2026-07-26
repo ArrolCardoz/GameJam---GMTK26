@@ -19,6 +19,8 @@ func _ready() -> void:
 	SignalHub.stop_using_station.connect(on_stop_using_station)
 	SignalHub.mini_game_complete.connect(on_mini_game_complete)
 	SignalHub.close_file_cabinate.connect(on_close_file_cabinate)
+	SignalHub.add_rep.connect(on_add_rep)
+	SignalHub.remove_rep.connect(on_remove_rep)
 
 
 func _process(_delta: float) -> void:
@@ -131,3 +133,9 @@ func on_close_file_cabinate()->void:
 
 func modify_movement_multiplyer(muliplyer:float)->void:
 	_speedMultiplyer=_speedMultiplyer*muliplyer
+
+func on_add_rep()->void:
+	rep_manager.add_rep()
+
+func on_remove_rep()->void:
+	rep_manager.remove_rep()

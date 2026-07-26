@@ -41,18 +41,15 @@ func on_mini_game_complete(result:bool)->void:
 			stations.disable()
 		for enemies:CommonEnemy in _enemies_in_range:
 			enemies.investigate(position+ALERT_OFFEST)
-			print(enemies)
 
 
 func scan_stations_and_enemies()->void:
 	var overlapping_areas:Array[Area2D]=electric_range.get_overlapping_areas()
-	print(overlapping_areas)
 	for areas:Area2D in overlapping_areas:
 		if areas.get_parent() is Station:
 			_stations_in_range.push_back(areas.get_parent())
 		elif areas.get_parent() is CommonEnemy:
 			_enemies_in_range.push_back(areas.get_parent())
-	print(_enemies_in_range)
 
 func acquire_player() -> void:
 	if not (_player):

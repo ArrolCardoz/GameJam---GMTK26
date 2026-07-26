@@ -397,6 +397,7 @@ script = ExtResource("2_qgjj3")
 [node name="Sprite2D" parent="." index="0" unique_id=1159047421]
 sprite_frames = SubResource("SpriteFrames_x2681")
 animation = &"IdelRight"
+offset = Vector2(0, -16)
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=1537364378]
 light_mask = 0
@@ -413,16 +414,12 @@ debug_enabled = true
 unique_name_in_owner = true
 one_shot = true
 
-[node name="Sight" type="Area2D" parent="." index="4" unique_id=1812831798]
-collision_layer = 0
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sight" index="0" unique_id=1228276691]
-polygon = PackedVector2Array(0, 0, 64, 64, 64, -64)
-
-[node name="DetectEnemyComponent" parent="." index="5" unique_id=1978522477 node_paths=PackedStringArray("parent_item") instance=ExtResource("4_bpwoo")]
+[node name="DetectEnemyComponent" parent="." index="4" unique_id=1978522477 node_paths=PackedStringArray("parent_item") instance=ExtResource("4_bpwoo")]
+unique_name_in_owner = true
+collision_mask = 1
 parent_item = NodePath("..")
 
-[node name="AnimationComponent" type="Node" parent="." index="6" unique_id=1336963824 node_paths=PackedStringArray("animated_sprite")]
+[node name="AnimationComponent" type="Node" parent="." index="5" unique_id=1336963824 node_paths=PackedStringArray("animated_sprite")]
 script = ExtResource("6_bavp8")
 animated_sprite = NodePath("../Sprite2D")
 metadata/_custom_type_script = "uid://b4n8dpxwfy4j5"

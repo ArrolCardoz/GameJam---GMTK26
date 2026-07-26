@@ -83,6 +83,10 @@ func emit_add_rep()->void:
 signal remove_rep()
 func emit_remove_rep()->void:
 	remove_rep.emit()
+
+signal remove_rep_UI()
+func emit_remove_rep_UI()->void:
+	remove_rep_UI.emit()
 #------------------------MiniGame------------------------------------
 signal curr_rect_size(size: Rect2i,pos:Vector2i)
 func emit_curr_rect_size(size: Rect2i,pos:Vector2i)->void:
