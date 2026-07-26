@@ -5,6 +5,11 @@
 [ext_resource type="Script" uid="uid://cnwiespokphlo" path="res://Classes/MiniGame/LevelResource.gd" id="3_q14h6"]
 [ext_resource type="Resource" uid="uid://s8bogpxnlw61" path="res://Resources/MiniGame/Level/Level_1.tres" id="4_887p7"]
 [ext_resource type="Texture2D" uid="uid://bbdhb6r1mee85" path="res://Assets/ElectricBox/Sprite-0011.png" id="5_887p7"]
+[ext_resource type="Resource" uid="uid://crrba2fbl77d7" path="res://Resources/MiniGame/Level/Level_2.tres" id="5_pw45f"]
+[ext_resource type="Resource" uid="uid://wmxknu3it0wh" path="res://Resources/MiniGame/Level/Level_3.tres" id="6_7saws"]
+[ext_resource type="Resource" uid="uid://2inmwt6oj3ai" path="res://Resources/MiniGame/Level/Level_4.tres" id="7_g3txr"]
+[ext_resource type="Resource" uid="uid://bplb3phd7fxh3" path="res://Resources/MiniGame/Level/Level_5.tres" id="8_6vjkn"]
+[ext_resource type="Resource" uid="uid://dl1jcak2oxm74" path="res://Resources/MiniGame/Level/Level_6.tres" id="9_idlv0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xc5yd"]
 radius = 38.0
@@ -16,7 +21,7 @@ radius = 407.0049
 y_sort_enabled = true
 script = ExtResource("2_2lhbo")
 _cooldown = 10.0
-_level_pool = Array[ExtResource("3_q14h6")]([ExtResource("4_887p7")])
+_level_pool = Array[ExtResource("3_q14h6")]([ExtResource("4_887p7"), ExtResource("5_pw45f"), ExtResource("6_7saws"), ExtResource("7_g3txr"), ExtResource("8_6vjkn"), ExtResource("9_idlv0")])
 _uses_electricity = true
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397506641]

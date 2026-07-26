@@ -58,4 +58,4 @@ func on_player_entered_checkpoint(entered_id:int)->void:
 
 
 func _on_timer_timeout() -> void:
-	SignalHub.emit_game_timeout()
+	SignalHub.emit_game_over(false)

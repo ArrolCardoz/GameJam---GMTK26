@@ -12,7 +12,7 @@ const GROUP_NAME:String="Player"
 var _nearest_station:Station
 var _nearest_Items:Array[Item]=[]
 var _can_move: bool = true
-var _minigame_energy:int=60
+var _minigame_energy:int=5
 var _is_rep_immunity:bool=false
 
 func _ready() -> void:

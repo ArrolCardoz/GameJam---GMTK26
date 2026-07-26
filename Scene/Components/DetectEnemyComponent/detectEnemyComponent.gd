@@ -17,7 +17,7 @@ func _physics_process(_delta: float) -> void:
 		if has_line_of_sight():
 			SignalHub.emit_remove_rep()
 
-func _on_body_entered(body: Node2D) -> void:
+func _on_body_entered(_body: Node2D) -> void:
 	_player_in_range=true
 
 

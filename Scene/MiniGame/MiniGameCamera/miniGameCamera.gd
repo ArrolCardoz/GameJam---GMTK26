@@ -1,6 +1,6 @@
 extends Camera2D
 class_name MiniGameCamera
-const PADDING_MULTIPLIER:float=0.5
+const PADDING_MULTIPLIER:float=0.05
 const DEFAULT_ZOOM:Vector2=Vector2(5.63,5.63)
 
 

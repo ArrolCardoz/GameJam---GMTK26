@@ -2,13 +2,23 @@
 
 [ext_resource type="Script" uid="uid://br1j2veckx8x" path="res://Scene/Security/Cams/cam.gd" id="1_5g01b"]
 [ext_resource type="PackedScene" uid="uid://t4rkyd8i668q" path="res://Scene/Station/Station.tscn" id="1_ydf48"]
+[ext_resource type="Shader" uid="uid://c601vxf6n6fjv" path="res://Scene/CamLight/light_position.gdshader" id="2_isg7i"]
 [ext_resource type="Texture2D" uid="uid://cr7qvigrvb5fy" path="res://Assets/CheckpointPost_ph/Fences.png" id="2_ydf48"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ysaoe"]
+shader = ExtResource("2_isg7i")
+shader_parameter/progress = 5.0000002375
+shader_parameter/width = 0.650000030875
+shader_parameter/cell_size = 20.925
+shader_parameter/gap = 10.0
+shader_parameter/radius = 10.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_f7s35"]
 radius = 6.0
 
 [node name="Cam" unique_id=1740181047 instance=ExtResource("1_ydf48")]
 y_sort_enabled = true
+material = SubResource("ShaderMaterial_ysaoe")
 script = ExtResource("1_5g01b")
 cam_zoom = 2.0
 _uses_electricity = true

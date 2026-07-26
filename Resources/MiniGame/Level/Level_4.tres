@@ -7,4 +7,5 @@ script = ExtResource("1_7a2dx")
 number = 4
 level_file_path = "res://Resources/MiniGame/LevelText/Level_4.txt"
 corrupt_blocks = 5
+goal = 17
 metadata/_custom_type_script = "uid://cnwiespokphlo"
