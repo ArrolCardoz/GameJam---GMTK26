@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://263y6kdbdaxs"]
+
+[ext_resource type="Script" uid="uid://bdp4wxpi2asr8" path="res://Scene/Tutorial/tutorial.gd" id="1_w5d86"]
+
+[node name="Tutorial" type="CanvasLayer" unique_id=1467126102]
+script = ExtResource("1_w5d86")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2108366623]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=2021668508]
+layout_mode = 2
+
+[node name="TutorialCollection" type="Control" parent="PanelContainer/VBoxContainer" unique_id=165959967]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ContextAndGoal" type="VBoxContainer" parent="PanelContainer/VBoxContainer/TutorialCollection" unique_id=555387387]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 936.0
+offset_bottom = 33.0
+
+[node name="PatrolMechanicExplain" type="TextureRect" parent="PanelContainer/VBoxContainer/TutorialCollection/ContextAndGoal" unique_id=1478999524]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/TutorialCollection/ContextAndGoal" unique_id=2121486452]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/TutorialCollection/ContextAndGoal/PanelContainer" unique_id=987785392]
+layout_mode = 2
+text = "ContextAndGoal"
+
+[node name="PatrolMechanic" type="VBoxContainer" parent="PanelContainer/VBoxContainer/TutorialCollection" unique_id=107815400]
+visible = false
+layout_mode = 0
+offset_right = 936.0
+offset_bottom = 530.0
+
+[node name="PatrolMechanicExplain" type="TextureRect" parent="PanelContainer/VBoxContainer/TutorialCollection/PatrolMechanic" unique_id=1074077413]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/TutorialCollection/PatrolMechanic" unique_id=645145229]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/TutorialCollection/PatrolMechanic/PanelContainer" unique_id=226155957]
+layout_mode = 2
+text = "PatrolMechanic"
+
+[node name="MapAndRestrictedPath" type="VBoxContainer" parent="PanelContainer/VBoxContainer/TutorialCollection" unique_id=1889288977]
+visible = false
+layout_mode = 0
+offset_right = 936.0
+offset_bottom = 530.0
+
+[node name="PatrolMechanicExplain" type="TextureRect" parent="PanelContainer/VBoxContainer/TutorialCollection/MapAndRestrictedPath" unique_id=1832449824]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/TutorialCollection/MapAndRestrictedPath" unique_id=683987965]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/TutorialCollection/MapAndRestrictedPath/PanelContainer" unique_id=1848047571]
+layout_mode = 2
+text = "MapAndRestrictedPath"
+
+[node name="DoNotGetSpottedAndRep" type="VBoxContainer" parent="PanelContainer/VBoxContainer/TutorialCollection" unique_id=2097308105]
+visible = false
+layout_mode = 0
+offset_right = 936.0
+offset_bottom = 530.0
+
+[node name="PatrolMechanicExplain" type="TextureRect" parent="PanelContainer/VBoxContainer/TutorialCollection/DoNotGetSpottedAndRep" unique_id=976022176]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/TutorialCollection/DoNotGetSpottedAndRep" unique_id=2122079737]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/TutorialCollection/DoNotGetSpottedAndRep/PanelContainer" unique_id=2114939656]
+layout_mode = 2
+text = "DoNotGetSpottedAndRep"
+
+[node name="MiniGameMech" type="VBoxContainer" parent="PanelContainer/VBoxContainer/TutorialCollection" unique_id=1768232019]
+visible = false
+layout_mode = 0
+offset_right = 936.0
+offset_bottom = 530.0
+
+[node name="PatrolMechanicExplain" type="TextureRect" parent="PanelContainer/VBoxContainer/TutorialCollection/MiniGameMech" unique_id=838988019]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/TutorialCollection/MiniGameMech" unique_id=138659289]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/TutorialCollection/MiniGameMech/PanelContainer" unique_id=1388920557]
+layout_mode = 2
+text = "MiniGameMech"
+
+[node name="MoreCluesInFileCabinate" type="VBoxContainer" parent="PanelContainer/VBoxContainer/TutorialCollection" unique_id=253078302]
+visible = false
+layout_mode = 0
+offset_right = 936.0
+offset_bottom = 530.0
+
+[node name="PatrolMechanicExplain" type="TextureRect" parent="PanelContainer/VBoxContainer/TutorialCollection/MoreCluesInFileCabinate" unique_id=1391619385]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/TutorialCollection/MoreCluesInFileCabinate" unique_id=94243479]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/TutorialCollection/MoreCluesInFileCabinate/PanelContainer" unique_id=1135510470]
+layout_mode = 2
+text = "MoreCluesInFileCabinate"
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer" unique_id=2014164766]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/margin_bottom = 46
+
+[node name="VBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/MarginContainer" unique_id=1198515175]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Previous" type="Button" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=2025522963]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "Prev"
+
+[node name="Next" type="Button" parent="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=138336999]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "Next"
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/Previous" to="." method="_on_previous_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/Next" to="." method="_on_next_pressed"]

@@ -49,6 +49,7 @@ folder_colors={
 "res://Globals/": "green",
 "res://Resources/": "teal",
 "res://Scene/": "blue",
+"res://Shaders/": "pink",
 "res://Tools/": "purple",
 "res://addons/": "red"
 }
