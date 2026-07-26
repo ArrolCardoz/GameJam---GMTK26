@@ -7,7 +7,6 @@ const GROUP_NAME:String="Player"
 @onready var item_manager: ItemManager = $ItemManager
 @onready var animation_component: AnimationComponent = $AnimationComponent
 @onready var rep_manager: RepManager = $RepManager
-
 @export var _speedMultiplyer:float=1.
 
 var _nearest_station:Station
@@ -36,7 +35,6 @@ func _process(_delta: float) -> void:
 		velocity = movement_vector * BASE_SPEED * _speedMultiplyer
 
 		animation_component.update_animation_and_direction(movement_vector)
-
 		move_and_slide()
 	else:
 		velocity = Vector2.ZERO

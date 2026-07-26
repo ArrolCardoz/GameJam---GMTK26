@@ -4,8 +4,8 @@ class_name MiniGameMain
 @onready var remove_block_component: RemoveBlock = $RemoveBlockComponent
 @onready var add_block_component: AddBlock = $AddBlockComponet
 @onready var resource_manager: ResourceManager = $ResourceManager
-@onready var score: Label = %Score
 @onready var energy: Label = %Energy
+@onready var goal: Label = %Goal
 @onready var calculate_score: CalculateScore = $CalculateScore
 @onready var map_manager: MapManager = $MapManager
 @onready var stack_level_component: StackLevelComponent = $StackLevelComponent
@@ -60,7 +60,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		SignalHub.emit_pause_pressed()
 
 func update_UI()->void:
-	score.text="score:"+str(resource_manager.get_score())
+	goal.text="Goal:"+str(_goal)
 	energy.text="Energy:"+str(resource_manager.get_energy())
 
 func set_goal(n:int)->void:

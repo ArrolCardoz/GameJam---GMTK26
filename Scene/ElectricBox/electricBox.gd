@@ -5,7 +5,6 @@ const ALERT_OFFEST:Vector2=Vector2(0.,0.)
 
 @onready var timer: Timer = $Timer
 @onready var electric_range: Area2D = $Electric_range
-
 @export var _cooldown:float
 @export var _level_pool:Array[MiniGameLevel]
 

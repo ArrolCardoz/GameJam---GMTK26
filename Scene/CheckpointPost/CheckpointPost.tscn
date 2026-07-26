@@ -4,13 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://cr7qvigrvb5fy" path="res://Assets/CheckpointPost_ph/Fences.png" id="2_oihx5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qiyhd"]
-size = Vector2(14, 20)
+size = Vector2(93.5, 79)
 
 [node name="CheckpointPost" type="Node2D" unique_id=228629831]
 y_sort_enabled = true
 script = ExtResource("1_qiyhd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1140498792]
+visible = false
 y_sort_enabled = true
 position = Vector2(0, -4)
 texture = ExtResource("2_oihx5")
@@ -22,7 +23,7 @@ frame = 12
 position = Vector2(0, -13.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionShape2D" unique_id=1922125759]
-position = Vector2(0, 3.5)
+position = Vector2(0, 12.5)
 shape = SubResource("RectangleShape2D_qiyhd")
 
 [node name="Marker" type="Marker2D" parent="." unique_id=1381250269]

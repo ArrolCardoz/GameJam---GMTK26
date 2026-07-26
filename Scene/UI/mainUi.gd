@@ -57,7 +57,7 @@ func get_in_game_time()->String:
 	@warning_ignore("integer_division")
 	var _hours:int=int(_cur_time)/60
 	var _min:int=int(_cur_time)%60
-	var timeOfDaySuffix: String = "AM" if _cur_time > MORNING_TIME else "PM"
+	var timeOfDaySuffix: String = "PM" if _cur_time > MORNING_TIME else "AM"
 	if _hours>12:
 		_hours-=12
 	var time_string: String = "%02d:%02d %s" % [_hours, int(_min), timeOfDaySuffix]
