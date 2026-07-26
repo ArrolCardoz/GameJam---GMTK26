@@ -509,11 +509,11 @@ enemy_node = NodePath("../Entities/Enemies")
 y_sort_enabled = true
 
 [node name="Security" parent="Entities" unique_id=1154433361 node_paths=PackedStringArray("camParentNode") instance=ExtResource("14_5bc0c")]
-position = Vector2(1133, 127)
+position = Vector2(-14, 664)
 camParentNode = NodePath("../CamCollection/CamCollect")
 
 [node name="Player" parent="Entities" unique_id=596404860 instance=ExtResource("4_fxwvd")]
-position = Vector2(-252, -659)
+position = Vector2(-7, 575)
 motion_mode = 1
 
 [node name="CheckpointGroup" type="Node2D" parent="Entities" unique_id=1047208893]
@@ -757,7 +757,7 @@ position = Vector2(570, 317)
 position = Vector2(393, 317)
 
 [node name="FileCabinate" parent="Entities" unique_id=867951334 instance=ExtResource("14_t4hu5")]
-position = Vector2(1002, 130)
+position = Vector2(39, 604)
 
 [node name="VendingMachines" type="Node2D" parent="Entities" unique_id=458790253]
 

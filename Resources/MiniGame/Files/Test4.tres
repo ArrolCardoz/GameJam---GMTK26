@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="File" format=3 uid="uid://evyq7x66bx7d"]
+
+[ext_resource type="Script" uid="uid://bu17phycgddpl" path="res://Classes/File/File.gd" id="1_m4orh"]
+[ext_resource type="Texture2D" uid="uid://bmv4oyjxhclt5" path="res://Assets/WendingMachine_ph/VendingMachine-export.png" id="2_lph6e"]
+
+[resource]
+script = ExtResource("1_m4orh")
+Title = "Energy Drink"
+DiscriptionLeft = "I like the energy drink we get here, I feel I can walk and run faster"
+texture = ExtResource("2_lph6e")
+metadata/_custom_type_script = "uid://bu17phycgddpl"

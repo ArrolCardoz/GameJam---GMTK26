@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://3iwvtuprlkq1"]
 
-[ext_resource type="Texture2D" uid="uid://n87fmiiras1l" path="res://Assets/Cams_ph/bottomLeft.png" id="1_8hcy7"]
 [ext_resource type="PackedScene" uid="uid://t4rkyd8i668q" path="res://Scene/Station/Station.tscn" id="1_xc5yd"]
 [ext_resource type="Script" uid="uid://cg15iued8ytep" path="res://Scene/ElectricBox/electricBox.gd" id="2_2lhbo"]
 [ext_resource type="Script" uid="uid://cnwiespokphlo" path="res://Classes/MiniGame/LevelResource.gd" id="3_q14h6"]
 [ext_resource type="Resource" uid="uid://s8bogpxnlw61" path="res://Resources/MiniGame/Level/Level_1.tres" id="4_887p7"]
+[ext_resource type="Texture2D" uid="uid://bbdhb6r1mee85" path="res://Assets/ElectricBox/Sprite-0011.png" id="5_887p7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xc5yd"]
 radius = 38.0
@@ -21,7 +21,7 @@ _uses_electricity = true
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397506641]
 position = Vector2(0, -14)
-texture = ExtResource("1_8hcy7")
+texture = ExtResource("5_887p7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UseStationComponent" parent_id_path=PackedInt32Array(244107122) index="0" unique_id=1764576949]
 position = Vector2(0, 1)

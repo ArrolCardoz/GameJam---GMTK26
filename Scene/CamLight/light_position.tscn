@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://104fx7f8ooc8"]
+
+[ext_resource type="Shader" uid="uid://c601vxf6n6fjv" path="res://6 Light/2 light position/light_position.gdshader" id="1_e6l6h"]
+[ext_resource type="Texture2D" uid="uid://cqmj0wwwhqw4b" path="res://icon.svg" id="2_18x04"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kdga1"]
+shader = ExtResource("1_e6l6h")
+shader_parameter/progress = 2.4890001182275
+shader_parameter/width = 1.0
+shader_parameter/cell_size = 55.235
+shader_parameter/gap = 11.46
+shader_parameter/radius = 21.015
+
+[sub_resource type="Gradient" id="Gradient_mcnyr"]
+offsets = PackedFloat32Array(0, 0.6775599)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7u6nh"]
+gradient = SubResource("Gradient_mcnyr")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="LightPosition" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_kdga1")
+texture = ExtResource("2_18x04")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(6, 3)
+color = Color(1, 0, 0, 1)
+energy = 2.0
+texture = SubResource("GradientTexture2D_7u6nh")
+texture_scale = 3.0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(5, 5)

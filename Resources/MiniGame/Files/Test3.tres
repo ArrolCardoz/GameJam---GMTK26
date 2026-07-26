@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="File" format=3 uid="uid://c3l46wawfmk16"]
 
 [ext_resource type="Script" uid="uid://bu17phycgddpl" path="res://Classes/File/File.gd" id="1_b15m2"]
+[ext_resource type="Texture2D" uid="uid://bnmue0xeausyd" path="res://Assets/Grass/Sprite-0001_Export-export.png" id="2_depbg"]
 
 [resource]
 script = ExtResource("1_b15m2")
-Title = "Test File"
-DiscriptionLeft = "THIS IS A TEST \\n FILE333333333333333333333333333333333333333333333333333333"
-DiscriptionRight = "DOES IT WORK?!?!? 3333"
+Title = "The Door Generator"
+DiscriptionLeft = "The door has two generators on the side which powers the door. We maintain it regularly there are no loose bolts in it. "
+DiscriptionRight = "The last time we stress test it, it could handle only 15 water, its still weak to it"
+texture = ExtResource("2_depbg")
 metadata/_custom_type_script = "uid://bu17phycgddpl"

@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="File" format=3 uid="uid://cv3f3x2eeinut"]
 
 [ext_resource type="Script" uid="uid://bu17phycgddpl" path="res://Classes/File/File.gd" id="1_vyt8b"]
+[ext_resource type="Texture2D" uid="uid://dgqx2cigq207k" path="res://Assets/Map/Map.png" id="2_0uig5"]
 
 [resource]
 script = ExtResource("1_vyt8b")
-Title = "Test File"
-DiscriptionLeft = "THIS IS A TEST FILE"
-DiscriptionRight = "DOES IT WORK?!?!?"
+Title = "Site Reference"
+texture = ExtResource("2_0uig5")
 metadata/_custom_type_script = "uid://bu17phycgddpl"

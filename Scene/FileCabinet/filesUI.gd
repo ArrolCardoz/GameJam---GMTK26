@@ -13,8 +13,7 @@ func on_open_file(file:File)->void:
 	display_file.title_label.text=file.Title
 	display_file.discription_left_label.text=file.DiscriptionLeft
 	display_file.discription_right_label.text=file.DiscriptionRight
-
-
+	if file.texture:display_file.texture_rect.texture=file.texture
 
 
 func _unhandled_input(event: InputEvent) -> void:

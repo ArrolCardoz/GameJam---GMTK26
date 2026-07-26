@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bxdvo8hxrkdba" path="res://Scene/FileCabinet/DisplayFile.tscn" id="3_kgsmg"]
 [ext_resource type="Resource" uid="uid://guhifmjt55us" path="res://Resources/MiniGame/Files/Test2.tres" id="3_m6c7s"]
 [ext_resource type="Resource" uid="uid://c3l46wawfmk16" path="res://Resources/MiniGame/Files/Test3.tres" id="4_m7bfy"]
+[ext_resource type="Resource" uid="uid://evyq7x66bx7d" path="res://Resources/MiniGame/Files/Test4.tres" id="5_m7bfy"]
 
 [node name="FilesUI" type="CanvasLayer" unique_id=508763593]
 script = ExtResource("1_odf7u")
@@ -18,44 +19,31 @@ grow_vertical = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=2000805960]
 layout_mode = 2
+theme_override_constants/margin_left = 177
+theme_override_constants/margin_right = 382
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1909314669]
 layout_mode = 2
 theme_override_constants/separation = 3
 
 [node name="FileButton" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1872986673 instance=ExtResource("2_eqtly")]
+visible = false
 layout_mode = 2
 
 [node name="FileButton_2" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=590563604 instance=ExtResource("2_eqtly")]
+visible = false
 layout_mode = 2
 file = ExtResource("3_m6c7s")
 
 [node name="FileButton_3" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=2124050742 instance=ExtResource("2_eqtly")]
+visible = false
 layout_mode = 2
 file = ExtResource("4_m7bfy")
 
 [node name="FileButton_4" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=92882269 instance=ExtResource("2_eqtly")]
+visible = false
 layout_mode = 2
-
-[node name="FileButton_5" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=197775399 instance=ExtResource("2_eqtly")]
-layout_mode = 2
-file = ExtResource("3_m6c7s")
-
-[node name="FileButton_6" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=2064455358 instance=ExtResource("2_eqtly")]
-layout_mode = 2
-file = ExtResource("4_m7bfy")
-
-[node name="FileButton_7" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=261684512 instance=ExtResource("2_eqtly")]
-layout_mode = 2
-
-[node name="FileButton_8" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=607969825 instance=ExtResource("2_eqtly")]
-layout_mode = 2
-file = ExtResource("3_m6c7s")
-
-[node name="FileButton_9" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1420819587 instance=ExtResource("2_eqtly")]
-layout_mode = 2
-file = ExtResource("4_m7bfy")
+file = ExtResource("5_m7bfy")
 
 [node name="DisplayFile" parent="." unique_id=619719968 instance=ExtResource("3_kgsmg")]
 unique_name_in_owner = true
-visible = false

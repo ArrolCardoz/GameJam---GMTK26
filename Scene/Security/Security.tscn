@@ -27,18 +27,20 @@ sources/0 = SubResource("TileSetAtlasSource_vbvro")
 y_sort_enabled = true
 script = ExtResource("2_kn1qk")
 
+[node name="Cams" parent="." unique_id=1740181047 instance=ExtResource("4_jviia")]
+unique_name_in_owner = true
+position = Vector2(0, -1)
+
 [node name="Inside" type="TileMapLayer" parent="." unique_id=976063893]
+visible = false
 position = Vector2(0, -41)
 tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 tile_set = SubResource("TileSet_vbvro")
 script = ExtResource("2_o2b6j")
 default = true
 
-[node name="Cams" parent="Inside" unique_id=1740181047 instance=ExtResource("4_jviia")]
-unique_name_in_owner = true
-position = Vector2(8, -17)
-
 [node name="Outside" type="TileMapLayer" parent="." unique_id=884280826]
+visible = false
 y_sort_enabled = true
 position = Vector2(0, -8)
 tile_map_data = PackedByteArray(0, 0, 0, 0, 254, 255, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -47,6 +49,7 @@ script = ExtResource("2_o2b6j")
 default = true
 
 [node name="SwitchLayerComponent" parent="." unique_id=2080643768 node_paths=PackedStringArray("layer1", "layer2") instance=ExtResource("4_1b43e")]
+visible = false
 position = Vector2(8, 8)
 layer1 = NodePath("../Outside")
 layer2 = NodePath("../Inside")
