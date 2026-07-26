@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://delo6b4tdad4l" path="res://Scene/Security/CamViewport/CamViewport.tscn" id="3_jm03u"]
 [ext_resource type="PackedScene" uid="uid://ch24ek3j1fatc" path="res://Scene/FileCabinet/FilesUI.tscn" id="5_66shk"]
 [ext_resource type="PackedScene" uid="uid://btaant8tisysb" path="res://Scene/UI/PauseMenu.tscn" id="6_l12wf"]
+[ext_resource type="PackedScene" uid="uid://bw7c8s84a4073" path="res://Scene/UI/GameOver.tscn" id="7_v7uor"]
 
 [node name="Main" type="Node" unique_id=36756469]
 script = ExtResource("1_l12wf")
@@ -74,4 +75,7 @@ unique_name_in_owner = true
 visible = false
 
 [node name="PauseMenu" parent="." unique_id=1410402844 instance=ExtResource("6_l12wf")]
+visible = false
+
+[node name="GameOver" parent="." unique_id=687443357 instance=ExtResource("7_v7uor")]
 visible = false

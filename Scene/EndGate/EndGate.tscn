@@ -26,6 +26,9 @@ position = Vector2(0, 6.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1172190201]
+position = Vector2(0, 6)
+collision_layer = 0
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=153460793]
 position = Vector2(0, 29)

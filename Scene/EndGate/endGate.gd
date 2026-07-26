@@ -15,9 +15,9 @@ func interact() -> void:
 	else:
 		open_door()
 
-#func _input(_event: InputEvent) -> void:
-	#if Input.is_action_just_pressed("1"):
-		#interact()
+func _input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed("1"):
+		interact()
 
 func open_door() -> void:
 	is_open = true
