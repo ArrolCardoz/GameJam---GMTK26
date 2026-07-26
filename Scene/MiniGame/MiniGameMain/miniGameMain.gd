@@ -11,7 +11,12 @@ class_name MiniGameMain
 @onready var stack_level_component: StackLevelComponent = $StackLevelComponent
 @onready var game_camera: Camera2D = $GameCamera
 
+const END_DOOR_LEVEL:int=7
+
 var _goal:int=0
+var _level:int=0
+var _station_ref:Station
+var _did_door_break:bool=false
 
 func _ready() -> void:
 	update_UI()
@@ -40,7 +45,13 @@ func _input(event: InputEvent) -> void:
 	elif(event.is_action_pressed("Enter")):
 		var result:int=calculate_score.initialize_grid(map_manager._get_map(GameManager._level))
 		SignalHub.emit_mini_game_complete(_goal<=result)
-		print(result)
+		print(_goal,"<=",result)
+		print(_level,"<=",END_DOOR_LEVEL)
+
+		if _level==END_DOOR_LEVEL and not _did_door_break:
+			_did_door_break=true
+			print("DISTROY!!!!!")
+			_station_ref.on_door_generator_destroyed()
 		call_deferred("queue_free")
 	elif(event.is_action_pressed("ResetLevel")):
 		stack_level_component.new_level(1,map_manager)

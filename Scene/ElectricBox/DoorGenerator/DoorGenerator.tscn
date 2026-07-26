@@ -13,3 +13,6 @@ _uses_electricity = false
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397506641]
 modulate = Color(0, 0.37, 0.018499983, 1)
+
+[node name="Timer" parent="." index="3" unique_id=1266121770]
+wait_time = 999999.0

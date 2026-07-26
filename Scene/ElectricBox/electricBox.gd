@@ -29,7 +29,7 @@ func use()->void:
 		_using=true
 		var rand_level:MiniGameLevel=_level_pool.pick_random()
 		acquire_player()
-		SignalHub.emit_play_mini_game(rand_level,_player._minigame_energy)
+		SignalHub.emit_play_mini_game(rand_level,_player._minigame_energy,self)
 
 func on_mini_game_complete(result:bool)->void:
 	if result and _using:

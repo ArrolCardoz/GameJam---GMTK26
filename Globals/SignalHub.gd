@@ -32,9 +32,9 @@ signal init_cams(A:Array[Camera2D])
 func emit_init_cam(A:Array[Camera2D])->void:
 	init_cams.emit(A)
 
-signal play_mini_game(level:MiniGameLevel,energy:int)
-func emit_play_mini_game(level:MiniGameLevel,energy:int)->void:
-	play_mini_game.emit(level,energy)
+signal play_mini_game(level:MiniGameLevel,energy:int,station:Station)
+func emit_play_mini_game(level:MiniGameLevel,energy:int,station:Station)->void:
+	play_mini_game.emit(level,energy,station)
 
 signal mini_game_complete(result:bool)
 func emit_mini_game_complete(result:bool)->void:
@@ -87,6 +87,14 @@ func emit_remove_rep()->void:
 signal remove_rep_UI()
 func emit_remove_rep_UI()->void:
 	remove_rep_UI.emit()
+
+signal door_generator_destroyed()
+func emit_door_generator_destroyed()->void:
+	door_generator_destroyed.emit()
+
+signal all_door_generator_destroyed()
+func emit_all_door_generator_destroyed()->void:
+	all_door_generator_destroyed.emit()
 #------------------------MiniGame------------------------------------
 signal curr_rect_size(size: Rect2i,pos:Vector2i)
 func emit_curr_rect_size(size: Rect2i,pos:Vector2i)->void:

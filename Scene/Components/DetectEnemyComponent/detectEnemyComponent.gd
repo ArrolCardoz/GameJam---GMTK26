@@ -18,7 +18,6 @@ func _physics_process(_delta: float) -> void:
 			SignalHub.emit_remove_rep()
 
 func _on_body_entered(body: Node2D) -> void:
-	print(body)
 	_player_in_range=true
 
 

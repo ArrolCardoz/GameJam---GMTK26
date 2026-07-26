@@ -25,7 +25,6 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	print(_is_rep_immunity)
 	if not _can_move:
 		animation_component.playIdel()
 		return

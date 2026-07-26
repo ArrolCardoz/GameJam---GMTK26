@@ -1,5 +1,4 @@
 extends Node
-var _level:int=2
 
 
 const levels:Array[MiniGameLevel]=[
@@ -14,6 +13,8 @@ const levels:Array[MiniGameLevel]=[
 @export var seed_value: int = 12345
 @export var threshold: float = 0.2
 @export var freq:float=0.8
+
+var _level:int=2
 
 
 

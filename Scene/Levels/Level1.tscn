@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://dp4ttpy6g2q58" path="res://Scene/ItemCollectionNode/ItemCollectionNode.tscn" id="15_xm42i"]
 [ext_resource type="PackedScene" uid="uid://dhwucm4ebbxkq" path="res://Scene/VendingMachine/VendingMachine.tscn" id="17_5hsaf"]
 [ext_resource type="PackedScene" uid="uid://ctka6bwma3ypf" path="res://Scene/SafeZone/SafeZone.tscn" id="19_jgmnm"]
+[ext_resource type="PackedScene" uid="uid://drb5d42qpau48" path="res://Scene/EndGate/EndGate.tscn" id="20_cu5qi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_csl5x"]
 texture = ExtResource("4_jgmnm")
@@ -429,6 +430,7 @@ position = Vector2(1133, 127)
 camParentNode = NodePath("../CamCollection/CamCollect")
 
 [node name="Player" parent="Entities" unique_id=596404860 instance=ExtResource("4_fxwvd")]
+position = Vector2(-252, -659)
 motion_mode = 1
 
 [node name="CheckpointGroup" type="Node2D" parent="Entities" unique_id=1047208893]
@@ -740,3 +742,6 @@ position = Vector2(-629, 251)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SafeZones/SafeZone" unique_id=1270592498]
 position = Vector2(1164.8206, -806.8645)
 polygon = PackedVector2Array(-1212.8206, 0.86450195, -3.8205566, 0.86450195, -4.8205566, 1085.8645, -1163.8206, 1085.8645, -1159.1163, 541.11487, -1158.8206, 506.8645, -1109.8206, 506.8645, -1109.8206, 1007.8645, -57.820557, 1008.8645, -58.820557, 76.8645, -1157.8206, 77.8645, -1156.8206, 480.8645, -1158.8206, 504.8645, -1159.8206, 542.8645, -1159.8206, 604.8645, -1207.8206, 603.8645, -1210.8206, 482.8645)
+
+[node name="EndGate" parent="." unique_id=724231777 instance=ExtResource("20_cu5qi")]
+position = Vector2(2, -649)

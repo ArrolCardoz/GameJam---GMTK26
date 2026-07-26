@@ -6,5 +6,5 @@
 script = ExtResource("1_flpx1")
 number = 7
 level_file_path = "res://Resources/MiniGame/LevelText/Level_-1.txt"
-goal = 25
+goal = 15
 metadata/_custom_type_script = "uid://cnwiespokphlo"

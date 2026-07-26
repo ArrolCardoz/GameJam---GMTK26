@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://drb5d42qpau48"]
+
+[ext_resource type="Script" uid="uid://cmp446mr5t3ia" path="res://Scene/EndGate/endGate.gd" id="1_l3gt5"]
+[ext_resource type="Texture2D" uid="uid://dx0f0ew5wn5hq" path="res://Assets/EndGate/EndGate.png" id="2_8fp5v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(44, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8fp5v"]
+size = Vector2(24, 22)
+
+[node name="EndGate" type="Node2D" unique_id=724231777]
+script = ExtResource("1_l3gt5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=719310492]
+texture = ExtResource("2_8fp5v")
+
+[node name="StaticBody" type="StaticBody2D" parent="." unique_id=248596841]
+collision_layer = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody" unique_id=1120703668]
+unique_name_in_owner = true
+visible = false
+light_mask = 0
+position = Vector2(0, 6.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1172190201]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=153460793]
+position = Vector2(0, 29)
+shape = SubResource("RectangleShape2D_8fp5v")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

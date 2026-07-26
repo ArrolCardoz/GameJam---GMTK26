@@ -14,7 +14,6 @@ func add_rep()->void:
 
 func remove_rep()->void:
 	if(not grace_period.is_stopped()):return
-	print(grace_period.is_stopped())
 	grace_period.start()
 	_rep-=1
 	if _rep<1 and grace_period.is_stopped():
