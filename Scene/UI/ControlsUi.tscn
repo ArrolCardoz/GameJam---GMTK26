@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://biamjntqog4cr"]
+
+[ext_resource type="Script" uid="uid://di0v4h4r6jqmk" path="res://Scene/UI/controlsUi.gd" id="1_g5d1s"]
+
+[node name="ControlsUI" type="CanvasLayer" unique_id=1290249243]
+process_mode = 3
+script = ExtResource("1_g5d1s")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=128780450]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1126365468]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=235554413]
+layout_mode = 2
+theme_override_constants/separation = 38
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=828856784]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 117
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=244428707]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=933050245]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Move :  WASD"
+
+[node name="Label_2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=878834112]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Use Station: E"
+
+[node name="Label_3" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1467212706]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Drop Item: Q"
+
+[node name="Label_4" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1732391793]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Use Item: F"
+
+[node name="VBoxContainer_2" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=717204701]
+layout_mode = 2
+theme_override_constants/separation = 53
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_2" unique_id=469910389]
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+text = "Minigame ---"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_2" unique_id=1497666913]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="Label_2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_2/VBoxContainer" unique_id=1485430580]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Left Click - Place Bolt"
+
+[node name="Label_3" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_2/VBoxContainer" unique_id=1036260980]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Right Click - Pick Bolt"
+
+[node name="Label_4" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_2/VBoxContainer" unique_id=701103725]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Enter - Submit"
+
+[node name="Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1169391460]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 71
+text = "Leave"
+
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

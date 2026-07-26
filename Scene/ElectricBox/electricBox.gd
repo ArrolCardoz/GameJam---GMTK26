@@ -1,7 +1,7 @@
 extends Station
 class_name ElectricBox
 
-const ALERT_OFFEST:Vector2=Vector2(0.,32.)
+const ALERT_OFFEST:Vector2=Vector2(0.,0.)
 
 @onready var timer: Timer = $Timer
 @onready var electric_range: Area2D = $Electric_range

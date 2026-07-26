@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://v2l3jmy1d0yd"]
+
+[ext_resource type="Script" uid="uid://m0ijuxdmrecv" path="res://Scene/CeilingLight/ceilingLight.gd" id="1_ak53w"]
+[ext_resource type="Shader" uid="uid://ixkst84kx0t4" path="res://Shaders/CeilingLight.gdshader" id="1_ks1ei"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("1_ks1ei")
+
+[sub_resource type="Gradient" id="Gradient_gf0ct"]
+offsets = PackedFloat32Array(0, 0.6980198)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gf0ct"]
+gradient = SubResource("Gradient_gf0ct")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 5.0
+
+[node name="CeilingLight" type="Node2D" unique_id=981246730]
+script = ExtResource("1_ak53w")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=219248571]
+material = SubResource("ShaderMaterial_g4v7s")
+color = Color(1, 0.7058824, 0.39215687, 1)
+energy = 0.93
+texture = SubResource("GradientTexture2D_gf0ct")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1027139883]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1898221920]
+shape = SubResource("CircleShape2D_g4v7s")

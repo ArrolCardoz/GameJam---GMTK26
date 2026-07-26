@@ -35,5 +35,6 @@ collision_mask = 6
 shape = SubResource("CircleShape2D_2lhbo")
 
 [node name="Timer" type="Timer" parent="." index="3" unique_id=1266121770]
+wait_time = 25.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

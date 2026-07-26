@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://263y6kdbdaxs"]
 
 [ext_resource type="Script" uid="uid://bdp4wxpi2asr8" path="res://Scene/Tutorial/tutorial.gd" id="1_w5d86"]
+[ext_resource type="Texture2D" uid="uid://dstgj7ltmjvx4" path="res://Assets/EndGate/EndGate-export.png" id="2_bnj1i"]
+[ext_resource type="Texture2D" uid="uid://dgqx2cigq207k" path="res://Assets/Map/Map.png" id="3_bnj1i"]
+[ext_resource type="Texture2D" uid="uid://7shoktkwhbfc" path="res://Assets/Rep/Rep-export-export.png" id="4_fred4"]
+[ext_resource type="Texture2D" uid="uid://b1kjkc0eqscyh" path="res://Assets/Enemy/Enemy_tutorial.png" id="5_bweva"]
+[ext_resource type="Texture2D" uid="uid://cjno3udt2xouh" path="res://Assets/File_ph/Sprite-0001-export.png" id="6_bweva"]
 
 [node name="Tutorial" type="CanvasLayer" unique_id=1467126102]
 process_mode = 3
@@ -21,20 +26,29 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="ContextAndGoal" type="VBoxContainer" parent="PanelContainer/VBoxContainer/TutorialCollection" unique_id=555387387]
+visible = false
 layout_mode = 0
 offset_top = 4.0
 offset_right = 936.0
 offset_bottom = 33.0
+theme_override_constants/separation = 16
 
 [node name="PatrolMechanicExplain" type="TextureRect" parent="PanelContainer/VBoxContainer/TutorialCollection/ContextAndGoal" unique_id=1478999524]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_bnj1i")
+stretch_mode = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/TutorialCollection/ContextAndGoal" unique_id=2121486452]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/VBoxContainer/TutorialCollection/ContextAndGoal/PanelContainer" unique_id=987785392]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
-text = "ContextAndGoal"
+theme_override_font_sizes/font_size = 40
+text = "You heard there is a big event tomorrow. You have no idea what it is, but only the rich are invited. You managed to get a security job over there, but since you are new you are not allowed to go in. Your shift starts at 6 AM and ends at 6 PM, and the event is at 5 PM. Your goal is to get into it before it's too late."
+autowrap_mode = 2
 
 [node name="PatrolMechanic" type="VBoxContainer" parent="PanelContainer/VBoxContainer/TutorialCollection" unique_id=107815400]
 visible = false
@@ -44,13 +58,18 @@ offset_bottom = 530.0
 
 [node name="PatrolMechanicExplain" type="TextureRect" parent="PanelContainer/VBoxContainer/TutorialCollection/PatrolMechanic" unique_id=1074077413]
 layout_mode = 2
+texture = ExtResource("3_bnj1i")
+stretch_mode = 3
 
 [node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/TutorialCollection/PatrolMechanic" unique_id=645145229]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/VBoxContainer/TutorialCollection/PatrolMechanic/PanelContainer" unique_id=226155957]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
-text = "PatrolMechanic"
+theme_override_font_sizes/font_size = 37
+text = "Patrol Mechanic: You are supposed to reach your destination before the time runs out. (The patrol timer is on the bottom left of the screen.) Your destination is the red dots on the map. When you reach a corner, your timer resets and you continue patroling in a clockwise order. The green path is the only route you are supposed to take; if not, you will lose reputation. More on that later. You will start your shift on the bottom left red dot at the start."
+autowrap_mode = 2
 
 [node name="MapAndRestrictedPath" type="VBoxContainer" parent="PanelContainer/VBoxContainer/TutorialCollection" unique_id=1889288977]
 visible = false
@@ -60,13 +79,19 @@ offset_bottom = 530.0
 
 [node name="PatrolMechanicExplain" type="TextureRect" parent="PanelContainer/VBoxContainer/TutorialCollection/MapAndRestrictedPath" unique_id=1832449824]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_bnj1i")
 
 [node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/TutorialCollection/MapAndRestrictedPath" unique_id=683987965]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/VBoxContainer/TutorialCollection/MapAndRestrictedPath/PanelContainer" unique_id=1848047571]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
-text = "MapAndRestrictedPath"
+theme_override_font_sizes/font_size = 47
+text = "Restricted Path: The other paths are restricted, but that doesn't mean you can't go there. As long as you are keeping your reputation up, you will be fine. That is the only way you will be able to find a way into the mysterious door."
+autowrap_mode = 2
 
 [node name="DoNotGetSpottedAndRep" type="VBoxContainer" parent="PanelContainer/VBoxContainer/TutorialCollection" unique_id=2097308105]
 visible = false
@@ -74,15 +99,34 @@ layout_mode = 0
 offset_right = 936.0
 offset_bottom = 530.0
 
-[node name="PatrolMechanicExplain" type="TextureRect" parent="PanelContainer/VBoxContainer/TutorialCollection/DoNotGetSpottedAndRep" unique_id=976022176]
+[node name="VBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/TutorialCollection/DoNotGetSpottedAndRep" unique_id=290611417]
 layout_mode = 2
+
+[node name="PatrolMechanicExplain" type="TextureRect" parent="PanelContainer/VBoxContainer/TutorialCollection/DoNotGetSpottedAndRep/VBoxContainer" unique_id=976022176]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_fred4")
+stretch_mode = 3
+
+[node name="PatrolMechanicExplain_2" type="TextureRect" parent="PanelContainer/VBoxContainer/TutorialCollection/DoNotGetSpottedAndRep/VBoxContainer" unique_id=1782047804]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("5_bweva")
+stretch_mode = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/TutorialCollection/DoNotGetSpottedAndRep" unique_id=2122079737]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/VBoxContainer/TutorialCollection/DoNotGetSpottedAndRep/PanelContainer" unique_id=2114939656]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
-text = "DoNotGetSpottedAndRep"
+theme_override_font_sizes/font_size = 46
+text = "Spotting and Reputation: Whenever you are spotted by your coworker and you are in a restricted zone, you will lose reputation. You gain reputation when you complete your patrol or reach your destination. Make sure to reach your destination before the allotted time, or else you are fired on the spot!"
+autowrap_mode = 2
 
 [node name="MiniGameMech" type="VBoxContainer" parent="PanelContainer/VBoxContainer/TutorialCollection" unique_id=1768232019]
 visible = false
@@ -97,24 +141,33 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/VBoxContainer/TutorialCollection/MiniGameMech/PanelContainer" unique_id=1388920557]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
-text = "MiniGameMech"
+theme_override_font_sizes/font_size = 47
+text = "Fortunately, I am not the first one to attempt to go in the door. We have no idea about the success rate, but I did get some information on how it works. It runs on electricity, which makes it weak to water. There are bolts lying around the electric box we can grab to accumulate water in the center. It is kept well maintained, so we will have to find bolts that way. Make sure the area in the center is as large as possible."
+autowrap_mode = 2
 
 [node name="MoreCluesInFileCabinate" type="VBoxContainer" parent="PanelContainer/VBoxContainer/TutorialCollection" unique_id=253078302]
-visible = false
 layout_mode = 0
 offset_right = 936.0
 offset_bottom = 530.0
 
 [node name="PatrolMechanicExplain" type="TextureRect" parent="PanelContainer/VBoxContainer/TutorialCollection/MoreCluesInFileCabinate" unique_id=1391619385]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("6_bweva")
+stretch_mode = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer/TutorialCollection/MoreCluesInFileCabinate" unique_id=94243479]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/VBoxContainer/TutorialCollection/MoreCluesInFileCabinate/PanelContainer" unique_id=1135510470]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
-text = "MoreCluesInFileCabinate"
+theme_override_font_sizes/font_size = 61
+text = "They also did mention that there is a lot more information in the file cabinate next to the cams. Make sure to take a look at it. "
+autowrap_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer" unique_id=2014164766]
 layout_mode = 2

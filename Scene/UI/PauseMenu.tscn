@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://btaant8tisysb"]
 
 [ext_resource type="Script" uid="uid://3qv2hi5xeayu" path="res://Scene/UI/pauseMenu.gd" id="1_eod5q"]
+[ext_resource type="PackedScene" uid="uid://biamjntqog4cr" path="res://Scene/UI/ControlsUi.tscn" id="2_vya51"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1410402844]
 process_mode = 3
@@ -52,14 +53,14 @@ offset_transform_enabled = true
 theme_override_font_sizes/font_size = 42
 text = "Resume"
 
-[node name="Options" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=171085932]
+[node name="Controls" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=171085932]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 custom_maximum_size = Vector2(-1, 55.79)
 layout_mode = 2
 offset_transform_enabled = true
 theme_override_font_sizes/font_size = 42
-text = "Options"
+text = "Controls"
 
 [node name="MainMenu" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=1123255209]
 unique_name_in_owner = true
@@ -70,5 +71,11 @@ offset_transform_enabled = true
 theme_override_font_sizes/font_size = 42
 text = "MainMenu"
 
+[node name="ControlsUI" parent="." unique_id=1290249243 node_paths=PackedStringArray("_parent") instance=ExtResource("2_vya51")]
+unique_name_in_owner = true
+visible = false
+_parent = NodePath("..")
+
 [connection signal="pressed" from="MarginContainer/Panel/HBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/HBoxContainer/Controls" to="." method="_on_controls_pressed"]
 [connection signal="pressed" from="MarginContainer/Panel/HBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]

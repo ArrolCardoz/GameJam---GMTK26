@@ -12,12 +12,12 @@ var _modulate_tween:Tween
 var _buttton_original_pos:Array[Vector2]
 var _buttons:Array[Button]
 @onready var resume: Button = %Resume
-@onready var options: Button = %Options
+@onready var controls: Button = %Controls
 @onready var main_menu: Button = %MainMenu
 @onready var back_ground: Panel = %BackGround
 
 func _ready() -> void:
-	_buttons=[resume,options,main_menu]
+	_buttons=[resume,controls,main_menu]
 	_buttton_original_pos.resize(_buttons.size())
 	SignalHub.esc_pressed.connect(on_esc_pressed)
 	init_menu()
@@ -93,3 +93,8 @@ func _on_resume_pressed() -> void:
 func _on_main_menu_pressed() -> void:
 	unpause()
 	get_tree().change_scene_to_file("res://Scene/UI/MainMenu.tscn")
+
+
+func _on_controls_pressed() -> void:
+	visible=false
+	%ControlsUI.visible=true
