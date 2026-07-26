@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ufptmnnmgj2w"]
+
+[ext_resource type="Script" uid="uid://d16mv56573s0s" path="res://Scene/Managers/RepManager/repManager.gd" id="1_1mng8"]
+
+[node name="RepManager" type="Node" unique_id=2057861384]
+script = ExtResource("1_1mng8")

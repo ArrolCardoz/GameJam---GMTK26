@@ -8,7 +8,6 @@ var _pages: Array[Node] = []
 var _current_index: int = 0
 
 func _ready() -> void:
-	# Filter children to only get the tutorial content nodes (excluding the button container)
 	for child:Node in tutorial_collection.get_children():
 		if child is VBoxContainer:
 			_pages.append(child)

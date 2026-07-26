@@ -6,6 +6,7 @@ const GROUP_NAME:String="Player"
 
 @onready var item_manager: ItemManager = $ItemManager
 @onready var animation_component: AnimationComponent = $AnimationComponent
+@onready var rep_manager: RepManager = $RepManager
 
 @export var _speedMultiplyer:float=1.
 

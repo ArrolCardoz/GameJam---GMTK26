@@ -5,13 +5,17 @@ const MORNING_TIME:float= 720.
 const START_LEVEL_TIME:float= 360.
 const END_LEVEL_TIME:float=1080.
 
+const REP_UI = preload("uid://bjdg8pmhwh0l6")
+
 @onready var time_label: Label = %Time
 @onready var item_display: TextureRect = %ItemDisplay
 @onready var item_name: Label = %ItemName
 @onready var game_time: Label = %GameTime
 @onready var item: VBoxContainer = $MarginContainer/Item
+@onready var rep_container: HBoxContainer = %RepContainer
 
 var _cur_time:float=360.
+var _rep_ctr:int
 
 
 func _ready() -> void:
@@ -19,6 +23,8 @@ func _ready() -> void:
 	SignalHub.pick_item.connect(on_pick_item)
 	SignalHub.remove_item.connect(on_remove_item)
 	SignalHub.start_game.connect(on_start_game)
+	SignalHub.add_rep.connect(on_add_rep)
+	SignalHub.remove_rep.connect(on_remove_rep)
 
 
 func _process(_delta: float) -> void:
@@ -56,3 +62,13 @@ func get_in_game_time()->String:
 		_hours-=12
 	var time_string: String = "%02d:%02d %s" % [_hours, int(_min), timeOfDaySuffix]
 	return time_string
+
+func on_add_rep()->void:
+	var rep_instance:RepUI=REP_UI.instantiate()
+	_rep_ctr+=1
+	rep_container.add_child(rep_instance)
+
+func on_remove_rep()->void:
+	if _rep_ctr<1:return
+	_rep_ctr-=1
+	rep_container.get_child(0).queue_free()

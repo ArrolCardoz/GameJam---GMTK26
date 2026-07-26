@@ -76,6 +76,13 @@ signal esc_pressed()
 func emit_esc_pressed()->void:
 	esc_pressed.emit()
 
+signal add_rep()
+func emit_add_rep()->void:
+	add_rep.emit()
+
+signal remove_rep()
+func emit_remove_rep()->void:
+	remove_rep.emit()
 #------------------------MiniGame------------------------------------
 signal curr_rect_size(size: Rect2i,pos:Vector2i)
 func emit_curr_rect_size(size: Rect2i,pos:Vector2i)->void:

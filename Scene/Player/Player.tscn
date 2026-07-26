@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://de8abigwu0ny5" path="res://Scene/Managers/ItemManager/ItemManager.tscn" id="3_e35vl"]
 [ext_resource type="SpriteFrames" uid="uid://dmkapfai23u64" path="res://Resources/Animation/PlayerAnimation.tres" id="3_vitwr"]
 [ext_resource type="PackedScene" uid="uid://bc45jy0lfcioq" path="res://Scene/Components/AnimationComponent/AnimationComponent.tscn" id="4_vitwr"]
+[ext_resource type="PackedScene" uid="uid://ufptmnnmgj2w" path="res://Scene/Managers/RepManager/RepManager.tscn" id="5_wx5cg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_p7e0v"]
 
@@ -28,3 +29,5 @@ offset = Vector2(0, -16)
 
 [node name="AnimationComponent" parent="." unique_id=592712301 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("4_vitwr")]
 animated_sprite = NodePath("../AnimatedSprite2D")
+
+[node name="RepManager" parent="." unique_id=2057861384 instance=ExtResource("5_wx5cg")]

@@ -57,3 +57,8 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[node name="RepContainer" type="HBoxContainer" parent="MarginContainer" unique_id=911723923]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0

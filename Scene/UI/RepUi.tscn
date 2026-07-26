@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bjdg8pmhwh0l6"]
+
+[ext_resource type="Texture2D" uid="uid://iambb2p2ata6" path="res://Assets/Rep/Rep-export.png" id="1_sm3tg"]
+[ext_resource type="Script" uid="uid://dxsgjpkosryrk" path="res://Scene/UI/repUi.gd" id="1_vtq7j"]
+
+[node name="RepUI" type="TextureRect" unique_id=2095433192]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_sm3tg")
+script = ExtResource("1_vtq7j")
