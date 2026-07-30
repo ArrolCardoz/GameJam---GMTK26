@@ -5,6 +5,7 @@ class_name MiniGameMain
 @onready var add_block_component: AddBlock = $AddBlockComponet
 @onready var resource_manager: ResourceManager = $ResourceManager
 @onready var energy: Label = %Energy
+@onready var current_score_label: Label = %CurrentScore
 @onready var goal: Label = %Goal
 @onready var calculate_score: CalculateScore = $CalculateScore
 @onready var map_manager: MapManager = $MapManager
@@ -35,15 +36,17 @@ func _input(event: InputEvent) -> void:
 				resource_manager.get_energy(),
 				map_manager._get_map(GameManager._level))
 				)
+		update_current_score_lable()
 		update_UI()
 	elif(event.is_action_pressed("RightClick")):
 		var mouse_pos:Vector2=get_global_mouse_position()
 		resource_manager.add_energy(
 			remove_block_component.remove_tile(mouse_pos,
 			resource_manager.get_energy(),map_manager._get_map(GameManager._level)))
+		update_current_score_lable()
 		update_UI()
 	elif(event.is_action_pressed("Enter")):
-		var result:int=calculate_score.initialize_grid(map_manager._get_map(GameManager._level))
+		var result:int=calculate_score.get_current_score(map_manager._get_map(GameManager._level))
 		SignalHub.emit_mini_game_complete(_goal<=result)
 
 		if _level==END_DOOR_LEVEL and not _did_door_break:
@@ -60,9 +63,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		SignalHub.emit_pause_pressed()
 
 func update_UI()->void:
+	update_current_score_lable()
 	goal.text="Goal:"+str(_goal)
 	energy.text="Energy:"+str(resource_manager.get_energy())
 
+func update_current_score_lable()->void:
+	var current_score:int=calculate_score.get_current_score(map_manager._get_map(GameManager._level))
+	current_score_label.text=str(current_score)
 func set_goal(n:int)->void:
 	_goal=n
 

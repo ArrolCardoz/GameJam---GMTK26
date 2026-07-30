@@ -52,6 +52,16 @@ text = "Energy1234567890"
 horizontal_alignment = 2
 vertical_alignment = 2
 
+[node name="CurrentScore" type="Label" parent="UI/MarginContainer/TempScore" unique_id=221490473]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 64
+text = "Energy1234567890"
+horizontal_alignment = 2
+vertical_alignment = 2
+
 [node name="Goal" type="Label" parent="UI/MarginContainer/TempScore" unique_id=1520915046]
 unique_name_in_owner = true
 layout_mode = 2

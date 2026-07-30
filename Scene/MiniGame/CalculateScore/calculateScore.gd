@@ -8,7 +8,7 @@ var _width: int = 0
 var _height: int = 0
 
 
-func initialize_grid(tiles: TileMapLayer) -> int:
+func get_current_score(tiles: TileMapLayer) -> int:
 	var used_rect:Rect2i = tiles.get_used_rect()
 	var rect_pos:Vector2i= used_rect.position
 	_width = used_rect.size.x+2
