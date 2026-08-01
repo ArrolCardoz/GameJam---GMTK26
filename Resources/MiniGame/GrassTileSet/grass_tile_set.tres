@@ -19,7 +19,8 @@ texture = ExtResource("1_nbt21")
 1:0/0/custom_data_1 = 6
 0:1/0 = 0
 0:1/0/material = SubResource("ShaderMaterial_8uh36")
-0:1/0/custom_data_1 = 1
+0:1/0/custom_data_0 = 4
+0:1/0/custom_data_1 = 3
 2:0/0 = 0
 2:0/0/custom_data_0 = 3
 

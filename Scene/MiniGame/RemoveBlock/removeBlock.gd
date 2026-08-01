@@ -23,3 +23,11 @@ func remove_tile(mouse_pos: Vector2,cur_energy:int,tiles:TileMapLayer) -> int:
 				RESET_ALTERNATIVE_TILE)
 			return Constants.REMOVE_TILE_COST[tiledata.get_custom_data("tile_type")]
 	return 0
+
+func remove_score_tile_from_coods(tile_coord: Vector2i,tiles:TileMapLayer) -> void:
+	if(!tiles):return
+	tiles.set_cell(
+		tile_coord,
+		RESET_SOURCE_ID,
+		RESET_ATLAS_COORDS,
+		RESET_ALTERNATIVE_TILE)

@@ -1,12 +1,15 @@
 extends Node
 class_name CalculateScore
 
+@export var remove_block:RemoveBlock
 
 var _grid: Array[int] = []
 var _visited: Array[int] = []
 var _width: int = 0
 var _height: int = 0
 
+func _ready() -> void:
+	assert(remove_block)
 
 func get_current_score(tiles: TileMapLayer) -> int:
 	var used_rect:Rect2i = tiles.get_used_rect()
@@ -22,7 +25,7 @@ func get_current_score(tiles: TileMapLayer) -> int:
 			set_cell_value(x,y,rect_pos,tiles)
 	bfs()
 	fill_curr_score_with_tiles(rect_pos,tiles)
-	#debug_print_grid()
+	debug_print_grid()
 	return _grid.count(0)
 
 
@@ -32,9 +35,12 @@ func _get_index(x: int, y: int) -> int:
 func set_cell_value(x: int, y: int,rect_pos:Vector2i,tiles: TileMapLayer) -> void:
 		var cur_x:int=x-1+rect_pos.x
 		var cur_y:int=y-1+rect_pos.y
+		var idx:int=_get_index(x,y)
 		var tiledata:TileData= tiles.get_cell_tile_data(Vector2i(cur_x,cur_y))
-		if(!tiledata):_grid[_get_index(x,y)]=0
-		else: _grid[_get_index(x,y)]=tiledata.get_custom_data("tile_type")
+		if(!tiledata):_grid[idx]=0
+		else:
+			_grid[idx]=tiledata.get_custom_data("tile_type")
+			if _grid[idx]==4:_grid[idx]=0
 
 func debug_print_grid() -> void:
 	print("--- Current Grid State ---")
@@ -75,8 +81,15 @@ func bfs()->void:
 func fill_curr_score_with_tiles(rect_pos:Vector2i,tiles: TileMapLayer)->void:
 	for y:int in range(_height):
 		for x:int in range(_width):
-			if _grid[_get_index(x,y)]==0:
-				var cur_x:int=x-1+rect_pos.x
-				var cur_y:int=y-1+rect_pos.y
+			var cur_x:int=x-1+rect_pos.x
+			var cur_y:int=y-1+rect_pos.y
+			var tiledata:TileData=tiles.get_cell_tile_data(Vector2i(cur_x,cur_y))
+			var tile_property:int=-1
+			var idx:int=_get_index(x,y)
+			if(tiledata):
+				tile_property=tiledata.get_custom_data("tile_type")
+			if _grid[idx]==0:#set new progress
 				tiles.set_cell(Vector2i(cur_x,cur_y),Enums.SourceID.TILES,
 					Constants.TILE_SET_MAPPING[Enums.TILES_TYPES.CURRENT_SCORE])
+			elif _grid[idx]==9 and tile_property==4:#remove progress
+				remove_block.remove_score_tile_from_coods(Vector2i(cur_x,cur_y),tiles)

@@ -91,7 +91,8 @@ metadata/_custom_type_script = "uid://ccw3a3exsxj7x"
 script = ExtResource("5_p6jpk")
 metadata/_custom_type_script = "uid://0vm7h0vqwbcc"
 
-[node name="CalculateScore" parent="." unique_id=1831068570 instance=ExtResource("6_lp1ph")]
+[node name="CalculateScore" parent="." unique_id=1831068570 node_paths=PackedStringArray("remove_block") instance=ExtResource("6_lp1ph")]
+remove_block = NodePath("../RemoveBlockComponent")
 
 [node name="MapManager" parent="." unique_id=1021651278 instance=ExtResource("8_y3v7k")]
 
