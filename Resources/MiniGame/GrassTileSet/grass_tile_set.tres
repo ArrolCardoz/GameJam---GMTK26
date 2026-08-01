@@ -10,11 +10,13 @@ texture = ExtResource("1_nbt21")
 1:0/0 = 0
 1:0/0/custom_data_0 = 2
 1:0/0/custom_data_1 = 6
+0:1/animation_columns = 3
+0:1/animation_frame_0/duration = 1.0
+0:1/animation_frame_1/duration = 1.0
+0:1/animation_frame_2/duration = 1.0
 0:1/0 = 0
-1:1/0 = 0
 2:0/0 = 0
 2:0/0/custom_data_0 = 3
-2:1/0 = 0
 
 [resource]
 custom_data_layer_0/name = "tile_type"

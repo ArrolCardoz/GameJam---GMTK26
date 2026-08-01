@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ch3oxpbajr6ji"]
+
+[ext_resource type="Shader" uid="uid://ci6ra0tt1npv2" path="res://Shaders/CurrentArea.gdshader" id="1_lilpy"]
+[ext_resource type="Texture2D" uid="uid://djbnpypkppf2o" path="res://icon.png" id="2_vu1mb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g1fek"]
+shader = ExtResource("1_lilpy")
+shader_parameter/_speed = 0.1570000074575
+shader_parameter/_thickness = 0.32800001558
+
+[node name="ShaderTesting" type="Sprite2D" unique_id=898519889]
+material = SubResource("ShaderMaterial_g1fek")
+texture = ExtResource("2_vu1mb")
