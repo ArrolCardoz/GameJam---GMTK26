@@ -8,7 +8,8 @@ const GROUPS:Dictionary[Enums.GroupID,String]={
 const TILE_SET_MAPPING: Dictionary = {
 	Enums.TILES_TYPES.GRASS: Vector2i(0, 0),
 	Enums.TILES_TYPES.WALL: Vector2i(1, 0),
-	Enums.TILES_TYPES.CORRUPT_WALL: Vector2i(2, 0)
+	Enums.TILES_TYPES.CORRUPT_WALL: Vector2i(2, 0),
+	Enums.TILES_TYPES.CURRENT_SCORE:Vector2i(0,1)
 }
 
 const TILE_PROPERTY: Dictionary = {

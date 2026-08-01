@@ -7,6 +7,7 @@ class_name AddBlock
 func place_tile(mouse_pos: Vector2,block_type:Enums.TILES_TYPES,cur_energy:int,tiles:TileMapLayer) -> int:
 	var local_mouse_pos: Vector2i  = tiles.to_local(mouse_pos)
 	var mouse_map_coord: Vector2i = tiles.local_to_map(local_mouse_pos)
+	print(mouse_map_coord)
 	var tiledata:TileData=tiles.get_cell_tile_data(mouse_map_coord)
 	var tile_property:int=-1
 	if(tiledata):

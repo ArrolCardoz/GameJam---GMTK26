@@ -5,9 +5,21 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g1fek"]
 shader = ExtResource("1_lilpy")
-shader_parameter/_speed = 0.1570000074575
-shader_parameter/_thickness = 0.32800001558
+shader_parameter/_speed = 0.36400001729
+shader_parameter/_thickness = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lilpy"]
+shader = ExtResource("1_lilpy")
+shader_parameter/_speed = 0.36400001729
+shader_parameter/_thickness = 0.0
 
 [node name="ShaderTesting" type="Sprite2D" unique_id=898519889]
 material = SubResource("ShaderMaterial_g1fek")
+position = Vector2(80, -80)
 texture = ExtResource("2_vu1mb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=27927294]
+material = SubResource("ShaderMaterial_lilpy")
+position = Vector2(0, 144)
+texture = ExtResource("2_vu1mb")
+offset = Vector2(0, 16)

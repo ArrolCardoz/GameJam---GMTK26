@@ -19,5 +19,6 @@ enum SourceID {
 enum TILES_TYPES {
 	GRASS = 1,
 	WALL = 2,
-	CORRUPT_WALL=3
+	CORRUPT_WALL=3,
+	CURRENT_SCORE=4
 }

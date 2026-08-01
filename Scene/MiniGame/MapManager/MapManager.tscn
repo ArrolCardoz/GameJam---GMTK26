@@ -6,6 +6,6 @@
 [node name="MapManager" type="Node" unique_id=1021651278]
 script = ExtResource("1_cjngk")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=720013987]
-tile_map_data = PackedByteArray(0, 0, 253, 255, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0)
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1354464079]
+tile_map_data = PackedByteArray(0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 1, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0)
 tile_set = ExtResource("2_lhk1b")

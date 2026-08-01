@@ -21,7 +21,8 @@ func get_current_score(tiles: TileMapLayer) -> int:
 		for x:int in range(_width):
 			set_cell_value(x,y,rect_pos,tiles)
 	bfs()
-	debug_print_grid()
+	fill_curr_score_with_tiles(rect_pos,tiles)
+	#debug_print_grid()
 	return _grid.count(0)
 
 
@@ -70,3 +71,12 @@ func bfs()->void:
 				_visited[idx]=1
 				qx.push_back(neighbor_x)
 				qy.push_back(neighbor_y)
+
+func fill_curr_score_with_tiles(rect_pos:Vector2i,tiles: TileMapLayer)->void:
+	for y:int in range(_height):
+		for x:int in range(_width):
+			if _grid[_get_index(x,y)]==0:
+				var cur_x:int=x-1+rect_pos.x
+				var cur_y:int=y-1+rect_pos.y
+				tiles.set_cell(Vector2i(cur_x,cur_y),Enums.SourceID.TILES,
+					Constants.TILE_SET_MAPPING[Enums.TILES_TYPES.CURRENT_SCORE])
