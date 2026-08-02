@@ -1,7 +1,7 @@
 extends Node2D
 class_name AddBlock
 
-const CURRENT_AREA_SHADER = preload("uid://ci6ra0tt1npv2")
+const CURRENT_AREA_SHADER:Shader = preload("uid://ci6ra0tt1npv2")
 
 const DELAY_TIME:float=0.05
 
@@ -20,6 +20,7 @@ func place_tile(mouse_pos: Vector2,tile_type:Enums.TILES_TYPES,cur_energy:int,ti
 	return 0
 
 func place_tile_to_coord(cell_coords:Vector2i,tiles:TileMapLayer,delay_tick:int,tile_type:Enums.TILES_TYPES)->void:
+	if(!tiles):return
 	var temp_sprite:Sprite2D = Sprite2D.new()
 	temp_sprite.texture = tiles.tile_set.get_source(Enums.SourceID.TILES).texture
 	temp_sprite.region_enabled = true

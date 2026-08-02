@@ -88,13 +88,13 @@ func fill_curr_score_with_tiles(rect_pos:Vector2i,tiles: TileMapLayer)->void:
 			var cur_x:int=x-1+rect_pos.x
 			var cur_y:int=y-1+rect_pos.y
 			var tiledata:TileData=tiles.get_cell_tile_data(Vector2i(cur_x,cur_y))
-			var tile_property:int=-1
+			var tile_type:int=-1
 			var idx:int=_get_index(x,y)
 			if(tiledata):
-				tile_property=tiledata.get_custom_data("tile_type")
-			if _grid[idx] == 0 and tile_property!=4: # Set new progress
+				tile_type=tiledata.get_custom_data("tile_type")
+			if _grid[idx] == 0 and tile_type!=4: # Set new progress
 				step += 1
 				var cell_coords:Vector2i=Vector2i(cur_x,cur_y)
 				add_block.place_tile_to_coord(cell_coords,tiles,step,Enums.TILES_TYPES.CURRENT_SCORE)
-			elif _grid[idx]==9 and tile_property==4:#remove progress
-				remove_block.remove_score_tile_from_coods(Vector2i(cur_x,cur_y),tiles)
+			elif _grid[idx]==9 and tile_type==4:#remove progress
+				remove_block.remove_tile_from_coods(Vector2i(cur_x,cur_y),tiles,0,tile_type)
