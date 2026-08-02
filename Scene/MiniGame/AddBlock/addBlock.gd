@@ -3,7 +3,7 @@ class_name AddBlock
 
 const CURRENT_AREA_SHADER = preload("uid://ci6ra0tt1npv2")
 
-const DELAY_TIME:float=0.1
+const DELAY_TIME:float=0.05
 
 func place_tile(mouse_pos: Vector2,tile_type:Enums.TILES_TYPES,cur_energy:int,tiles:TileMapLayer) -> int:
 	var local_mouse_pos: Vector2i  = tiles.to_local(mouse_pos)
@@ -15,7 +15,7 @@ func place_tile(mouse_pos: Vector2,tile_type:Enums.TILES_TYPES,cur_energy:int,ti
 		tile_property=tiledata.get_custom_data("tile_property")
 	if ((tile_property&1)==Enums.TileProperty.PLACEABLE||!tiledata):
 		if(cur_energy>=Constants.PLACE_TILE_COST[tile_type]):
-			place_tile_to_coord(mouse_map_coord,tiles,0,tile_type)
+			await place_tile_to_coord(mouse_map_coord,tiles,0,tile_type)
 			return Constants.PLACE_TILE_COST[tile_type]
 	return 0
 
@@ -46,3 +46,4 @@ func place_tile_to_coord(cell_coords:Vector2i,tiles:TileMapLayer,delay_tick:int,
 		tiles.set_cell(cell_coords, Enums.SourceID.TILES, Constants.TILE_SET_MAPPING[tile_type])
 		temp_sprite.queue_free()
 	)
+	await tween.finished

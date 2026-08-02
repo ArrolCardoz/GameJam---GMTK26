@@ -30,7 +30,7 @@ func _input(event: InputEvent) -> void:
 	if (event.is_action_pressed("LeftClick")):
 		var mouse_pos: Vector2 = get_global_mouse_position()
 		resource_manager.spend_energy(
-			add_block_component.place_tile(
+			await add_block_component.place_tile(
 				mouse_pos,
 				Enums.TILES_TYPES.WALL,
 				resource_manager.get_energy(),
