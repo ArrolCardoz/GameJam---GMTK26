@@ -1,20 +1,36 @@
 [gd_resource type="TileSet" format=3 uid="uid://drqrw788upee7"]
 
 [ext_resource type="Texture2D" uid="uid://6clrhyjcyoq5" path="res://Assets/Grass/Sprite-0001.png" id="1_nbt21"]
+[ext_resource type="Shader" uid="uid://dgwafhalvq0a5" path="res://Shaders/scale.gdshader" id="1_o5q7a"]
 [ext_resource type="Shader" uid="uid://ci6ra0tt1npv2" path="res://Shaders/CurrentArea.gdshader" id="1_pxfjp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ke6dk"]
+shader = ExtResource("1_o5q7a")
+shader_parameter/scale = 1.0000000475
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8uh36"]
 shader = ExtResource("1_pxfjp")
 shader_parameter/_speed = 0.150000007125
 shader_parameter/_thickness = 0.81600003876
 shader_parameter/_line_thickness = 0.9170000435575
+shader_parameter/scale = 1.0000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q0rg6"]
+shader = ExtResource("1_o5q7a")
+shader_parameter/scale = 1.0000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_15y7a"]
+shader = ExtResource("1_o5q7a")
+shader_parameter/scale = 1.0000000475
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lixft"]
 texture = ExtResource("1_nbt21")
 0:0/0 = 0
+0:0/0/material = SubResource("ShaderMaterial_ke6dk")
 0:0/0/custom_data_0 = 1
 0:0/0/custom_data_1 = 3
 1:0/0 = 0
+1:0/0/material = SubResource("ShaderMaterial_q0rg6")
 1:0/0/custom_data_0 = 2
 1:0/0/custom_data_1 = 6
 0:1/0 = 0
@@ -22,6 +38,7 @@ texture = ExtResource("1_nbt21")
 0:1/0/custom_data_0 = 4
 0:1/0/custom_data_1 = 3
 2:0/0 = 0
+2:0/0/material = SubResource("ShaderMaterial_15y7a")
 2:0/0/custom_data_0 = 3
 
 [resource]

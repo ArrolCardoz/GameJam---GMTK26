@@ -2,6 +2,7 @@ extends Node
 class_name CalculateScore
 
 @export var remove_block:RemoveBlock
+@export var add_block:AddBlock
 
 var _grid: Array[int] = []
 var _visited: Array[int] = []
@@ -10,6 +11,8 @@ var _height: int = 0
 
 func _ready() -> void:
 	assert(remove_block)
+	assert(add_block)
+
 
 func get_current_score(tiles: TileMapLayer) -> int:
 	var used_rect:Rect2i = tiles.get_used_rect()
@@ -79,6 +82,7 @@ func bfs()->void:
 				qy.push_back(neighbor_y)
 
 func fill_curr_score_with_tiles(rect_pos:Vector2i,tiles: TileMapLayer)->void:
+	var step:int=0
 	for y:int in range(_height):
 		for x:int in range(_width):
 			var cur_x:int=x-1+rect_pos.x
@@ -88,8 +92,9 @@ func fill_curr_score_with_tiles(rect_pos:Vector2i,tiles: TileMapLayer)->void:
 			var idx:int=_get_index(x,y)
 			if(tiledata):
 				tile_property=tiledata.get_custom_data("tile_type")
-			if _grid[idx]==0:#set new progress
-				tiles.set_cell(Vector2i(cur_x,cur_y),Enums.SourceID.TILES,
-					Constants.TILE_SET_MAPPING[Enums.TILES_TYPES.CURRENT_SCORE])
+			if _grid[idx] == 0 and tile_property!=4: # Set new progress
+				step += 1
+				var cell_coords:Vector2i=Vector2i(cur_x,cur_y)
+				add_block.place_tile_to_coord(cell_coords,tiles,step,Enums.TILES_TYPES.CURRENT_SCORE)
 			elif _grid[idx]==9 and tile_property==4:#remove progress
 				remove_block.remove_score_tile_from_coods(Vector2i(cur_x,cur_y),tiles)

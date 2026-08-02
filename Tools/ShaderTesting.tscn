@@ -1,26 +1,29 @@
 [gd_scene format=3 uid="uid://ch3oxpbajr6ji"]
 
 [ext_resource type="Shader" uid="uid://ci6ra0tt1npv2" path="res://Shaders/CurrentArea.gdshader" id="1_lilpy"]
+[ext_resource type="Shader" uid="uid://dgwafhalvq0a5" path="res://Shaders/scale.gdshader" id="1_vu1mb"]
 [ext_resource type="Texture2D" uid="uid://djbnpypkppf2o" path="res://icon.png" id="2_vu1mb"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_g1fek"]
-shader = ExtResource("1_lilpy")
-shader_parameter/_speed = 0.36400001729
-shader_parameter/_thickness = 0.26400001254
-shader_parameter/_line_thickness = 0.5
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mjjmy"]
+shader = ExtResource("1_vu1mb")
+shader_parameter/scale = 1.0000000475
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lilpy"]
 shader = ExtResource("1_lilpy")
 shader_parameter/_speed = 0.36400001729
 shader_parameter/_thickness = 0.0
 shader_parameter/_line_thickness = 0.5
+shader_parameter/scale = 0.0
 
 [node name="ShaderTesting" type="Sprite2D" unique_id=898519889]
-material = SubResource("ShaderMaterial_g1fek")
+material = SubResource("ShaderMaterial_mjjmy")
 position = Vector2(80, -80)
 texture = ExtResource("2_vu1mb")
+region_enabled = true
+region_rect = Rect2(0, 8, 168, 152)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=27927294]
+visible = false
 material = SubResource("ShaderMaterial_lilpy")
 position = Vector2(0, 144)
 texture = ExtResource("2_vu1mb")

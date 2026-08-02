@@ -1,10 +1,9 @@
 extends Node2D
 class_name AddBlock
 
+const DELAY_TIME:float=0.1
 
-
-
-func place_tile(mouse_pos: Vector2,block_type:Enums.TILES_TYPES,cur_energy:int,tiles:TileMapLayer) -> int:
+func place_tile(mouse_pos: Vector2,tile_type:Enums.TILES_TYPES,cur_energy:int,tiles:TileMapLayer) -> int:
 	var local_mouse_pos: Vector2i  = tiles.to_local(mouse_pos)
 	var mouse_map_coord: Vector2i = tiles.local_to_map(local_mouse_pos)
 	print(mouse_map_coord)
@@ -13,11 +12,30 @@ func place_tile(mouse_pos: Vector2,block_type:Enums.TILES_TYPES,cur_energy:int,t
 	if(tiledata):
 		tile_property=tiledata.get_custom_data("tile_property")
 	if ((tile_property&1)==Enums.TileProperty.PLACEABLE||!tiledata):
-		if(cur_energy>=Constants.PLACE_TILE_COST[block_type]):
-			tiles.set_cell(
-				mouse_map_coord,
-				Enums.SourceID.TILES,
-				Constants.TILE_SET_MAPPING[block_type],
-				0)
-			return Constants.PLACE_TILE_COST[block_type]
+		if(cur_energy>=Constants.PLACE_TILE_COST[tile_type]):
+			place_tile_to_coord(mouse_map_coord,tiles,0,tile_type)
+			return Constants.PLACE_TILE_COST[tile_type]
 	return 0
+
+func place_tile_to_coord(cell_coords:Vector2i,tiles:TileMapLayer,delay_tick:int,tile_type:Enums.TILES_TYPES)->void:
+	var temp_sprite:Sprite2D = Sprite2D.new()
+	temp_sprite.texture = tiles.tile_set.get_source(Enums.SourceID.TILES).texture
+	temp_sprite.region_enabled = true
+
+	var atlas_coords:Rect2 = tiles.tile_set.get_source(Enums.SourceID.TILES).get_tile_texture_region(Constants.TILE_SET_MAPPING[Enums.TILES_TYPES.CURRENT_SCORE])
+	temp_sprite.region_rect = atlas_coords
+
+	temp_sprite.global_position = tiles.map_to_local(cell_coords) + tiles.global_position
+	temp_sprite.scale = Vector2.ZERO
+	get_tree().current_scene.add_child(temp_sprite)
+
+	var tween:Tween = create_tween()
+	tween.tween_property(temp_sprite, "scale", Vector2.ONE, 0.4)\
+		.set_delay(delay_tick * DELAY_TIME)\
+		.set_ease(Tween.EASE_OUT)\
+		.set_trans(Tween.TRANS_BOUNCE)
+
+	tween.tween_callback(func()->void:
+		tiles.set_cell(cell_coords, Enums.SourceID.TILES, Constants.TILE_SET_MAPPING[tile_type])
+		temp_sprite.queue_free()
+	)

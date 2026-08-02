@@ -1,11 +1,6 @@
 [gd_scene format=3 uid="uid://cmjgoc8vxgmtv"]
 
 [ext_resource type="Script" uid="uid://cyso6poe0li0j" path="res://Scene/MiniGame/MapManager/mapManager.gd" id="1_cjngk"]
-[ext_resource type="TileSet" uid="uid://drqrw788upee7" path="res://Resources/MiniGame/GrassTileSet/grass_tile_set.tres" id="2_lhk1b"]
 
 [node name="MapManager" type="Node" unique_id=1021651278]
 script = ExtResource("1_cjngk")
-
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1354464079]
-tile_map_data = PackedByteArray(0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 1, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0)
-tile_set = ExtResource("2_lhk1b")
