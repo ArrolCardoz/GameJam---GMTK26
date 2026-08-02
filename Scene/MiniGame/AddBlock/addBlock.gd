@@ -1,6 +1,8 @@
 extends Node2D
 class_name AddBlock
 
+const CURRENT_AREA_SHADER = preload("uid://ci6ra0tt1npv2")
+
 const DELAY_TIME:float=0.1
 
 func place_tile(mouse_pos: Vector2,tile_type:Enums.TILES_TYPES,cur_energy:int,tiles:TileMapLayer) -> int:
@@ -21,8 +23,13 @@ func place_tile_to_coord(cell_coords:Vector2i,tiles:TileMapLayer,delay_tick:int,
 	var temp_sprite:Sprite2D = Sprite2D.new()
 	temp_sprite.texture = tiles.tile_set.get_source(Enums.SourceID.TILES).texture
 	temp_sprite.region_enabled = true
+	if tile_type==Enums.TILES_TYPES.CURRENT_SCORE:
+		var shader_mat:ShaderMaterial=ShaderMaterial.new()
+		shader_mat.shader=CURRENT_AREA_SHADER
+		temp_sprite.material=shader_mat
 
-	var atlas_coords:Rect2 = tiles.tile_set.get_source(Enums.SourceID.TILES).get_tile_texture_region(Constants.TILE_SET_MAPPING[Enums.TILES_TYPES.CURRENT_SCORE])
+	var atlas_coords:Rect2 = tiles.tile_set.get_source(Enums.SourceID.TILES)\
+		.get_tile_texture_region(Constants.TILE_SET_MAPPING[tile_type])
 	temp_sprite.region_rect = atlas_coords
 
 	temp_sprite.global_position = tiles.map_to_local(cell_coords) + tiles.global_position

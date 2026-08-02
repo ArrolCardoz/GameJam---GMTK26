@@ -13,7 +13,6 @@ shader = ExtResource("1_lilpy")
 shader_parameter/_speed = 0.36400001729
 shader_parameter/_thickness = 0.0
 shader_parameter/_line_thickness = 0.5
-shader_parameter/scale = 0.0
 
 [node name="ShaderTesting" type="Sprite2D" unique_id=898519889]
 material = SubResource("ShaderMaterial_mjjmy")
