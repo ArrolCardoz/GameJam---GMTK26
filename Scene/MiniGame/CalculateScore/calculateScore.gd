@@ -21,7 +21,7 @@ func get_current_score(tiles: TileMapLayer) -> int:
 	_height = used_rect.size.y+2
 	_grid.resize(_width * _height)
 	_visited.resize(_width * _height)
-	_grid.fill(0)
+	_grid.fill(7)
 	_visited.fill(0)
 	for y:int in range(_height):
 		for x:int in range(_width):
@@ -51,7 +51,8 @@ func debug_print_grid() -> void:
 		var row_string: String = ""
 		for x:int in range(_width):
 			var value:int = _grid[_get_index(x, y)]
-			row_string += str(value) + " "
+			if(value==9):row_string +=". "
+			else: row_string += str(value) + " "
 		print(row_string)
 	print("--------------------------")
 
@@ -82,7 +83,6 @@ func bfs()->void:
 				qy.push_back(neighbor_y)
 
 func fill_curr_score_with_tiles(rect_pos:Vector2i,tiles: TileMapLayer)->void:
-	var step:int=0
 	for y:int in range(_height):
 		for x:int in range(_width):
 			var cur_x:int=x-1+rect_pos.x
@@ -93,8 +93,7 @@ func fill_curr_score_with_tiles(rect_pos:Vector2i,tiles: TileMapLayer)->void:
 			if(tiledata):
 				tile_type=tiledata.get_custom_data("tile_type")
 			if _grid[idx] == 0 and tile_type!=4: # Set new progress
-				step += 1
 				var cell_coords:Vector2i=Vector2i(cur_x,cur_y)
-				add_block.place_tile_to_coord(cell_coords,tiles,step,Enums.TILES_TYPES.CURRENT_SCORE)
-			elif _grid[idx]==9 and tile_type==4:#remove progress
-				remove_block.remove_tile_from_coods(Vector2i(cur_x,cur_y),tiles,0,tile_type)
+				add_block.place_tile_to_coord(cell_coords,tiles,Enums.TILES_TYPES.CURRENT_SCORE)
+			elif _grid[idx]==9 and (tile_type==4 or tile_type==0):#remove progress
+				remove_block.remove_tile_from_coods(Vector2i(cur_x,cur_y),tiles,tile_type)

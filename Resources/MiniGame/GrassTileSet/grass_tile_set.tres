@@ -11,18 +11,32 @@ shader_parameter/_line_thickness = 0.9170000435575
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lixft"]
 texture = ExtResource("1_nbt21")
+0:0/next_alternative_id = 3
 0:0/0 = 0
 0:0/0/custom_data_0 = 1
 0:0/0/custom_data_1 = 3
+0:0/1 = 1
+0:0/1/modulate = Color(1, 1, 1, 0)
+0:0/1/custom_data_0 = 1
+0:0/1/custom_data_1 = 3
+1:0/next_alternative_id = 2
 1:0/0 = 0
 1:0/0/custom_data_0 = 2
 1:0/0/custom_data_1 = 6
+0:1/next_alternative_id = 2
 0:1/0 = 0
 0:1/0/material = SubResource("ShaderMaterial_8uh36")
 0:1/0/custom_data_0 = 4
-0:1/0/custom_data_1 = 3
+0:1/0/custom_data_1 = 1
+0:1/1 = 1
+0:1/1/modulate = Color(1, 1, 1, 0)
+0:1/1/custom_data_0 = 4
+0:1/1/custom_data_1 = 1
+2:0/next_alternative_id = 2
 2:0/0 = 0
 2:0/0/custom_data_0 = 3
+2:1/next_alternative_id = 2
+2:1/0 = 0
 
 [resource]
 custom_data_layer_0/name = "tile_type"

@@ -3,7 +3,6 @@ class_name RemoveBlock
 
 const CURRENT_AREA_SHADER:Shader = preload("uid://ci6ra0tt1npv2")
 
-const DELAY_TIME:float=0.05
 const RESET_SOURCE_ID:int=-1;
 const RESET_ALTERNATIVE_TILE:int=-1;
 const RESET_ATLAS_COORDS:Vector2i=Vector2i(-1,-1)
@@ -26,12 +25,12 @@ func remove_tile(mouse_pos: Vector2,cur_energy:int,tiles:TileMapLayer) -> int:
 				RESET_SOURCE_ID,
 				RESET_ATLAS_COORDS,
 				RESET_ALTERNATIVE_TILE)
-			remove_tile_from_coods(mouse_map_coord,tiles,0,tile_type)
+			await remove_tile_from_coods(mouse_map_coord,tiles,tile_type)
 			return Constants.REMOVE_TILE_COST[tile_type]
 	return 0
 
 
-func remove_tile_from_coods(cell_coords:Vector2i,tiles:TileMapLayer,delay_tick:int,tile_type:Enums.TILES_TYPES)->void:
+func remove_tile_from_coods(cell_coords:Vector2i,tiles:TileMapLayer,tile_type:Enums.TILES_TYPES)->void:
 	if(!tiles):return
 	var temp_sprite:Sprite2D = Sprite2D.new()
 	temp_sprite.texture = tiles.tile_set.get_source(Enums.SourceID.TILES).texture
@@ -55,7 +54,6 @@ func remove_tile_from_coods(cell_coords:Vector2i,tiles:TileMapLayer,delay_tick:i
 
 	var tween:Tween = create_tween()
 	tween.tween_property(temp_sprite, "scale", Vector2.ZERO, 0.4)\
-		.set_delay(delay_tick * DELAY_TIME)\
 		.set_ease(Tween.EASE_OUT)\
 		.set_trans(Tween.TRANS_BOUNCE)
 

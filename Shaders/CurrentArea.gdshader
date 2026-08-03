@@ -6,7 +6,7 @@ const float MAX_THICKNESS = 25.0;
 uniform float _speed : hint_range(0, 1) = 0.5;
 uniform float _thickness : hint_range(0, 1) = 0.5;
 uniform float _line_thickness : hint_range(0.0, 1.0) = 0.5;
-
+//uniform float _mask:hint_range(0.0, 1.0)=0.;
 
 void fragment() {
 	vec4 tex = texture(TEXTURE, UV);
@@ -19,6 +19,9 @@ void fragment() {
 	float normalized_curve = 0.5 * (1.0 + wave);
 	normalized_curve=1.-normalized_curve;
 	float line = step(1.0 - _line_thickness, normalized_curve);
-	COLOR = vec4(tex.rgb, (tex.a *1.-line));
+	//float mask=1.-step(distance(vec2(0.5),UV),_mask);
+	//float final_alpha=mix(tex.a *1.-line,0.,mask);
+	float final_alpha=tex.a *1.-line;
+	COLOR = vec4(tex.rgb, final_alpha);
 
 }

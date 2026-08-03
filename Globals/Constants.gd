@@ -6,6 +6,7 @@ const GROUPS:Dictionary[Enums.GroupID,String]={
 }
 #------------------------MiniGame------------------------------------
 const TILE_SET_MAPPING: Dictionary = {
+	Enums.TILES_TYPES.INVISIBLE_PLACEHOLDER:Vector2i(2, 1),
 	Enums.TILES_TYPES.GRASS: Vector2i(0, 0),
 	Enums.TILES_TYPES.WALL: Vector2i(1, 0),
 	Enums.TILES_TYPES.CORRUPT_WALL: Vector2i(2, 0),
@@ -13,6 +14,7 @@ const TILE_SET_MAPPING: Dictionary = {
 }
 
 const TILE_PROPERTY: Dictionary = {
+	Enums.TILES_TYPES.INVISIBLE_PLACEHOLDER:0,
 	Enums.TILES_TYPES.GRASS: 3,
 	Enums.TILES_TYPES.WALL: 6,
 	Enums.TILES_TYPES.CORRUPT_WALL: 0,
@@ -22,6 +24,7 @@ const TILE_PROPERTY: Dictionary = {
 
 
 const PLACE_TILE_COST: Dictionary = {
+	Enums.TILES_TYPES.INVISIBLE_PLACEHOLDER:0,
 	Enums.TILES_TYPES.GRASS: 0,
 	Enums.TILES_TYPES.WALL: 1,
 	Enums.TILES_TYPES.CORRUPT_WALL: 1,
@@ -31,6 +34,7 @@ const PLACE_TILE_COST: Dictionary = {
 }
 
 const REMOVE_TILE_COST: Dictionary = {
+	Enums.TILES_TYPES.INVISIBLE_PLACEHOLDER:0,
 	Enums.TILES_TYPES.GRASS: 1,
 	Enums.TILES_TYPES.WALL: - 1,
 	Enums.TILES_TYPES.CORRUPT_WALL: 100,

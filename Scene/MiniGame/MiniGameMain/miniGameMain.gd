@@ -32,7 +32,7 @@ func _input(event: InputEvent) -> void:
 		resource_manager.spend_energy(
 			await add_block_component.place_tile(
 				mouse_pos,
-				Enums.TILES_TYPES.WALL,
+				Enums.TILES_TYPES.GRASS,
 				resource_manager.get_energy(),
 				map_manager._get_map(GameManager._level))
 				)
@@ -41,7 +41,7 @@ func _input(event: InputEvent) -> void:
 	elif (event.is_action_pressed("RightClick")):
 		var mouse_pos: Vector2 = get_global_mouse_position()
 		resource_manager.add_energy(
-			remove_block_component.remove_tile(mouse_pos,
+			await remove_block_component.remove_tile(mouse_pos,
 			resource_manager.get_energy(), map_manager._get_map(GameManager._level)))
 		update_current_score_lable()
 		update_UI()

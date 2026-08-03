@@ -2,8 +2,7 @@ extends Node2D
 class_name AddBlock
 
 const CURRENT_AREA_SHADER:Shader = preload("uid://ci6ra0tt1npv2")
-
-const DELAY_TIME:float=0.05
+const ANIMTATION_DURATION:float=0.15
 
 func place_tile(mouse_pos: Vector2,tile_type:Enums.TILES_TYPES,cur_energy:int,tiles:TileMapLayer) -> int:
 	var local_mouse_pos: Vector2i  = tiles.to_local(mouse_pos)
@@ -15,12 +14,15 @@ func place_tile(mouse_pos: Vector2,tile_type:Enums.TILES_TYPES,cur_energy:int,ti
 		tile_property=tiledata.get_custom_data("tile_property")
 	if ((tile_property&1)==Enums.TileProperty.PLACEABLE||!tiledata):
 		if(cur_energy>=Constants.PLACE_TILE_COST[tile_type]):
-			await place_tile_to_coord(mouse_map_coord,tiles,0,tile_type)
+			await place_tile_to_coord(mouse_map_coord,tiles,tile_type)
 			return Constants.PLACE_TILE_COST[tile_type]
 	return 0
 
-func place_tile_to_coord(cell_coords:Vector2i,tiles:TileMapLayer,delay_tick:int,tile_type:Enums.TILES_TYPES)->void:
+func place_tile_to_coord(cell_coords:Vector2i,tiles:TileMapLayer,tile_type:Enums.TILES_TYPES)->void:
 	if(!tiles):return
+	if(tile_type==2):
+		pass
+	tiles.set_cell(cell_coords, Enums.SourceID.TILES, Constants.TILE_SET_MAPPING[tile_type])
 	var temp_sprite:Sprite2D = Sprite2D.new()
 	temp_sprite.texture = tiles.tile_set.get_source(Enums.SourceID.TILES).texture
 	temp_sprite.region_enabled = true
@@ -32,19 +34,16 @@ func place_tile_to_coord(cell_coords:Vector2i,tiles:TileMapLayer,delay_tick:int,
 	var atlas_coords:Rect2 = tiles.tile_set.get_source(Enums.SourceID.TILES)\
 		.get_tile_texture_region(Constants.TILE_SET_MAPPING[tile_type])
 	temp_sprite.region_rect = atlas_coords
-
 	temp_sprite.global_position = tiles.map_to_local(cell_coords) + tiles.global_position
 	temp_sprite.scale = Vector2.ZERO
 	get_tree().current_scene.add_child(temp_sprite)
 
 	var tween:Tween = create_tween()
-	tween.tween_property(temp_sprite, "scale", Vector2.ONE, 0.4)\
-		.set_delay(delay_tick * DELAY_TIME)\
+	tween.parallel()
+	tween.tween_property(temp_sprite, "scale", Vector2.ONE,ANIMTATION_DURATION)\
 		.set_ease(Tween.EASE_OUT)\
 		.set_trans(Tween.TRANS_BOUNCE)
-
 	tween.tween_callback(func()->void:
-		tiles.set_cell(cell_coords, Enums.SourceID.TILES, Constants.TILE_SET_MAPPING[tile_type])
 		temp_sprite.queue_free()
 	)
 	await tween.finished

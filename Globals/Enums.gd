@@ -17,6 +17,7 @@ enum SourceID {
 }
 
 enum TILES_TYPES {
+	INVISIBLE_PLACEHOLDER=0,
 	GRASS = 1,
 	WALL = 2,
 	CORRUPT_WALL=3,
