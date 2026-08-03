@@ -2,7 +2,7 @@ extends Node2D
 class_name AddBlock
 
 const CURRENT_AREA_SHADER:Shader = preload("uid://ci6ra0tt1npv2")
-const ANIMTATION_DURATION:float=0.15
+const ANIMTATION_DURATION:float=0.25
 
 func place_tile(mouse_pos: Vector2,tile_type:Enums.TILES_TYPES,cur_energy:int,tiles:TileMapLayer) -> int:
 	var local_mouse_pos: Vector2i  = tiles.to_local(mouse_pos)

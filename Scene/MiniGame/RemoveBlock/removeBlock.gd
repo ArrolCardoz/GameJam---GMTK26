@@ -2,7 +2,7 @@ extends Node2D
 class_name RemoveBlock
 
 const CURRENT_AREA_SHADER:Shader = preload("uid://ci6ra0tt1npv2")
-
+const ANIMTATION_DURATION:float=0.4
 const RESET_SOURCE_ID:int=-1;
 const RESET_ALTERNATIVE_TILE:int=-1;
 const RESET_ATLAS_COORDS:Vector2i=Vector2i(-1,-1)
@@ -53,7 +53,7 @@ func remove_tile_from_coods(cell_coords:Vector2i,tiles:TileMapLayer,tile_type:En
 	get_tree().current_scene.add_child(temp_sprite)
 
 	var tween:Tween = create_tween()
-	tween.tween_property(temp_sprite, "scale", Vector2.ZERO, 0.4)\
+	tween.tween_property(temp_sprite, "scale", Vector2.ZERO,ANIMTATION_DURATION)\
 		.set_ease(Tween.EASE_OUT)\
 		.set_trans(Tween.TRANS_BOUNCE)
 
