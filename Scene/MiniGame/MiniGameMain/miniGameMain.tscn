@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://cg1oqc72cnnqb"]
 
 [ext_resource type="Script" uid="uid://cre7h5ts7etkt" path="res://Scene/MiniGame/MiniGameMain/miniGameMain.gd" id="1_dpcku"]
-[ext_resource type="Shader" uid="uid://cy2fr45rbhlc4" path="res://Shaders/outline.gdshader" id="2_eq5hm"]
 [ext_resource type="Script" uid="uid://6kk1l3e4jlqu" path="res://Scene/MiniGame/AddBlock/addBlock.gd" id="2_lixft"]
 [ext_resource type="Script" uid="uid://ccw3a3exsxj7x" path="res://Scene/MiniGame/RemoveBlock/removeBlock.gd" id="4_5yls4"]
 [ext_resource type="Script" uid="uid://0vm7h0vqwbcc" path="res://Scene/MiniGame/ResourceManager/ResourceManager.gd" id="5_p6jpk"]
@@ -12,9 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://chfmdon2j2oa2" path="res://Assets/Tiles/Sprite-0003.png" id="9_lf08u"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qwx4l"]
-shader = ExtResource("2_eq5hm")
-shader_parameter/line_color = Color(1, 1, 1, 1)
-shader_parameter/line_thickness = 0.25
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eq5hm"]
 texture = ExtResource("9_lf08u")

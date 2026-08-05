@@ -22,5 +22,5 @@ void light() {
 
 
 	//LIGHT = vec4(max(0,center_pos.x), max(0,center_pos.y), 0., 1.);
-	LIGHT = vec4(COLOR.rgb * LIGHT_COLOR.rgb * LIGHT_ENERGY, LIGHT_COLOR.a*dots  );
+	LIGHT = vec4(COLOR.rgb * LIGHT_COLOR.rgb * LIGHT_ENERGY, LIGHT_COLOR.a*(dots*circle)  );
 }

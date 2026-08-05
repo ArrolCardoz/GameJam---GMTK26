@@ -45,7 +45,7 @@ func _input(event: InputEvent) -> void:
 			resource_manager.get_energy(), map_manager._get_map(GameManager._level)))
 		update_current_score_lable()
 		update_UI()
-	elif (event.is_action_pressed("Enter")):
+	elif (event.is_action_pressed("Enter") or (event.is_action_pressed("Use"))):
 		var result: int = calculate_score.get_current_score(map_manager._get_map(GameManager._level))
 		SignalHub.emit_mini_game_complete(_goal <= result)
 

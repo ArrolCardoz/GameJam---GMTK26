@@ -6,8 +6,8 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8uh36"]
 shader = ExtResource("1_pxfjp")
 shader_parameter/_speed = 0.150000007125
-shader_parameter/_thickness = 0.81600003876
-shader_parameter/_line_thickness = 0.9170000435575
+shader_parameter/_num_of_lines = 0.7170000340575
+shader_parameter/_invis_line_thickness = 0.950000045125
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lixft"]
 texture = ExtResource("1_nbt21")
