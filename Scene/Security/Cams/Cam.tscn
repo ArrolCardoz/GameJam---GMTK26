@@ -2,67 +2,37 @@
 
 [ext_resource type="Script" uid="uid://br1j2veckx8x" path="res://Scene/Security/Cams/cam.gd" id="1_5g01b"]
 [ext_resource type="PackedScene" uid="uid://t4rkyd8i668q" path="res://Scene/Station/Station.tscn" id="1_ydf48"]
-[ext_resource type="Shader" uid="uid://c601vxf6n6fjv" path="res://Scene/CamLight/light_position.gdshader" id="2_isg7i"]
+[ext_resource type="Shader" uid="uid://ixkst84kx0t4" path="res://Shaders/CeilingLight.gdshader" id="2_dejjx"]
 [ext_resource type="Texture2D" uid="uid://cr7qvigrvb5fy" path="res://Assets/CheckpointPost_ph/Fences.png" id="2_ydf48"]
-[ext_resource type="Texture2D" uid="uid://drr3kg0bmncdk" path="res://Assets/Cams_ph/pizzaStation.png" id="5_5h1r6"]
+[ext_resource type="Texture2D" uid="uid://djbnpypkppf2o" path="res://icon.png" id="5_5h1r6"]
 
-[sub_resource type="Shader" id="Shader_5h1r6"]
-code = "shader_type canvas_item;
-
-uniform float progress: hint_range(0.0, 20.0);
-uniform float width: hint_range(0.0, 1.0);
-
-uniform float cell_size = 20.;
-uniform float gap = 10.;
-uniform float radius = 10.;
-
-void fragment() {
-	// Use UV or screen coordinates centered relative to the node
-	vec2 uv_px = UV * 100.0; // Scale based on your texture size
-	vec2 center = vec2(50.0); // Center point of the effect
-
-	float dist = length(uv_px - center);
-	float circle = step(progress, dist);
-	float small_circle = step(progress - width, dist);
-	float cutout = small_circle - circle;
-
-	// grid & dots logic adjusted for fragment space
-	float grid = step(gap, mod(uv_px.x, cell_size)) * step(gap, mod(uv_px.y, cell_size));
-	float dots = step(length(mod(uv_px, vec2(cell_size)) - vec2(cell_size / 2.0)), radius);
-
-	// Output final color to the sprite/texture
-	COLOR = vec4(vec3(1.), dots * cutout);
-}"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ysaoe"]
-shader = SubResource("Shader_5h1r6")
-shader_parameter/progress = 11.5710005496225
-shader_parameter/width = 1.0
-shader_parameter/cell_size = 24.195
-shader_parameter/gap = 16.28
-shader_parameter/radius = 10.445
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5h1r6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_f7s35"]
 radius = 6.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_yf5fn"]
-shader = ExtResource("2_isg7i")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_isg7i"]
+shader = ExtResource("2_dejjx")
 shader_parameter/progress = 0.0
-shader_parameter/width = 1.0
-shader_parameter/cell_size = 32.93
-shader_parameter/gap = 6.41
-shader_parameter/radius = 5.225
+shader_parameter/width = 0.0
+shader_parameter/cell_size = 20.0
+shader_parameter/gap = 10.0
+shader_parameter/radius = 10.0
 
 [sub_resource type="Gradient" id="Gradient_5h1r6"]
+offsets = PackedFloat32Array(0, 0.7348485)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_yf5fn"]
 gradient = SubResource("Gradient_5h1r6")
-fill_from = Vector2(0, 1)
+fill = 1
+fill_from = Vector2(0.47008547, 0.508547)
 fill_to = Vector2(0, 0)
 
 [node name="Cam" unique_id=1740181047 instance=ExtResource("1_ydf48")]
+light_mask = 4
 y_sort_enabled = true
-material = SubResource("ShaderMaterial_ysaoe")
+material = SubResource("ShaderMaterial_5h1r6")
 script = ExtResource("1_5g01b")
 cam_zoom = 2.0
 _uses_electricity = true
@@ -83,16 +53,17 @@ limit_enabled = false
 
 [node name="Sprite2D_2" type="Sprite2D" parent="." index="3" unique_id=1786302084]
 visible = false
-light_mask = 2
-material = SubResource("ShaderMaterial_yf5fn")
-position = Vector2(-6, -20)
-scale = Vector2(6.125, 6.125)
+modulate = Color(1, 1, 1, 0.99607843)
+light_mask = 4
+material = SubResource("ShaderMaterial_isg7i")
+position = Vector2(-2, -5.9999995)
+scale = Vector2(2.45, 2.45)
 texture = ExtResource("5_5h1r6")
-region_rect = Rect2(0, 46.33592, 14.605324, 17.664082)
+region_rect = Rect2(0, 0, 24, 16)
 
 [node name="PointLight2D" type="PointLight2D" parent="." index="4" unique_id=925545746]
-position = Vector2(-4, 5)
-scale = Vector2(5.387, 3.778)
+position = Vector2(0, 4.7683716e-07)
+scale = Vector2(1.25, 0.893)
 color = Color(1, 0, 0, 1)
 energy = 1.1
 range_item_cull_mask = 4

@@ -1,4 +1,5 @@
 shader_type canvas_item;
+render_mode light_only ;
 
 const float max_line_thickness = 2.0;
 
