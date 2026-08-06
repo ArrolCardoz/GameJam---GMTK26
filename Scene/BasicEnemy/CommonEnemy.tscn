@@ -439,6 +439,7 @@ metadata/_custom_type_script = "uid://b4n8dpxwfy4j5"
 position = Vector2(0, -8)
 energy = 0.75
 range_item_cull_mask = 8
+shadow_enabled = true
 texture = SubResource("GradientTexture2D_bavp8")
 
 [connection signal="timeout" from="WaitTimer" to="." method="_on_timer_timeout"]

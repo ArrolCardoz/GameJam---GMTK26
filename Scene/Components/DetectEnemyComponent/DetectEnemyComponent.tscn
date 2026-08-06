@@ -15,12 +15,13 @@ polygon = PackedVector2Array(0, 0, 68, 21, 68, -18)
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1120320428]
 unique_name_in_owner = true
 light_mask = 0
-position = Vector2(135, -1)
 color = Color(1, 0.6666667, 0.36862746, 1)
 energy = 3.22
 range_item_cull_mask = 2
+shadow_enabled = true
+shadow_item_cull_mask = 5
 texture = ExtResource("2_e5efp")
-offset = Vector2(-92.195, 0)
+offset = Vector2(42, 0)
 texture_scale = 0.14
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
