@@ -24,6 +24,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	print(_can_move)
 	if not _can_move:
 		animation_component.playIdel()
 		return

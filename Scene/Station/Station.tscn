@@ -7,6 +7,7 @@
 script = ExtResource("1_5o4oj")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1397506641]
+light_mask = 4
 
 [node name="UseStationComponent" parent="." unique_id=244107122 node_paths=PackedStringArray("parent_station") instance=ExtResource("2_vqjml")]
 collision_layer = 4

@@ -6,6 +6,19 @@
 [ext_resource type="PackedScene" uid="uid://bc45jy0lfcioq" path="res://Scene/Components/AnimationComponent/AnimationComponent.tscn" id="4_vitwr"]
 [ext_resource type="PackedScene" uid="uid://ufptmnnmgj2w" path="res://Scene/Managers/RepManager/RepManager.tscn" id="5_wx5cg"]
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
+polygon = PackedVector2Array(-4, 0, 4, 0, 7, -21, -8, -21)
+
+[sub_resource type="Gradient" id="Gradient_wx5cg"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.45833334)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wx5cg"]
+gradient = SubResource("Gradient_wx5cg")
+fill = 1
+fill_from = Vector2(0.48290598, 0.4957265)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_p7e0v"]
 
 [node name="Player" type="CharacterBody2D" unique_id=596404860 groups=["Player"]]
@@ -14,10 +27,9 @@ y_sort_enabled = true
 collision_mask = 8
 script = ExtResource("1_s60e6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=654058848]
-light_mask = 6
-position = Vector2(0, -10)
-shape = SubResource("CircleShape2D_p7e0v")
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=994879338]
+occluder = SubResource("OccluderPolygon2D_g4v7s")
+occluder_light_mask = 2
 
 [node name="ItemManager" parent="." unique_id=320840373 instance=ExtResource("3_e35vl")]
 
@@ -33,3 +45,14 @@ offset = Vector2(0, -16)
 animated_sprite = NodePath("../AnimatedSprite2D")
 
 [node name="RepManager" parent="." unique_id=2057861384 instance=ExtResource("5_wx5cg")]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=124404594]
+position = Vector2(0, -8)
+energy = 0.75
+range_item_cull_mask = 8
+texture = SubResource("GradientTexture2D_wx5cg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=654058848]
+light_mask = 6
+position = Vector2(0, -10)
+shape = SubResource("CircleShape2D_p7e0v")

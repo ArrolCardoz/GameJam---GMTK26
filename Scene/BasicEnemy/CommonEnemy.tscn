@@ -388,6 +388,16 @@ animations = [{
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bpwoo"]
 
+[sub_resource type="Gradient" id="Gradient_wx5cg"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.45833334)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bavp8"]
+gradient = SubResource("Gradient_wx5cg")
+fill = 1
+fill_from = Vector2(0.48290598, 0.4957265)
+
 [node name="CommonEnemy" unique_id=1300175808 instance=ExtResource("1_c5kdw")]
 y_sort_enabled = true
 collision_mask = 0
@@ -424,5 +434,11 @@ parent_item = NodePath("..")
 script = ExtResource("6_bavp8")
 animated_sprite = NodePath("../Sprite2D")
 metadata/_custom_type_script = "uid://b4n8dpxwfy4j5"
+
+[node name="PointLight2D" type="PointLight2D" parent="." index="6" unique_id=1420309588]
+position = Vector2(0, -8)
+energy = 0.75
+range_item_cull_mask = 8
+texture = SubResource("GradientTexture2D_bavp8")
 
 [connection signal="timeout" from="WaitTimer" to="." method="_on_timer_timeout"]
