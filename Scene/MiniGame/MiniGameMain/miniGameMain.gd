@@ -45,14 +45,8 @@ func _input(event: InputEvent) -> void:
 			resource_manager.get_energy(), map_manager._get_map(GameManager._level)))
 		update_current_score_lable()
 		update_UI()
-	elif (event.is_action_pressed("Enter") or (event.is_action_pressed("Use"))):
-		var result: int = calculate_score.get_current_score(map_manager._get_map(GameManager._level))
-		SignalHub.emit_mini_game_complete(_goal <= result)
-
-		if _level == END_DOOR_LEVEL and not _did_door_break:
-			_did_door_break = true
-			_station_ref.on_door_generator_destroyed()
-		call_deferred("queue_free")
+	elif (event.is_action_pressed("Enter") ):
+		end_game()
 	elif (event.is_action_pressed("ResetLevel")):
 		stack_level_component.new_level(1, map_manager)
 
@@ -61,6 +55,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if (event.is_action_pressed("Esc")):
 		get_tree().root.set_input_as_handled()
 		SignalHub.emit_pause_pressed()
+	elif (event.is_action_pressed("Use")):
+		get_tree().root.set_input_as_handled()
+		end_game()
 
 func update_UI() -> void:
 	update_current_score_lable()
@@ -79,3 +76,12 @@ func get_goal() -> int:
 
 func set_energy(i: int) -> void:
 	resource_manager.set_energy(i)
+
+func end_game()->void:
+	var result: int = calculate_score.get_current_score(map_manager._get_map(GameManager._level))
+	SignalHub.emit_mini_game_complete(_goal <= result)
+
+	if _level == END_DOOR_LEVEL and not _did_door_break:
+		_did_door_break = true
+		_station_ref.on_door_generator_destroyed()
+	call_deferred("queue_free")
