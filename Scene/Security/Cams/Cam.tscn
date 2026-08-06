@@ -6,8 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://cr7qvigrvb5fy" path="res://Assets/CheckpointPost_ph/Fences.png" id="2_ydf48"]
 [ext_resource type="Texture2D" uid="uid://djbnpypkppf2o" path="res://icon.png" id="5_5h1r6"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5h1r6"]
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_f7s35"]
 radius = 6.0
 
@@ -32,7 +30,6 @@ fill_to = Vector2(0, 0)
 [node name="Cam" unique_id=1740181047 instance=ExtResource("1_ydf48")]
 light_mask = 4
 y_sort_enabled = true
-material = SubResource("ShaderMaterial_5h1r6")
 script = ExtResource("1_5g01b")
 cam_zoom = 2.0
 _uses_electricity = true

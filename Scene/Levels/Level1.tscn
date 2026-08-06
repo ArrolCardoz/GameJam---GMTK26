@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://dhwucm4ebbxkq" path="res://Scene/VendingMachine/VendingMachine.tscn" id="17_5hsaf"]
 [ext_resource type="PackedScene" uid="uid://ctka6bwma3ypf" path="res://Scene/SafeZone/SafeZone.tscn" id="19_jgmnm"]
 [ext_resource type="PackedScene" uid="uid://drb5d42qpau48" path="res://Scene/EndGate/EndGate.tscn" id="20_cu5qi"]
+[ext_resource type="PackedScene" uid="uid://s4spry0b044r" path="res://Scene/CeilingLight/CeilingLight.tscn" id="22_f727u"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cu5qi"]
 shader = ExtResource("5_csl5x")
@@ -538,7 +539,6 @@ position = Vector2(-14, 664)
 camParentNode = NodePath("../CamCollection/CamCollect")
 
 [node name="Player" parent="Entities" unique_id=596404860 instance=ExtResource("4_fxwvd")]
-light_mask = 6
 position = Vector2(-587, 501)
 motion_mode = 1
 
@@ -862,3 +862,42 @@ polygon = PackedVector2Array(-1212.8206, 0.86450195, -3.8205566, 0.86450195, -4.
 
 [node name="EndGate" parent="." unique_id=724231777 instance=ExtResource("20_cu5qi")]
 position = Vector2(2, -649)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1476374910]
+color = Color(0.47, 0.47, 0.47, 1)
+
+[node name="Lights" type="Node" parent="." unique_id=465512708]
+
+[node name="CeilingLight" parent="Lights" unique_id=1709688378 instance=ExtResource("22_f727u")]
+position = Vector2(-600, 0)
+scale = Vector2(1.94, 1.94)
+
+[node name="CeilingLight_2" parent="Lights" unique_id=688847734 instance=ExtResource("22_f727u")]
+position = Vector2(-600, 88)
+
+[node name="CeilingLight_5" parent="Lights" unique_id=1134276451 instance=ExtResource("22_f727u")]
+position = Vector2(-313, 408)
+
+[node name="CeilingLight_6" parent="Lights" unique_id=1968360126 instance=ExtResource("22_f727u")]
+position = Vector2(-313, 503)
+
+[node name="CeilingLight_7" parent="Lights" unique_id=595832022 instance=ExtResource("22_f727u")]
+position = Vector2(-416, 503)
+
+[node name="CeilingLight_8" parent="Lights" unique_id=1129517969 instance=ExtResource("22_f727u")]
+position = Vector2(-360, 648)
+
+[node name="CeilingLight_9" parent="Lights" unique_id=1206487721 instance=ExtResource("22_f727u")]
+position = Vector2(-455, 648)
+
+[node name="CeilingLight_10" parent="Lights" unique_id=335692534 instance=ExtResource("22_f727u")]
+position = Vector2(-224, 648)
+
+[node name="CeilingLight_11" parent="Lights" unique_id=1545292028 instance=ExtResource("22_f727u")]
+position = Vector2(-520, 504)
+
+[node name="CeilingLight_3" parent="Lights" unique_id=828578475 instance=ExtResource("22_f727u")]
+position = Vector2(-598, 251)
+
+[node name="CeilingLight_4" parent="Lights" unique_id=1370509901 instance=ExtResource("22_f727u")]
+position = Vector2(-600, 384)
