@@ -20,6 +20,9 @@ var cam_viewport_list:Array[CamViewport]
 
 
 func _ready() -> void:
+	sub_viewport.size=get_viewport().get_visible_rect().size
+	print(get_viewport().get_visible_rect().size)
+	print(sub_viewport.size)
 	cam_viewport_list=[cam_viewport,cam_viewport_2,cam_viewport_3,cam_viewport_4]
 	SignalHub.open_cams.connect(on_open_cams)
 	SignalHub.init_cams.connect(on_init_cams)
