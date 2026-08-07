@@ -91,6 +91,10 @@ func emit_door_generator_destroyed()->void:
 signal all_door_generator_destroyed()
 func emit_all_door_generator_destroyed()->void:
 	all_door_generator_destroyed.emit()
+
+signal update_checkpoint_pointer(new_zone:Vector2)
+func emit_update_checkpoint_pointer(new_zone:Vector2)->void:
+	update_checkpoint_pointer.emit(new_zone)
 #------------------------MiniGame------------------------------------
 signal curr_rect_size(size: Rect2i,pos:Vector2i)
 func emit_curr_rect_size(size: Rect2i,pos:Vector2i)->void:

@@ -48,6 +48,9 @@ func cycle_checkpoint()->void:
 	var temp:CheckpointPost=_checkpoints.front()
 	_checkpoints.pop_front()
 	_checkpoints.push_back(temp)
+	temp=_checkpoints.front()
+	SignalHub.emit_update_checkpoint_pointer(temp.position)
+
 
 
 func on_player_entered_checkpoint(entered_id:int)->void:

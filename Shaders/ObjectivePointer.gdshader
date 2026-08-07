@@ -10,12 +10,12 @@ uniform vec4 _ring_color:source_color=vec4(1.);
 
 
 group_uniforms Arrow;
-uniform vec3 arrow_color : source_color = vec3(1.0, 0.8, 0.0);
+uniform vec3 _arrow_color : source_color = vec3(1.0, 0.8, 0.0);
 uniform float pulse_speed : hint_range(0.0, 20.0) = 5.0;
 uniform float _arrow_base: hint_range(-1.0, 1.0) = -0.5;
 uniform float _arrow_head: hint_range(-1.0, 1.0) = 0.5;
 uniform float _arrow_width: hint_range(-1.0, 1.0) = 0.8;
-uniform float rotation_degrees: hint_range(0.0, 1.0) = 0.0;
+uniform float _rotation_degrees: hint_range(0.0, 1.0) = 0.0;
 
 void fragment() {
 	//circle
@@ -34,7 +34,7 @@ void fragment() {
 		vec2 uv = UV * 2.0 - 1.0;
 
 	//ROTATION LOGIC
-	float rads = rotation_degrees*TAU;
+	float rads = _rotation_degrees*TAU;
 	float cos_angle = cos(rads);
 	float sin_angle = sin(rads);
 
@@ -49,7 +49,7 @@ void fragment() {
 	float pulse = sin(TIME * pulse_speed) * 0.1 + 0.9;
 	bool is_arrow = (uv.x > _arrow_base && uv.x < _arrow_head)
 	 		&& (abs(uv.y) < (_arrow_head - uv.x) * _arrow_width);
-	vec3 final_arrow_color=min(vec3(arrow_color * pulse),vec3(1.));
+	vec3 final_arrow_color=min(vec3(_arrow_color * pulse),vec3(1.));
 	vec4 final_arrow = vec4(final_arrow_color,float(is_arrow));
 	COLOR=mix(final_radius,final_arrow,final_arrow.a);
 

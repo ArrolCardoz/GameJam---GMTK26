@@ -8,12 +8,14 @@ const GROUP_NAME:String="Player"
 @onready var animation_component: AnimationComponent = $AnimationComponent
 @onready var rep_manager: RepManager = $RepManager
 @export var _speedMultiplyer:float=1.
+@onready var goal_pointer: Sprite2D = %GoalPointer
 
 var _nearest_station:Station
 var _nearest_Items:Array[Item]=[]
 var _can_move: bool = true
 var _minigame_energy:int=5
 var _is_rep_immunity:bool=false
+var _next_checkpoint_pos:Vector2=Vector2.ZERO
 
 func _ready() -> void:
 	SignalHub.stop_using_station.connect(on_stop_using_station)
@@ -21,6 +23,7 @@ func _ready() -> void:
 	SignalHub.close_file_cabinate.connect(on_close_file_cabinate)
 	SignalHub.add_rep.connect(on_add_rep)
 	SignalHub.remove_rep.connect(on_remove_rep)
+	SignalHub.update_checkpoint_pointer.connect(on_update_checkpoint_pointer)
 
 
 func _process(_delta: float) -> void:
@@ -28,19 +31,9 @@ func _process(_delta: float) -> void:
 		animation_component.playIdel()
 		return
 
-	var movement_vector:Vector2 = get_movement_vector()
+	update_movement_vector()
+	update_checkpoint_pointer()
 
-	if movement_vector != Vector2.ZERO:
-		movement_vector = movement_vector.normalized()
-		velocity = movement_vector * BASE_SPEED * _speedMultiplyer
-
-		animation_component.update_animation_and_direction(movement_vector)
-		move_and_slide()
-	else:
-		velocity = Vector2.ZERO
-		if animation_component.animated_sprite.animation=="Drink" and \
-		animation_component.animated_sprite.is_playing():return
-		animation_component.playIdel()
 
 
 
@@ -142,3 +135,25 @@ func on_remove_rep()->void:
 
 func set_immunity(b:bool)->void:
 	_is_rep_immunity=b
+
+func on_update_checkpoint_pointer(new_point:Vector2)->void:
+	_next_checkpoint_pos=new_point
+
+func update_movement_vector()->void:
+	var movement_vector:Vector2 = get_movement_vector()
+
+	if movement_vector != Vector2.ZERO:
+		movement_vector = movement_vector.normalized()
+		velocity = movement_vector * BASE_SPEED * _speedMultiplyer
+
+		animation_component.update_animation_and_direction(movement_vector)
+		move_and_slide()
+	else:
+		velocity = Vector2.ZERO
+		if animation_component.animated_sprite.animation=="Drink" and \
+		animation_component.animated_sprite.is_playing():return
+		animation_component.playIdel()
+
+func update_checkpoint_pointer()->void:
+	var radians_to_goal:float=((_next_checkpoint_pos - global_position).angle())/TAU
+	goal_pointer.material.set_shader_parameter("_rotation_degrees",radians_to_goal)

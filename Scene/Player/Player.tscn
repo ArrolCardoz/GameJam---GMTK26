@@ -30,12 +30,12 @@ shader_parameter/_radius_outer = 0.27600001311
 shader_parameter/_radius_inner = 0.2590000123025
 shader_parameter/_pixel_size = 0.60000000894072
 shader_parameter/_ring_color = Color(1, 1, 1, 0.09803922)
-shader_parameter/arrow_color = Color(1, 0.6666667, 0.36862746, 1)
+shader_parameter/_arrow_color = Color(1, 0.8, 0, 1)
 shader_parameter/pulse_speed = 11.7050005559875
 shader_parameter/_arrow_base = 0.5830000751925
 shader_parameter/_arrow_head = 0.6830000799425
 shader_parameter/_arrow_width = 1.0
-shader_parameter/rotation_degrees = 1.0
+shader_parameter/_rotation_degrees = 0.0
 
 [node name="Player" type="CharacterBody2D" unique_id=596404860 groups=["Player"]]
 light_mask = 6
