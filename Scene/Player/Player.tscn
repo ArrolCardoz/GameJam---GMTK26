@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://bbgmptp7rwmyu"]
 
+[ext_resource type="Shader" uid="uid://lx1v17bxq0f2" path="res://Shaders/ObjectivePointer.gdshader" id="1_25uvi"]
 [ext_resource type="Script" uid="uid://bp572xjvyk0w3" path="res://Scene/Player/player.gd" id="1_s60e6"]
 [ext_resource type="PackedScene" uid="uid://de8abigwu0ny5" path="res://Scene/Managers/ItemManager/ItemManager.tscn" id="3_e35vl"]
 [ext_resource type="SpriteFrames" uid="uid://dmkapfai23u64" path="res://Resources/Animation/PlayerAnimation.tres" id="3_vitwr"]
 [ext_resource type="PackedScene" uid="uid://bc45jy0lfcioq" path="res://Scene/Components/AnimationComponent/AnimationComponent.tscn" id="4_vitwr"]
 [ext_resource type="PackedScene" uid="uid://ufptmnnmgj2w" path="res://Scene/Managers/RepManager/RepManager.tscn" id="5_wx5cg"]
+[ext_resource type="Texture2D" uid="uid://dgqx2cigq207k" path="res://Assets/Map/Map.png" id="6_25uvi"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
 cull_mode = 1
@@ -12,7 +14,7 @@ polygon = PackedVector2Array(-4, 0, 4, 0, 6, -21, -6, -21)
 
 [sub_resource type="Gradient" id="Gradient_wx5cg"]
 interpolation_mode = 2
-offsets = PackedFloat32Array(0, 0.45833334)
+offsets = PackedFloat32Array(0, 0.7685185)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_wx5cg"]
@@ -21,6 +23,19 @@ fill = 1
 fill_from = Vector2(0.48290598, 0.4957265)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_p7e0v"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wx5cg"]
+shader = ExtResource("1_25uvi")
+shader_parameter/_radius_outer = 0.27600001311
+shader_parameter/_radius_inner = 0.2590000123025
+shader_parameter/_pixel_size = 0.60000000894072
+shader_parameter/_ring_color = Color(1, 1, 1, 0.09803922)
+shader_parameter/arrow_color = Color(1, 0.6666667, 0.36862746, 1)
+shader_parameter/pulse_speed = 11.7050005559875
+shader_parameter/_arrow_base = 0.5830000751925
+shader_parameter/_arrow_head = 0.6830000799425
+shader_parameter/_arrow_width = 0.42800006783
+shader_parameter/rotation_degrees = 1.0
 
 [node name="Player" type="CharacterBody2D" unique_id=596404860 groups=["Player"]]
 light_mask = 6
@@ -51,10 +66,14 @@ animated_sprite = NodePath("../AnimatedSprite2D")
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=124404594]
 position = Vector2(0, -8)
 energy = 0.75
-range_item_cull_mask = 0
 texture = SubResource("GradientTexture2D_wx5cg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=654058848]
 light_mask = 6
 position = Vector2(0, -10)
 shape = SubResource("CircleShape2D_p7e0v")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1403707112]
+material = SubResource("ShaderMaterial_wx5cg")
+position = Vector2(0, -7)
+texture = ExtResource("6_25uvi")

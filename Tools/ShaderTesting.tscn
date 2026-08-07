@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://ch3oxpbajr6ji"]
 
 [ext_resource type="Shader" uid="uid://ci6ra0tt1npv2" path="res://Shaders/CurrentArea.gdshader" id="1_lilpy"]
+[ext_resource type="Shader" uid="uid://lx1v17bxq0f2" path="res://Shaders/ObjectivePointer.gdshader" id="1_vu1mb"]
 [ext_resource type="Texture2D" uid="uid://djbnpypkppf2o" path="res://icon.png" id="2_vu1mb"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_eq5hm"]
-shader = ExtResource("1_lilpy")
-shader_parameter/_speed = 0.5
-shader_parameter/_num_of_lines = 0.5
-shader_parameter/_invis_line_thickness = 0.5600000266
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l6d03"]
+shader = ExtResource("1_vu1mb")
+shader_parameter/_radius_outer = 0.30000001425
+shader_parameter/_radius_inner = 0.2710000128725
+shader_parameter/_pixel_size = 0.5000000074506
+shader_parameter/_ring_color = Color(0, 0, 0, 0.09411765)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lilpy"]
 shader = ExtResource("1_lilpy")
@@ -16,7 +18,7 @@ shader_parameter/_num_of_lines = 0.5
 shader_parameter/_invis_line_thickness = 0.5
 
 [node name="ShaderTesting" type="Sprite2D" unique_id=898519889]
-material = SubResource("ShaderMaterial_eq5hm")
+material = SubResource("ShaderMaterial_l6d03")
 position = Vector2(86, -78)
 texture = ExtResource("2_vu1mb")
 
