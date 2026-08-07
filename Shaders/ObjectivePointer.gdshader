@@ -51,5 +51,6 @@ void fragment() {
 	 		&& (abs(uv.y) < (_arrow_head - uv.x) * _arrow_width);
 	vec3 final_arrow_color=min(vec3(arrow_color * pulse),vec3(1.));
 	vec4 final_arrow = vec4(final_arrow_color,float(is_arrow));
-	COLOR=final_arrow+final_radius;
+	COLOR=mix(final_radius,final_arrow,final_arrow.a);
+
 }
