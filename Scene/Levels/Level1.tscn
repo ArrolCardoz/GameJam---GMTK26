@@ -22,6 +22,13 @@
 [ext_resource type="PackedScene" uid="uid://ctka6bwma3ypf" path="res://Scene/SafeZone/SafeZone.tscn" id="19_jgmnm"]
 [ext_resource type="PackedScene" uid="uid://drb5d42qpau48" path="res://Scene/EndGate/EndGate.tscn" id="20_cu5qi"]
 [ext_resource type="PackedScene" uid="uid://s4spry0b044r" path="res://Scene/CeilingLight/CeilingLight.tscn" id="22_f727u"]
+[ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="23_h3abv"]
+[ext_resource type="AudioStream" uid="uid://cqffp2c8mifbc" path="res://Assets/Sound/Ambiance/-01.mp3" id="24_uebmj"]
+[ext_resource type="AudioStream" uid="uid://duaadbrd3q6lc" path="res://Assets/Sound/Ambiance/-02.mp3" id="25_60ptj"]
+[ext_resource type="AudioStream" uid="uid://dtllov348mwf7" path="res://Assets/Sound/Ambiance/-03.mp3" id="26_0781a"]
+[ext_resource type="AudioStream" uid="uid://dxe4utxrob8oc" path="res://Assets/Sound/Ambiance/-04.mp3" id="27_hppcn"]
+[ext_resource type="AudioStream" uid="uid://4o0g87db5nm2" path="res://Assets/Sound/Ambiance/-05.mp3" id="28_q0p1n"]
+[ext_resource type="AudioStream" uid="uid://x7ic2kn5wx57" path="res://Assets/Sound/Ambiance/-06.mp3" id="29_tedvh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cu5qi"]
 shader = ExtResource("5_csl5x")
@@ -1330,3 +1337,12 @@ scale = Vector2(1.94, 1.94)
 [node name="CeilingLight_37" parent="HallLights" unique_id=1268902136 instance=ExtResource("22_f727u")]
 position = Vector2(-1e-45, 632)
 scale = Vector2(1.94, 1.94)
+
+[node name="AmbianceAudioStreamPlayerComponent" type="AudioStreamPlayer" parent="." unique_id=1190451364]
+unique_name_in_owner = true
+stream = ExtResource("24_uebmj")
+volume_db = -17.892
+bus = &"Ambiance"
+script = ExtResource("23_h3abv")
+streams = Array[AudioStream]([ExtResource("24_uebmj"), ExtResource("25_60ptj"), ExtResource("26_0781a"), ExtResource("27_hppcn"), ExtResource("28_q0p1n"), ExtResource("29_tedvh")])
+metadata/_custom_type_script = "uid://cl7vcr5emk84j"

@@ -13,7 +13,7 @@ size = Vector2(24, 22)
 script = ExtResource("1_l3gt5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=719310492]
-light_mask = 6
+light_mask = 39
 texture = ExtResource("2_8fp5v")
 
 [node name="StaticBody" type="StaticBody2D" parent="." unique_id=248596841]
