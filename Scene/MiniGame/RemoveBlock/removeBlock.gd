@@ -7,6 +7,8 @@ const RESET_SOURCE_ID:int=-1;
 const RESET_ALTERNATIVE_TILE:int=-1;
 const RESET_ATLAS_COORDS:Vector2i=Vector2i(-1,-1)
 
+@onready var animation_sprites: Node = %AnimationSprites
+
 #return -> Energy consumed
 func remove_tile(mouse_pos: Vector2,cur_energy:int,tiles:TileMapLayer) -> int:
 	var local_mouse_pos: Vector2i  = tiles.to_local(mouse_pos)
@@ -50,7 +52,7 @@ func remove_tile_from_coods(cell_coords:Vector2i,tiles:TileMapLayer,tile_type:En
 	temp_sprite.region_rect = atlas_coords
 
 	temp_sprite.global_position = tiles.map_to_local(cell_coords) + tiles.global_position
-	get_tree().current_scene.add_child(temp_sprite)
+	animation_sprites.add_child(temp_sprite)
 
 	var tween:Tween = create_tween()
 	tween.tween_property(temp_sprite, "scale", Vector2.ZERO,ANIMTATION_DURATION)\

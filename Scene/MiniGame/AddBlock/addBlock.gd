@@ -4,6 +4,8 @@ class_name AddBlock
 const CURRENT_AREA_SHADER:Shader = preload("uid://ci6ra0tt1npv2")
 const ANIMTATION_DURATION:float=0.25
 
+@onready var animation_sprites: Node = %AnimationSprites
+
 func place_tile(mouse_pos: Vector2,tile_type:Enums.TILES_TYPES,cur_energy:int,tiles:TileMapLayer) -> int:
 	var local_mouse_pos: Vector2i  = tiles.to_local(mouse_pos)
 	var mouse_map_coord: Vector2i = tiles.local_to_map(local_mouse_pos)
@@ -36,7 +38,7 @@ func place_tile_to_coord(cell_coords:Vector2i,tiles:TileMapLayer,tile_type:Enums
 	temp_sprite.region_rect = atlas_coords
 	temp_sprite.global_position = tiles.map_to_local(cell_coords) + tiles.global_position
 	temp_sprite.scale = Vector2.ZERO
-	get_tree().current_scene.add_child(temp_sprite)
+	animation_sprites.add_child(temp_sprite)
 
 	var tween:Tween = create_tween()
 	tween.parallel()

@@ -96,3 +96,6 @@ add_block = NodePath("../AddBlockComponet")
 [node name="StackLevelComponent" parent="." unique_id=2117056615 instance=ExtResource("9_hryqi")]
 
 [node name="Maps" type="Node" parent="." unique_id=2061805987]
+
+[node name="AnimationSprites" type="Node" parent="." unique_id=1003678763]
+unique_name_in_owner = true
