@@ -10,10 +10,12 @@
 [ext_resource type="Resource" uid="uid://2inmwt6oj3ai" path="res://Resources/MiniGame/Level/Level_4.tres" id="7_g3txr"]
 [ext_resource type="Resource" uid="uid://bplb3phd7fxh3" path="res://Resources/MiniGame/Level/Level_5.tres" id="8_6vjkn"]
 [ext_resource type="Resource" uid="uid://dl1jcak2oxm74" path="res://Resources/MiniGame/Level/Level_6.tres" id="9_idlv0"]
-[ext_resource type="AudioStream" uid="uid://bbg1o517hw643" path="res://Assets/Sound/SFX/Soda/CW007.wav" id="11_g3txr"]
+[ext_resource type="AudioStream" uid="uid://jj3ehfa1xtqd" path="res://Assets/Sound/SFX/Soda/CW007.mp3" id="11_2mr3u"]
 [ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="12_6vjkn"]
+[ext_resource type="AudioStream" uid="uid://bvpxdky62xinb" path="res://Assets/Sound/SFX/Soda/lightsOn.mp3" id="13_3yjjj"]
 [ext_resource type="PackedScene" uid="uid://d3jx2po4h3bi3" path="res://Scene/Sound/AudioStreamPlayer2dComponent.tscn" id="13_6vjkn"]
-[ext_resource type="AudioStream" uid="uid://4s34qsm3v37p" path="res://Assets/Sound/SFX/Soda/CWSD002.wav" id="14_idlv0"]
+[ext_resource type="Script" uid="uid://crxnsyldf4s3s" path="res://Scene/Sound/audioStreamPlayer2dComponent.gd" id="14_2mr3u"]
+[ext_resource type="AudioStream" uid="uid://b1c6ary5vtksu" path="res://Assets/Sound/SFX/Soda/CWSD002.mp3" id="16_teeix"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xc5yd"]
 radius = 38.0
@@ -22,7 +24,6 @@ radius = 38.0
 radius = 407.0049
 
 [node name="ElectricBox" unique_id=1740181047 instance=ExtResource("1_xc5yd")]
-visible = false
 y_sort_enabled = true
 script = ExtResource("2_2lhbo")
 _cooldown = 10.0
@@ -46,26 +47,40 @@ shape = SubResource("CircleShape2D_2lhbo")
 
 [node name="Timer" type="Timer" parent="." index="3" unique_id=1266121770]
 wait_time = 25.0
+one_shot = true
 
-[node name="ElectricSFX" type="AudioStreamPlayer" parent="." index="4" unique_id=2040331537]
+[node name="ElectricOffSFX" type="AudioStreamPlayer" parent="." index="4" unique_id=2040331537]
 unique_name_in_owner = true
-stream = ExtResource("11_g3txr")
+stream = ExtResource("11_2mr3u")
 volume_db = -15.627
 pitch_scale = 0.92
 bus = &"SFX"
 script = ExtResource("12_6vjkn")
-streams = Array[AudioStream]([ExtResource("11_g3txr")])
+streams = Array[AudioStream]([ExtResource("11_2mr3u")])
 min_pitch = 0.9
 max_pitch = 1.1
 metadata/_custom_type_script = "uid://cl7vcr5emk84j"
 
-[node name="SodaSFX" parent="." index="5" unique_id=1503895940 instance=ExtResource("13_6vjkn")]
+[node name="ElectricOnSFX" type="AudioStreamPlayer2D" parent="." index="5" unique_id=2093978781]
 unique_name_in_owner = true
-stream = ExtResource("14_idlv0")
+stream = ExtResource("13_3yjjj")
+volume_db = -15.627
+pitch_scale = 0.92
+max_distance = 600.0
+bus = &"SFX"
+script = ExtResource("14_2mr3u")
+streams = Array[AudioStream]([ExtResource("13_3yjjj")])
+min_pitch = 0.9
+max_pitch = 1.1
+metadata/_custom_type_script = "uid://crxnsyldf4s3s"
+
+[node name="SodaSFX" parent="." index="6" unique_id=1503895940 instance=ExtResource("13_6vjkn")]
+unique_name_in_owner = true
+stream = ExtResource("16_teeix")
 volume_db = -6.62
 pitch_scale = 0.87
 bus = &"SFX"
-streams = Array[AudioStream]([ExtResource("14_idlv0")])
+streams = Array[AudioStream]([ExtResource("16_teeix")])
 min_pitch = 0.9
 max_pitch = 1.2
 
