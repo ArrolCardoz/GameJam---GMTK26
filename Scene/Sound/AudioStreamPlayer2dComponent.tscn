@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d3jx2po4h3bi3"]
+
+[ext_resource type="Script" uid="uid://crxnsyldf4s3s" path="res://Scene/Sound/audioStreamPlayer2dComponent.gd" id="1_k6fb3"]
+
+[node name="AudioStreamPlayer2DComponent" type="AudioStreamPlayer2D" unique_id=1503895940]
+max_distance = 100.0
+script = ExtResource("1_k6fb3")

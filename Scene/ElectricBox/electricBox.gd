@@ -7,6 +7,9 @@ const ALERT_OFFEST:Vector2=Vector2(0.,0.)
 @onready var electric_range: Area2D = $Electric_range
 @export var _cooldown:float
 @export var _level_pool:Array[MiniGameLevel]
+@onready var electric_sfx: AudioStreamPlayerComponent = %ElectricSFX
+@onready var soda_sfx: AudioStreamPlayer2DComponent = %SodaSFX
+
 
 var _stations_in_range:Array[Station]
 var _enemies_in_range:Array[CommonEnemy]
@@ -32,6 +35,8 @@ func use()->void:
 
 func on_mini_game_complete(result:bool)->void:
 	if result and _using:
+		soda_sfx.play_random()
+		electric_sfx.play_random()
 		_using=false
 		scan_stations_and_enemies()
 		timer.start()
