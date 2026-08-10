@@ -2,6 +2,7 @@ extends Station
 class_name ElectricBox
 
 const ALERT_OFFEST:Vector2=Vector2(0.,0.)
+const SODA_TIMER_SECONDS:float=1.
 
 @onready var timer: Timer = $Timer
 @onready var electric_range: Area2D = $Electric_range
@@ -37,8 +38,9 @@ func use()->void:
 func on_mini_game_complete(result:bool)->void:
 	if result and _using:
 		soda_sfx.play_random()
-		electric_off_sfx.play_random()
+		await get_tree().create_timer(SODA_TIMER_SECONDS).timeout
 		_using=false
+		electric_off_sfx.play_random()
 		scan_stations_and_enemies()
 		timer.start()
 		_usable=false
