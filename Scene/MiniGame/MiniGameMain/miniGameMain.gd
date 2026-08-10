@@ -1,8 +1,8 @@
 extends Node2D
 class_name MiniGameMain
 
+@onready var add_block_component: AddBlock = $AddBlockComponent
 @onready var remove_block_component: RemoveBlock = $RemoveBlockComponent
-@onready var add_block_component: AddBlock = $AddBlockComponet
 @onready var resource_manager: ResourceManager = $ResourceManager
 @onready var energy: Label = %Energy
 @onready var current_score_label: Label = %CurrentScore

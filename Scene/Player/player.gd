@@ -115,7 +115,10 @@ func sort_items(a:Item,b:Item)->bool:
 
 func on_mini_game_complete(_b:bool)->void:
 	_minigame_energy+=5
-	_can_move=true
+	if _b:
+		await get_tree().create_timer(ElectricBox.SODA_TIMER_SECONDS).timeout
+		_can_move=true
+
 
 func on_stop_using_station()->void:
 	_can_move=true

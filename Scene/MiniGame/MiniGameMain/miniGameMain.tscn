@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://cg1oqc72cnnqb"]
 
 [ext_resource type="Script" uid="uid://cre7h5ts7etkt" path="res://Scene/MiniGame/MiniGameMain/miniGameMain.gd" id="1_dpcku"]
-[ext_resource type="Script" uid="uid://6kk1l3e4jlqu" path="res://Scene/MiniGame/AddBlock/addBlock.gd" id="2_lixft"]
-[ext_resource type="Script" uid="uid://ccw3a3exsxj7x" path="res://Scene/MiniGame/RemoveBlock/removeBlock.gd" id="4_5yls4"]
+[ext_resource type="PackedScene" uid="uid://c2vx20jcb140v" path="res://Scene/MiniGame/RemoveBlock/RemoveBlock.tscn" id="4_lf08u"]
+[ext_resource type="PackedScene" uid="uid://dxju123p3rivx" path="res://Scene/MiniGame/AddBlock/AddBlock.tscn" id="5_eq5hm"]
 [ext_resource type="Script" uid="uid://0vm7h0vqwbcc" path="res://Scene/MiniGame/ResourceManager/ResourceManager.gd" id="5_p6jpk"]
 [ext_resource type="PackedScene" uid="uid://cxwkohlo68vwr" path="res://Scene/MiniGame/CalculateScore/CalculateScore.tscn" id="6_lp1ph"]
 [ext_resource type="PackedScene" uid="uid://mglu5qcrt38l" path="res://Scene/MiniGame/MiniGameCamera/MiniGameCamera.tscn" id="7_xlvfx"]
@@ -75,13 +75,9 @@ tile_set = SubResource("TileSet_g4v7s")
 
 [node name="GameCamera" parent="." unique_id=1423676699 instance=ExtResource("7_xlvfx")]
 
-[node name="AddBlockComponet" type="Node2D" parent="." unique_id=762581417]
-script = ExtResource("2_lixft")
-metadata/_custom_type_script = "uid://6kk1l3e4jlqu"
+[node name="RemoveBlockComponent" parent="." unique_id=4271687 instance=ExtResource("4_lf08u")]
 
-[node name="RemoveBlockComponent" type="Node2D" parent="." unique_id=1653474760]
-script = ExtResource("4_5yls4")
-metadata/_custom_type_script = "uid://ccw3a3exsxj7x"
+[node name="AddBlockComponent" parent="." unique_id=1944159377 instance=ExtResource("5_eq5hm")]
 
 [node name="ResourceManager" type="Node" parent="." unique_id=1995331017]
 script = ExtResource("5_p6jpk")
@@ -89,13 +85,10 @@ metadata/_custom_type_script = "uid://0vm7h0vqwbcc"
 
 [node name="CalculateScore" parent="." unique_id=1831068570 node_paths=PackedStringArray("remove_block", "add_block") instance=ExtResource("6_lp1ph")]
 remove_block = NodePath("../RemoveBlockComponent")
-add_block = NodePath("../AddBlockComponet")
+add_block = NodePath("../AddBlockComponent")
 
 [node name="MapManager" parent="." unique_id=1021651278 instance=ExtResource("8_y3v7k")]
 
 [node name="StackLevelComponent" parent="." unique_id=2117056615 instance=ExtResource("9_hryqi")]
 
 [node name="Maps" type="Node" parent="." unique_id=2061805987]
-
-[node name="AnimationSprites" type="Node" parent="." unique_id=1003678763]
-unique_name_in_owner = true

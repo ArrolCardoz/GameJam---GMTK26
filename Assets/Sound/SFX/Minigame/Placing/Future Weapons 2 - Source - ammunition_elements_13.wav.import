@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://t5rc8sa7gqgf"
+path="res://.godot/imported/Future Weapons 2 - Source - ammunition_elements_13.wav-62c0b43b4468d6c09bd00116e0ed8a57.sample"
+
+[deps]
+
+source_file="res://Assets/Sound/SFX/Minigame/Placing/Future Weapons 2 - Source - ammunition_elements_13.wav"
+dest_files=["res://.godot/imported/Future Weapons 2 - Source - ammunition_elements_13.wav-62c0b43b4468d6c09bd00116e0ed8a57.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://c2vx20jcb140v"]
 
-[ext_resource type="Script" uid="uid://ccw3a3exsxj7x" path="res://Scenes/RemoveBlock/removeBlock.gd" id="1_uda8o"]
+[ext_resource type="Script" uid="uid://ccw3a3exsxj7x" path="res://Scene/MiniGame/RemoveBlock/removeBlock.gd" id="1_uda8o"]
 
 [node name="RemoveBlock" type="Node2D" unique_id=4271687]
 script = ExtResource("1_uda8o")
+
+[node name="AnimationSprites" type="Node" parent="." unique_id=1394219870]
+unique_name_in_owner = true
