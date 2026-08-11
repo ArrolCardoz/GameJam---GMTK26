@@ -84,7 +84,7 @@ texture = ExtResource("6_25uvi")
 
 [node name="WalkingSFX" type="AudioStreamPlayer" parent="." unique_id=2136154642]
 stream = ExtResource("8_f30au")
-volume_db = -29.777
+volume_db = -41.093
 autoplay = true
 bus = &"SFX"
 script = ExtResource("8_mqfxk")

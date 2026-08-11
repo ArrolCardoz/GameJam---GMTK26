@@ -1346,9 +1346,9 @@ scale = Vector2(1.94, 1.94)
 
 [node name="AmbianceAudioStreamPlayerComponent" type="AudioStreamPlayer" parent="." unique_id=1190451364]
 unique_name_in_owner = true
-stream = ExtResource("24_uebmj")
+stream = ExtResource("27_hppcn")
 volume_db = -17.892
 bus = &"Ambiance"
 script = ExtResource("23_h3abv")
-streams = Array[AudioStream]([ExtResource("24_uebmj"), ExtResource("25_60ptj"), ExtResource("26_0781a"), ExtResource("27_hppcn"), ExtResource("28_q0p1n"), ExtResource("29_tedvh")])
+streams = Array[AudioStream]([ExtResource("24_uebmj"), ExtResource("25_60ptj"), ExtResource("26_0781a"), ExtResource("28_q0p1n"), ExtResource("29_tedvh")])
 metadata/_custom_type_script = "uid://cl7vcr5emk84j"
