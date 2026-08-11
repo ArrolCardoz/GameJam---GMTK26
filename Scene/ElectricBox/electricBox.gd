@@ -11,6 +11,7 @@ const SODA_TIMER_SECONDS:float=1.
 @onready var electric_off_sfx: AudioStreamPlayerComponent = %ElectricOffSFX
 @onready var electric_on_sfx: AudioStreamPlayer2DComponent = %ElectricOnSFX
 @onready var soda_sfx: AudioStreamPlayer2DComponent = %SodaSFX
+@onready var open_box_sfx: AudioStreamPlayerComponent = $OpenBoxSFX
 
 
 var _stations_in_range:Array[Station]
@@ -31,6 +32,7 @@ func use()->void:
 	if _level_pool.size()<1:return
 	if _usable:
 		_using=true
+		open_box_sfx.play_random()
 		var rand_level:MiniGameLevel=_level_pool.pick_random()
 		acquire_player()
 		SignalHub.emit_play_mini_game(rand_level,_player._minigame_energy,self)
@@ -39,6 +41,7 @@ func on_mini_game_complete(result:bool)->void:
 	if result and _using:
 		soda_sfx.play_random()
 		await get_tree().create_timer(SODA_TIMER_SECONDS).timeout
+		open_box_sfx.play_random()
 		_using=false
 		electric_off_sfx.play_random()
 		scan_stations_and_enemies()

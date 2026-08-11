@@ -114,10 +114,11 @@ func sort_items(a:Item,b:Item)->bool:
 	return position.distance_to(a.position)<position.distance_to(b.position)
 
 func on_mini_game_complete(_b:bool)->void:
-	_minigame_energy+=5
 	if _b:
+		_minigame_energy+=5
+
 		await get_tree().create_timer(ElectricBox.SODA_TIMER_SECONDS).timeout
-		_can_move=true
+	_can_move=true
 
 
 func on_stop_using_station()->void:

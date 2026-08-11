@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://d3jx2po4h3bi3" path="res://Scene/Sound/AudioStreamPlayer2dComponent.tscn" id="13_6vjkn"]
 [ext_resource type="Script" uid="uid://crxnsyldf4s3s" path="res://Scene/Sound/audioStreamPlayer2dComponent.gd" id="14_2mr3u"]
 [ext_resource type="AudioStream" uid="uid://b1c6ary5vtksu" path="res://Assets/Sound/SFX/Soda/CWSD002.mp3" id="16_teeix"]
+[ext_resource type="AudioStream" uid="uid://ynjbhvjl4awt" path="res://Assets/Sound/SFX/OpenElectricBox/Ball_Ad_Board_Metal.wav" id="17_teeix"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xc5yd"]
 radius = 38.0
@@ -83,5 +84,15 @@ bus = &"SFX"
 streams = Array[AudioStream]([ExtResource("16_teeix")])
 min_pitch = 0.9
 max_pitch = 1.2
+
+[node name="OpenBoxSFX" type="AudioStreamPlayer" parent="." index="7" unique_id=1520347351]
+stream = ExtResource("17_teeix")
+volume_db = -12.394
+pitch_scale = 1.11
+script = ExtResource("12_6vjkn")
+streams = Array[AudioStream]([ExtResource("17_teeix")])
+min_pitch = 0.8
+max_pitch = 1.2
+metadata/_custom_type_script = "uid://cl7vcr5emk84j"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
