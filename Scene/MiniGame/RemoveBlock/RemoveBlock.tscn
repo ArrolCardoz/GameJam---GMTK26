@@ -10,7 +10,7 @@ script = ExtResource("1_uda8o")
 [node name="AnimationSprites" type="Node" parent="." unique_id=1394219870]
 unique_name_in_owner = true
 
-[node name="AudioStreamPlayerComponent" type="AudioStreamPlayer" parent="." unique_id=1316632151]
+[node name="RemoveTileSFX" type="AudioStreamPlayer" parent="." unique_id=1316632151]
 stream = ExtResource("2_5pcvj")
 volume_db = -4.31
 pitch_scale = 0.77

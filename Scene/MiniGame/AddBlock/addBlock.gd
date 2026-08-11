@@ -5,7 +5,7 @@ const CURRENT_AREA_SHADER:Shader = preload("uid://ci6ra0tt1npv2")
 const ANIMTATION_DURATION:float=0.25
 
 @onready var animation_sprites: Node = %AnimationSprites
-@onready var audio_stream_player_component: AudioStreamPlayerComponent = $AudioStreamPlayerComponent
+@onready var add_tile_sfx: AudioStreamPlayerComponent = $AddTileSFX
 
 func place_tile(mouse_pos: Vector2,tile_type:Enums.TILES_TYPES,cur_energy:int,tiles:TileMapLayer) -> int:
 	var local_mouse_pos: Vector2i  = tiles.to_local(mouse_pos)
@@ -43,7 +43,9 @@ func place_tile_to_coord(cell_coords:Vector2i,tiles:TileMapLayer,tile_type:Enums
 
 	var tween:Tween = create_tween()
 	tween.parallel()
-	tween.tween_callback(audio_stream_player_component.play_random)
+	if tile_type!=Enums.TILES_TYPES.CURRENT_SCORE:
+		tween.tween_callback(add_tile_sfx.play_random)
+
 	tween.tween_property(temp_sprite, "scale", Vector2.ONE,ANIMTATION_DURATION)\
 		.set_ease(Tween.EASE_OUT)\
 		.set_trans(Tween.TRANS_BOUNCE)

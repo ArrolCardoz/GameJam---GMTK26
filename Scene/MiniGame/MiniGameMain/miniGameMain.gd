@@ -36,7 +36,6 @@ func _input(event: InputEvent) -> void:
 				resource_manager.get_energy(),
 				map_manager._get_map(GameManager._level))
 				)
-		update_current_score_lable()
 		update_UI()
 	elif (event.is_action_pressed("RightClick")):
 		var mouse_pos: Vector2 = get_global_mouse_position()

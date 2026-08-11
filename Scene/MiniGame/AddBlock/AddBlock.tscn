@@ -3,11 +3,15 @@
 [ext_resource type="Script" uid="uid://6kk1l3e4jlqu" path="res://Scene/MiniGame/AddBlock/addBlock.gd" id="1_ytp7b"]
 [ext_resource type="AudioStream" uid="uid://cexl43yfig6g2" path="res://Assets/Sound/SFX/Minigame/Placing/Keeper_Punch_01.wav" id="2_tkdf4"]
 [ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="3_nfhhw"]
+[ext_resource type="AudioStream" uid="uid://dxscg3g1dyjfg" path="res://Assets/Sound/SFX/Minigame/Placing/owl_notification_005.mp3" id="4_nfhhw"]
 
 [node name="AddBlock" type="Node2D" unique_id=1944159377]
 script = ExtResource("1_ytp7b")
 
-[node name="AudioStreamPlayerComponent" type="AudioStreamPlayer" parent="." unique_id=1708128006]
+[node name="AnimationSprites" type="Node" parent="." unique_id=1437406036]
+unique_name_in_owner = true
+
+[node name="AddTileSFX" type="AudioStreamPlayer" parent="." unique_id=1708128006]
 stream = ExtResource("2_tkdf4")
 volume_db = -8.083
 pitch_scale = 1.01
@@ -17,5 +21,11 @@ min_pitch = 0.9
 max_pitch = 1.3
 metadata/_custom_type_script = "uid://cl7vcr5emk84j"
 
-[node name="AnimationSprites" type="Node" parent="." unique_id=1437406036]
-unique_name_in_owner = true
+[node name="AddProgressSFX" type="AudioStreamPlayer" parent="." unique_id=2106745181]
+stream = ExtResource("4_nfhhw")
+volume_db = -40.0
+pitch_scale = 0.97
+script = ExtResource("3_nfhhw")
+min_pitch = 0.9
+max_pitch = 1.2
+metadata/_custom_type_script = "uid://cl7vcr5emk84j"

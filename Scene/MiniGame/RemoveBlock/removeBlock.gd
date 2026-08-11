@@ -8,7 +8,7 @@ const RESET_ALTERNATIVE_TILE:int=-1;
 const RESET_ATLAS_COORDS:Vector2i=Vector2i(-1,-1)
 
 @onready var animation_sprites: Node = %AnimationSprites
-@onready var audio_stream_player_component: AudioStreamPlayerComponent = $AudioStreamPlayerComponent
+@onready var remove_tile_sfx: AudioStreamPlayerComponent = $RemoveTileSFX
 
 
 #return -> Energy consumed
@@ -57,7 +57,9 @@ func remove_tile_from_coods(cell_coords:Vector2i,tiles:TileMapLayer,tile_type:En
 	animation_sprites.add_child(temp_sprite)
 
 	var tween:Tween = create_tween()
-	tween.tween_callback(audio_stream_player_component.play_random)
+	if tile_type!=Enums.TILES_TYPES.CURRENT_SCORE:
+		tween.tween_callback(remove_tile_sfx.play_random)
+
 	tween.tween_property(temp_sprite, "scale", Vector2.ZERO,ANIMTATION_DURATION)\
 		.set_ease(Tween.EASE_OUT)\
 		.set_trans(Tween.TRANS_BOUNCE)
