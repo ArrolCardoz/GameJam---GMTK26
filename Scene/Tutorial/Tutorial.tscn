@@ -6,10 +6,13 @@
 [ext_resource type="Texture2D" uid="uid://7shoktkwhbfc" path="res://Assets/Rep/Rep-export-export.png" id="4_fred4"]
 [ext_resource type="Texture2D" uid="uid://b1kjkc0eqscyh" path="res://Assets/Enemy/Enemy_tutorial.png" id="5_bweva"]
 [ext_resource type="Texture2D" uid="uid://cjno3udt2xouh" path="res://Assets/File_ph/Sprite-0001-export.png" id="6_bweva"]
+[ext_resource type="AudioStream" uid="uid://cgus77toh1v1p" path="res://Assets/Sound/SFX/ButtonClick/GAMEVideo_Pressing SNES Start Button 4_RogueWaves_SuperCart.wav" id="7_r70o2"]
+[ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="8_8lcm1"]
 
-[node name="Tutorial" type="CanvasLayer" unique_id=1467126102]
+[node name="Tutorial" type="CanvasLayer" unique_id=1467126102 node_paths=PackedStringArray("button_click_sfx")]
 process_mode = 3
 script = ExtResource("1_w5d86")
+button_click_sfx = NodePath("ButtonClickSfx")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=2108366623]
 anchors_preset = 15
@@ -190,6 +193,15 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 35
 text = "Next"
+
+[node name="ButtonClickSfx" type="AudioStreamPlayer" parent="." unique_id=1489833441]
+stream = ExtResource("7_r70o2")
+pitch_scale = 0.9
+script = ExtResource("8_8lcm1")
+streams = Array[AudioStream]([ExtResource("7_r70o2")])
+min_pitch = 0.9
+max_pitch = 1.1
+metadata/_custom_type_script = "uid://cl7vcr5emk84j"
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/Previous" to="." method="_on_previous_pressed"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/Next" to="." method="_on_next_pressed"]

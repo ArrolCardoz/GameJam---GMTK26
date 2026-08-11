@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bc45jy0lfcioq" path="res://Scene/Components/AnimationComponent/AnimationComponent.tscn" id="4_vitwr"]
 [ext_resource type="PackedScene" uid="uid://ufptmnnmgj2w" path="res://Scene/Managers/RepManager/RepManager.tscn" id="5_wx5cg"]
 [ext_resource type="Texture2D" uid="uid://dgqx2cigq207k" path="res://Assets/Map/Map.png" id="6_25uvi"]
+[ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="8_mqfxk"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
 cull_mode = 1
@@ -79,3 +80,8 @@ z_index = 2
 material = SubResource("ShaderMaterial_wx5cg")
 position = Vector2(0, -7)
 texture = ExtResource("6_25uvi")
+
+[node name="WalkingSFX" type="AudioStreamPlayer" parent="." unique_id=2136154642]
+bus = &"SFX"
+script = ExtResource("8_mqfxk")
+metadata/_custom_type_script = "uid://cl7vcr5emk84j"

@@ -11,6 +11,8 @@ var _button_tween:Tween
 var _modulate_tween:Tween
 var _buttton_original_pos:Array[Vector2]
 var _buttons:Array[Button]
+
+@onready var button_click_sfx: AudioStreamPlayerComponent = $ButtonClickSfx
 @onready var resume: Button = %Resume
 @onready var controls: Button = %Controls
 @onready var main_menu: Button = %MainMenu
@@ -87,6 +89,7 @@ func reset_tween()->void:
 
 
 func _on_resume_pressed() -> void:
+	button_click_sfx.play_random()
 	on_esc_pressed()
 
 
@@ -96,5 +99,6 @@ func _on_main_menu_pressed() -> void:
 
 
 func _on_controls_pressed() -> void:
+	button_click_sfx.play_random()
 	visible=false
 	%ControlsUI.visible=true

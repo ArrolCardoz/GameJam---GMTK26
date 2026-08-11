@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://biamjntqog4cr"]
 
 [ext_resource type="Script" uid="uid://di0v4h4r6jqmk" path="res://Scene/UI/controlsUi.gd" id="1_g5d1s"]
+[ext_resource type="AudioStream" uid="uid://cgus77toh1v1p" path="res://Assets/Sound/SFX/ButtonClick/GAMEVideo_Pressing SNES Start Button 4_RogueWaves_SuperCart.wav" id="2_f74um"]
+[ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="3_f5703"]
 
 [node name="ControlsUI" type="CanvasLayer" unique_id=1290249243]
 process_mode = 3
@@ -88,5 +90,14 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 71
 text = "Leave"
+
+[node name="ButtonClickSfx" type="AudioStreamPlayer" parent="." unique_id=1783078292]
+stream = ExtResource("2_f74um")
+pitch_scale = 0.9
+script = ExtResource("3_f5703")
+streams = Array[AudioStream]([ExtResource("2_f74um")])
+min_pitch = 0.9
+max_pitch = 1.1
+metadata/_custom_type_script = "uid://cl7vcr5emk84j"
 
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

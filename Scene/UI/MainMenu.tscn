@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bcogypw3tridw" path="res://Scene/UI/mainMenu.gd" id="1_r6j2u"]
 [ext_resource type="PackedScene" uid="uid://biamjntqog4cr" path="res://Scene/UI/ControlsUi.tscn" id="2_sqy52"]
+[ext_resource type="AudioStream" uid="uid://cgus77toh1v1p" path="res://Assets/Sound/SFX/ButtonClick/GAMEVideo_Pressing SNES Start Button 4_RogueWaves_SuperCart.wav" id="3_alu0m"]
+[ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="4_oc4j8"]
 
 [node name="MainMenu" type="CanvasLayer" unique_id=310768543]
 process_mode = 3
@@ -78,6 +80,15 @@ text = "Quit"
 unique_name_in_owner = true
 visible = false
 _parent = NodePath("..")
+
+[node name="ButtonClickSfx" type="AudioStreamPlayer" parent="." unique_id=1142859892]
+stream = ExtResource("3_alu0m")
+pitch_scale = 0.9
+script = ExtResource("4_oc4j8")
+streams = Array[AudioStream]([ExtResource("3_alu0m")])
+min_pitch = 0.9
+max_pitch = 1.1
+metadata/_custom_type_script = "uid://cl7vcr5emk84j"
 
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/Tutorial" to="." method="_on_tutorial_pressed"]

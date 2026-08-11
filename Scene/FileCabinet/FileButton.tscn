@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dotc317u0l6l5" path="res://Scene/FileCabinet/fileButton.gd" id="1_tflel"]
 [ext_resource type="Resource" uid="uid://cv3f3x2eeinut" path="res://Resources/MiniGame/Files/Test.tres" id="2_t2g6o"]
+[ext_resource type="AudioStream" uid="uid://c5x0ik1kfg7mn" path="res://Assets/Sound/SFX/OpenBook/GAMEVideo_Plugging in SNES Controller P1 2_RogueWaves_SuperCart.wav" id="3_m85wi"]
+[ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="4_toofw"]
 
 [node name="FileButton" type="Button" unique_id=1872986673]
 offset_right = 10.0
@@ -9,5 +11,14 @@ offset_bottom = 8.0
 size_flags_horizontal = 3
 script = ExtResource("1_tflel")
 file = ExtResource("2_t2g6o")
+
+[node name="OpenFileSFX" type="AudioStreamPlayer" parent="." unique_id=945919855]
+stream = ExtResource("3_m85wi")
+bus = &"SFX"
+script = ExtResource("4_toofw")
+streams = Array[AudioStream]([ExtResource("3_m85wi")])
+min_pitch = 0.9
+max_pitch = 1.1
+metadata/_custom_type_script = "uid://cl7vcr5emk84j"
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]
