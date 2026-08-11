@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bdrtlb54vkj"
+path="res://.godot/imported/Electromagnetic Device, Moving File Data, Glitch, Click, Squeal.ogg-aa560a9cbbdebf7f3745af6d5966e190.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Sound/SFX/Generator/Electromagnetic Device, Moving File Data, Glitch, Click, Squeal.ogg"
+dest_files=["res://.godot/imported/Electromagnetic Device, Moving File Data, Glitch, Click, Squeal.ogg-aa560a9cbbdebf7f3745af6d5966e190.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

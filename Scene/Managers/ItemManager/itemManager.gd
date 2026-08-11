@@ -7,6 +7,7 @@ const ITEM_PACKED_SCENE:PackedScene=preload("uid://bo1phcd6n6ol8")
 
 @onready var energy_drink_timer: Timer = $EnergyDrinkTimer
 @onready var timer_collection: Node = $TimerCollection
+@onready var soda_open_sfx: AudioStreamPlayerComponent = $SodaOpenSFX
 
 @export var energy_drink_buff_duration:float=10.
 
@@ -43,6 +44,7 @@ func use()->void:
 		drink_timer.wait_time = energy_drink_buff_duration
 		drink_timer.one_shot = true
 		drink_timer.autostart=true
+		soda_open_sfx.play_random()
 		add_child(drink_timer)
 		drink_timer.timeout.connect(_on_energy_drink_timer_timeout)
 

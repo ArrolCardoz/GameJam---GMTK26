@@ -12,6 +12,7 @@ const SODA_TIMER_SECONDS:float=1.
 @onready var electric_on_sfx: AudioStreamPlayer2DComponent = %ElectricOnSFX
 @onready var soda_sfx: AudioStreamPlayer2DComponent = %SodaSFX
 @onready var open_box_sfx: AudioStreamPlayerComponent = $OpenBoxSFX
+@export var soda_open_sfx: AudioStreamPlayerComponent
 
 
 var _stations_in_range:Array[Station]
@@ -42,11 +43,11 @@ func on_mini_game_complete(result:bool)->void:
 		soda_sfx.play_random()
 		await get_tree().create_timer(SODA_TIMER_SECONDS).timeout
 		open_box_sfx.play_random()
-		_using=false
 		electric_off_sfx.play_random()
+		soda_open_sfx.play_random()
+		_using=false
 		scan_stations_and_enemies()
 		timer.start()
-		_usable=false
 		for stations:Station in _stations_in_range:
 			stations.disable()
 		for enemies:CommonEnemy in _enemies_in_range:

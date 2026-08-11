@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://crxnsyldf4s3s" path="res://Scene/Sound/audioStreamPlayer2dComponent.gd" id="14_2mr3u"]
 [ext_resource type="AudioStream" uid="uid://b1c6ary5vtksu" path="res://Assets/Sound/SFX/Soda/CWSD002.mp3" id="16_teeix"]
 [ext_resource type="AudioStream" uid="uid://ynjbhvjl4awt" path="res://Assets/Sound/SFX/OpenElectricBox/Ball_Ad_Board_Metal.wav" id="17_teeix"]
+[ext_resource type="AudioStream" uid="uid://dr4412ebcsoqr" path="res://Assets/Sound/SFX/Soda/draft_guinness_can_open_001.wav" id="18_aqhho"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xc5yd"]
 radius = 38.0
@@ -24,11 +25,12 @@ radius = 38.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_2lhbo"]
 radius = 407.0049
 
-[node name="ElectricBox" unique_id=1740181047 instance=ExtResource("1_xc5yd")]
+[node name="ElectricBox" unique_id=1740181047 node_paths=PackedStringArray("soda_open_sfx") instance=ExtResource("1_xc5yd")]
 y_sort_enabled = true
 script = ExtResource("2_2lhbo")
 _cooldown = 10.0
 _level_pool = Array[ExtResource("3_q14h6")]([ExtResource("4_887p7"), ExtResource("5_pw45f"), ExtResource("6_7saws"), ExtResource("7_g3txr"), ExtResource("8_6vjkn"), ExtResource("9_idlv0")])
+soda_open_sfx = NodePath("SodaOpenSFX")
 _uses_electricity = true
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397506641]
@@ -89,10 +91,22 @@ max_pitch = 1.2
 stream = ExtResource("17_teeix")
 volume_db = -12.394
 pitch_scale = 1.11
+bus = &"SFX"
 script = ExtResource("12_6vjkn")
 streams = Array[AudioStream]([ExtResource("17_teeix")])
 min_pitch = 0.8
 max_pitch = 1.2
+metadata/_custom_type_script = "uid://cl7vcr5emk84j"
+
+[node name="SodaOpenSFX" type="AudioStreamPlayer" parent="." index="8" unique_id=804331527]
+stream = ExtResource("18_aqhho")
+volume_db = -8.622
+pitch_scale = 1.21
+bus = &"SFX"
+script = ExtResource("12_6vjkn")
+streams = Array[AudioStream]([ExtResource("18_aqhho")])
+min_pitch = 0.9
+max_pitch = 1.1
 metadata/_custom_type_script = "uid://cl7vcr5emk84j"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

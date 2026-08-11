@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://cnwiespokphlo" path="res://Classes/MiniGame/LevelResource.gd" id="3_1q3xq"]
 [ext_resource type="Resource" uid="uid://b2t1qgj8urj5w" path="res://Resources/MiniGame/Level/DoorGeneratorLevel.tres" id="4_1q3xq"]
 [ext_resource type="Texture2D" uid="uid://cnskt0vasng7v" path="res://Assets/ElectricGen/ElectricGen.png" id="5_ej288"]
+[ext_resource type="Script" uid="uid://crxnsyldf4s3s" path="res://Scene/Sound/audioStreamPlayer2dComponent.gd" id="6_ky2x6"]
+[ext_resource type="AudioStream" uid="uid://bdrtlb54vkj" path="res://Assets/Sound/SFX/Generator/Electromagnetic Device, Moving File Data, Glitch, Click, Squeal.ogg" id="6_u041u"]
 
 [node name="DoorGenerator" unique_id=1740181047 instance=ExtResource("1_f235f")]
 script = ExtResource("2_kfmbd")
@@ -13,8 +15,17 @@ _level_pool = Array[ExtResource("3_1q3xq")]([ExtResource("4_1q3xq")])
 _uses_electricity = false
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397506641]
-modulate = Color(0, 0.37, 0.018499983, 1)
+scale = Vector2(2, 2)
 texture = ExtResource("5_ej288")
 
 [node name="Timer" parent="." index="3" unique_id=1266121770]
 wait_time = 999999.0
+
+[node name="GeneratorOutSFX" type="AudioStreamPlayer2D" parent="." index="9" unique_id=1096298643]
+stream = ExtResource("6_u041u")
+volume_db = -15.79
+max_distance = 200.0
+bus = &"SFX"
+script = ExtResource("6_ky2x6")
+streams = Array[AudioStream]([ExtResource("6_u041u")])
+metadata/_custom_type_script = "uid://crxnsyldf4s3s"

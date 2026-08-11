@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://br5owwi8er3rx" path="res://Scene/VendingMachine/vendingMachine.gd" id="2_jr7dp"]
 [ext_resource type="PackedScene" uid="uid://du5gpvkmeulh8" path="res://Scene/Item/Items/EnergyDrink.tscn" id="3_c8te3"]
 [ext_resource type="Texture2D" uid="uid://ctcljplki3vpa" path="res://Assets/WendingMachine_ph/VendingMachine.png" id="3_dmb18"]
+[ext_resource type="AudioStream" uid="uid://f4blbd4exb58" path="res://Assets/Sound/SFX/VendingMachine/juice_machine_running_base_001.wav" id="5_m0hsq"]
+[ext_resource type="Script" uid="uid://crxnsyldf4s3s" path="res://Scene/Sound/audioStreamPlayer2dComponent.gd" id="5_p50xw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jr7dp"]
 radius = 19.026299
@@ -31,6 +33,15 @@ one_shot = true
 unique_name_in_owner = true
 wait_time = 5.0
 one_shot = true
+
+[node name="UsingVendingSFX" type="AudioStreamPlayer2D" parent="." index="4" unique_id=1884365798]
+stream = ExtResource("5_m0hsq")
+volume_db = -9.505
+max_distance = 70.0
+bus = &"SFX"
+script = ExtResource("5_p50xw")
+streams = Array[AudioStream]([ExtResource("5_m0hsq")])
+metadata/_custom_type_script = "uid://crxnsyldf4s3s"
 
 [connection signal="timeout" from="UsingVending" to="." method="_on_using_vending_timeout"]
 [connection signal="timeout" from="CanDropping" to="." method="_on_can_dropping_timeout"]

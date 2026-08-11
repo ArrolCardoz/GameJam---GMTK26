@@ -1179,6 +1179,12 @@ position = Vector2(-360, -648)
 [node name="CeilingLight_105" parent="Lights" unique_id=2019700448 instance=ExtResource("22_f727u")]
 position = Vector2(-168, -648)
 
+[node name="CeilingLight_109" parent="Lights" unique_id=1119462278 instance=ExtResource("22_f727u")]
+position = Vector2(-168, -704)
+
+[node name="CeilingLight_110" parent="Lights" unique_id=1470445206 instance=ExtResource("22_f727u")]
+position = Vector2(184, -704)
+
 [node name="CeilingLight_106" parent="Lights" unique_id=343970418 instance=ExtResource("22_f727u")]
 position = Vector2(184, -648)
 

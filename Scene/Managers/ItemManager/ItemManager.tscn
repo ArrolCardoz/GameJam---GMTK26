@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://de8abigwu0ny5"]
 
 [ext_resource type="Script" uid="uid://q8x1o4sa3vbt" path="res://Scene/Managers/ItemManager/itemManager.gd" id="1_blo7r"]
+[ext_resource type="AudioStream" uid="uid://dr4412ebcsoqr" path="res://Assets/Sound/SFX/Soda/draft_guinness_can_open_001.wav" id="2_meqqj"]
+[ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="3_g3b1h"]
 
 [node name="ItemManager" type="Node" unique_id=320840373]
 script = ExtResource("1_blo7r")
@@ -11,5 +13,16 @@ wait_time = 10.0
 one_shot = true
 
 [node name="TimerCollection" type="Node" parent="." unique_id=1827136614]
+
+[node name="SodaOpenSFX" type="AudioStreamPlayer" parent="." unique_id=1310433188]
+stream = ExtResource("2_meqqj")
+volume_db = -11.855
+pitch_scale = 1.21
+bus = &"SFX"
+script = ExtResource("3_g3b1h")
+streams = Array[AudioStream]([ExtResource("2_meqqj")])
+min_pitch = 0.9
+max_pitch = 1.1
+metadata/_custom_type_script = "uid://cl7vcr5emk84j"
 
 [connection signal="timeout" from="EnergyDrinkTimer" to="." method="_on_energy_drink_timer_timeout"]

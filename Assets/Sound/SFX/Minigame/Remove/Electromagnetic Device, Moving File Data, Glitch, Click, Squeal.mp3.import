@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dg8nb6agbrr2y"
+path="res://.godot/imported/Electromagnetic Device, Moving File Data, Glitch, Click, Squeal.mp3-9a9c46b4df4090925026321c810e3b50.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sound/SFX/Minigame/Remove/Electromagnetic Device, Moving File Data, Glitch, Click, Squeal.mp3"
+dest_files=["res://.godot/imported/Electromagnetic Device, Moving File Data, Glitch, Click, Squeal.mp3-9a9c46b4df4090925026321c810e3b50.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
