@@ -14,6 +14,7 @@ const MAX_REP:int=3
 @onready var game_time: Label = %GameTime
 @onready var item: VBoxContainer = $MarginContainer/Item
 @onready var rep_container: HBoxContainer = %RepContainer
+@onready var rep_gain_sfx: AudioStreamPlayerComponent = $REPGainSFX
 
 var _cur_time:float=360.
 var _rep_ctr:int
@@ -66,6 +67,7 @@ func get_in_game_time()->String:
 
 func on_add_rep()->void:
 	if _rep_ctr+1>MAX_REP:return
+	rep_gain_sfx.play()
 	var rep_instance:RepUI=REP_UI.instantiate()
 	_rep_ctr+=1
 	rep_container.add_child(rep_instance)

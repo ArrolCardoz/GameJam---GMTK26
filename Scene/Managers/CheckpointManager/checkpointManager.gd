@@ -52,7 +52,6 @@ func cycle_checkpoint()->void:
 	SignalHub.emit_update_checkpoint_pointer(temp.position)
 
 
-
 func on_player_entered_checkpoint(entered_id:int)->void:
 	if _checkpoints.front()._order_id==entered_id:
 		SignalHub.emit_reset_time()

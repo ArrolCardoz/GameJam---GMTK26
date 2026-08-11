@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dj2l0kby8nuwi"]
 
 [ext_resource type="Script" uid="uid://i5oxfb8v30sq" path="res://Scene/UI/mainUi.gd" id="1_h8e2c"]
+[ext_resource type="AudioStream" uid="uid://b7tet6to56hfl" path="res://Assets/Sound/SFX/REP/sunovia-level-up-289723.mp3" id="2_tk3y3"]
+[ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="3_sp85h"]
 
 [node name="MainUI" type="CanvasLayer" unique_id=1308244844]
 script = ExtResource("1_h8e2c")
@@ -62,3 +64,10 @@ autowrap_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 0
+
+[node name="REPGainSFX" type="AudioStreamPlayer" parent="." unique_id=646317809]
+stream = ExtResource("2_tk3y3")
+volume_db = -15.282
+bus = &"SFX"
+script = ExtResource("3_sp85h")
+metadata/_custom_type_script = "uid://cl7vcr5emk84j"
