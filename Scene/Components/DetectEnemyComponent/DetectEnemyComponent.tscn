@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dc8smk3wd6r88" path="res://Scene/Components/DetectEnemyComponent/detectEnemyComponent.gd" id="1_dh11v"]
 [ext_resource type="Texture2D" uid="uid://drrokhqq8nrn5" path="res://Assets/TorchLight/torch_light.png" id="2_e5efp"]
+[ext_resource type="AudioStream" uid="uid://qc0ybvmsawkm" path="res://Assets/Sound/SFX/Npc/freesound_community-hey-42237.ogg" id="3_vxpnb"]
+[ext_resource type="Script" uid="uid://crxnsyldf4s3s" path="res://Scene/Sound/audioStreamPlayer2dComponent.gd" id="4_i3q7m"]
 
 [node name="DetectEnemyComponent" type="Area2D" unique_id=1978522477]
 collision_layer = 2
@@ -23,6 +25,18 @@ shadow_item_cull_mask = 5
 texture = ExtResource("2_e5efp")
 offset = Vector2(42, 0)
 texture_scale = 0.14
+
+[node name="Caught_SFX" type="AudioStreamPlayer2D" parent="." unique_id=1241677346]
+stream = ExtResource("3_vxpnb")
+volume_db = -22.406
+pitch_scale = 0.71
+max_distance = 573.0
+bus = &"SFX"
+script = ExtResource("4_i3q7m")
+streams = Array[AudioStream]([ExtResource("3_vxpnb")])
+min_pitch = 0.6
+max_pitch = 1.4
+metadata/_custom_type_script = "uid://crxnsyldf4s3s"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

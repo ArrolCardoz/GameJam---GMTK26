@@ -1,7 +1,7 @@
 extends Area2D
 class_name DetectEnemyComponent
 
-
+@onready var caught_sfx: AudioStreamPlayer2DComponent = $Caught_SFX
 @export var parent_item:CommonEnemy
 var _player_in_range:bool=false
 var _player:Player
@@ -14,8 +14,12 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if _player_in_range:
 		acquire_player()
-		if has_line_of_sight():
+		if has_line_of_sight()and not _player._is_rep_immunity:
 			SignalHub.emit_remove_rep()
+			if not caught_sfx.playing :
+				caught_sfx.play_random()
+				#this is bad i would rewrite this because right not grace period is
+				#not connected through rep manager so i just made sfx duration to match it
 
 func _on_body_entered(_body: Node2D) -> void:
 	_player_in_range=true

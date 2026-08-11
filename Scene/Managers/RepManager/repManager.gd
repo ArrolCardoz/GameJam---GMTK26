@@ -2,7 +2,7 @@ extends Node
 class_name RepManager
 
 @onready var grace_period: Timer = $GracePeriod
-var _rep:int=5
+var _rep:int=3
 
 func _ready() -> void:
 	for i:int in range(_rep):

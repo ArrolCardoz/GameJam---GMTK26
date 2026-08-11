@@ -6,6 +6,7 @@ const START_LEVEL_TIME:float= 360.
 const END_LEVEL_TIME:float=1080.
 
 const REP_UI:PackedScene = preload("uid://bjdg8pmhwh0l6")
+const MAX_REP:int=3
 
 @onready var time_label: Label = %Time
 @onready var item_display: TextureRect = %ItemDisplay
@@ -64,6 +65,7 @@ func get_in_game_time()->String:
 	return time_string
 
 func on_add_rep()->void:
+	if _rep_ctr+1>MAX_REP:return
 	var rep_instance:RepUI=REP_UI.instantiate()
 	_rep_ctr+=1
 	rep_container.add_child(rep_instance)
