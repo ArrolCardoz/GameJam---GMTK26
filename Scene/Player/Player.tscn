@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bc45jy0lfcioq" path="res://Scene/Components/AnimationComponent/AnimationComponent.tscn" id="4_vitwr"]
 [ext_resource type="PackedScene" uid="uid://ufptmnnmgj2w" path="res://Scene/Managers/RepManager/RepManager.tscn" id="5_wx5cg"]
 [ext_resource type="Texture2D" uid="uid://dgqx2cigq207k" path="res://Assets/Map/Map.png" id="6_25uvi"]
+[ext_resource type="AudioStream" uid="uid://df72i0h1ne8no" path="res://Assets/Sound/SFX/Player/Walking/wooden floor 1 loop.ogg" id="8_f30au"]
 [ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="8_mqfxk"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4v7s"]
@@ -54,9 +55,9 @@ occluder_light_mask = 5
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1563830920]
 light_mask = 38
 sprite_frames = ExtResource("3_vitwr")
-animation = &"Drink"
-frame = 8
-frame_progress = 1.0
+animation = &"WalkLeft"
+frame = 4
+frame_progress = 0.22426988
 offset = Vector2(0, -16)
 
 [node name="AnimationComponent" parent="." unique_id=592712301 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("4_vitwr")]
@@ -82,6 +83,10 @@ position = Vector2(0, -7)
 texture = ExtResource("6_25uvi")
 
 [node name="WalkingSFX" type="AudioStreamPlayer" parent="." unique_id=2136154642]
+stream = ExtResource("8_f30au")
+volume_db = -29.777
+autoplay = true
 bus = &"SFX"
 script = ExtResource("8_mqfxk")
+streams = Array[AudioStream]([ExtResource("8_f30au")])
 metadata/_custom_type_script = "uid://cl7vcr5emk84j"

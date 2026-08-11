@@ -9,6 +9,7 @@ const GROUP_NAME:String="Player"
 @onready var rep_manager: RepManager = $RepManager
 @export var _speedMultiplyer:float=1.
 @onready var goal_pointer: Sprite2D = %GoalPointer
+@onready var walking_sfx: AudioStreamPlayerComponent = $WalkingSFX
 
 var _nearest_station:Station
 var _nearest_Items:Array[Item]=[]
@@ -18,6 +19,7 @@ var _is_rep_immunity:bool=false
 var _next_checkpoint_pos:Vector2=Vector2.ZERO
 
 func _ready() -> void:
+	walking_sfx.stream_paused=true
 	SignalHub.stop_using_station.connect(on_stop_using_station)
 	SignalHub.mini_game_complete.connect(on_mini_game_complete)
 	SignalHub.close_file_cabinate.connect(on_close_file_cabinate)
@@ -94,6 +96,7 @@ func use_station()->void:
 	if is_instance_valid(_nearest_station):
 		get_tree().root.set_input_as_handled()
 		_can_move=false
+		walking_sfx.stop()
 		_nearest_station.use()
 
 func set_nearest_item(I:Item)->void:
@@ -147,12 +150,16 @@ func update_movement_vector()->void:
 	var movement_vector:Vector2 = get_movement_vector()
 
 	if movement_vector != Vector2.ZERO:
+		if not walking_sfx.playing:
+			walking_sfx.play()
 		movement_vector = movement_vector.normalized()
 		velocity = movement_vector * BASE_SPEED * _speedMultiplyer
 
 		animation_component.update_animation_and_direction(movement_vector)
 		move_and_slide()
 	else:
+		if walking_sfx.playing:
+			walking_sfx.stop()
 		velocity = Vector2.ZERO
 		if animation_component.animated_sprite.animation=="Drink" and \
 		animation_component.animated_sprite.is_playing():return
