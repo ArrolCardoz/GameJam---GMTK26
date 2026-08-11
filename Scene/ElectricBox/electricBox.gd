@@ -51,6 +51,9 @@ func on_mini_game_complete(result:bool)->void:
 			stations.disable()
 		for enemies:CommonEnemy in _enemies_in_range:
 			enemies.investigate(position+ALERT_OFFEST)
+	elif _using:
+		_using=false
+		open_box_sfx.play_random()
 
 
 func scan_stations_and_enemies()->void:
