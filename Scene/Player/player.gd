@@ -117,7 +117,6 @@ func on_mini_game_complete(_b:bool)->void:
 	if _b:
 		_minigame_energy+=5
 
-		await get_tree().create_timer(ElectricBox.SODA_TIMER_SECONDS).timeout
 	_can_move=true
 
 

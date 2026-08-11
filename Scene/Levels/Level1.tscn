@@ -545,7 +545,7 @@ position = Vector2(-14, 664)
 camParentNode = NodePath("../CamCollection/CamCollect")
 
 [node name="Player" parent="Entities" unique_id=596404860 instance=ExtResource("4_fxwvd")]
-position = Vector2(-512, 504)
+position = Vector2(-8, -528)
 motion_mode = 1
 
 [node name="CheckpointGroup" type="Node2D" parent="Entities" unique_id=1047208893]
@@ -861,6 +861,7 @@ polygon = PackedVector2Array(-1212.8206, 0.86450195, -3.8205566, 0.86450195, -4.
 
 [node name="EndGate" parent="." unique_id=724231777 instance=ExtResource("20_cu5qi")]
 position = Vector2(2, -649)
+is_open = false
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1476374910]
 color = Color(0.47, 0.47, 0.47, 1)

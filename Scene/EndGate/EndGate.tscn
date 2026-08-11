@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cmp446mr5t3ia" path="res://Scene/EndGate/endGate.gd" id="1_l3gt5"]
 [ext_resource type="Texture2D" uid="uid://dx0f0ew5wn5hq" path="res://Assets/EndGate/EndGate.png" id="2_8fp5v"]
+[ext_resource type="Script" uid="uid://crxnsyldf4s3s" path="res://Scene/Sound/audioStreamPlayer2dComponent.gd" id="3_1gvxo"]
+[ext_resource type="AudioStream" uid="uid://ct00l5oah87lv" path="res://Assets/Sound/SFX/EndGate/Impact,Sound Design,Whoosh to Hit,Glitch,Whoosh Up,Rumble,Long,Resonant Hit,Glitch Accent,Two Tone,Unnerving.wav" id="3_sfcy2"]
+[ext_resource type="AudioStream" uid="uid://dvkvrv0vo06bs" path="res://Assets/Sound/SFX/EndGate/Alien Spaceship Filtered, Rumble.ogg" id="5_wb6j1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(44, 65)
@@ -34,5 +37,22 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=153460793]
 position = Vector2(0, 29)
 shape = SubResource("RectangleShape2D_8fp5v")
+
+[node name="DoorOpenSFX" type="AudioStreamPlayer2D" parent="." unique_id=549075669]
+stream = ExtResource("3_sfcy2")
+volume_db = -11.183
+bus = &"SFX"
+script = ExtResource("3_1gvxo")
+streams = Array[AudioStream]([ExtResource("3_sfcy2")])
+metadata/_custom_type_script = "uid://crxnsyldf4s3s"
+
+[node name="DoorOpenAmbiance" type="AudioStreamPlayer2D" parent="." unique_id=680457946]
+stream = ExtResource("5_wb6j1")
+max_distance = 224.0
+attenuation = 2.8284268
+bus = &"SFX"
+script = ExtResource("3_1gvxo")
+streams = Array[AudioStream]([ExtResource("5_wb6j1")])
+metadata/_custom_type_script = "uid://crxnsyldf4s3s"
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

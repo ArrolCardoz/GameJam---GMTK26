@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dvkvrv0vo06bs"
+path="res://.godot/imported/Alien Spaceship Filtered, Rumble.ogg-878a7535a075a775a45481de5764ef33.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Sound/SFX/EndGate/Alien Spaceship Filtered, Rumble.ogg"
+dest_files=["res://.godot/imported/Alien Spaceship Filtered, Rumble.ogg-878a7535a075a775a45481de5764ef33.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
