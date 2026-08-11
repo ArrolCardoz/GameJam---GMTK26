@@ -1,9 +1,21 @@
 [gd_scene format=3 uid="uid://c2vx20jcb140v"]
 
 [ext_resource type="Script" uid="uid://ccw3a3exsxj7x" path="res://Scene/MiniGame/RemoveBlock/removeBlock.gd" id="1_uda8o"]
+[ext_resource type="AudioStream" uid="uid://fiasfw8ykd31" path="res://Assets/Sound/SFX/Minigame/Remove/Bullet_Drop_Leaves_03.wav" id="2_5pcvj"]
+[ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="2_brye8"]
 
 [node name="RemoveBlock" type="Node2D" unique_id=4271687]
 script = ExtResource("1_uda8o")
 
 [node name="AnimationSprites" type="Node" parent="." unique_id=1394219870]
 unique_name_in_owner = true
+
+[node name="AudioStreamPlayerComponent" type="AudioStreamPlayer" parent="." unique_id=1316632151]
+stream = ExtResource("2_5pcvj")
+volume_db = -4.31
+pitch_scale = 0.77
+script = ExtResource("2_brye8")
+streams = Array[AudioStream]([ExtResource("2_5pcvj")])
+min_pitch = 0.75
+max_pitch = 1.3
+metadata/_custom_type_script = "uid://cl7vcr5emk84j"

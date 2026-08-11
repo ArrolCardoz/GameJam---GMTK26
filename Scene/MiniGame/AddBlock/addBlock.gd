@@ -43,6 +43,7 @@ func place_tile_to_coord(cell_coords:Vector2i,tiles:TileMapLayer,tile_type:Enums
 
 	var tween:Tween = create_tween()
 	tween.parallel()
+	tween.tween_callback(audio_stream_player_component.play_random)
 	tween.tween_property(temp_sprite, "scale", Vector2.ONE,ANIMTATION_DURATION)\
 		.set_ease(Tween.EASE_OUT)\
 		.set_trans(Tween.TRANS_BOUNCE)
