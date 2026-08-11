@@ -1,8 +1,8 @@
 extends Node2D
 class_name Level
 
-@onready var _ambiancePlayer: AudioStreamPlayerComponent = %AmbianceAudioStreamPlayerComponent
+@onready var ambiancePlayer: AudioStreamPlayerComponent = %AmbianceAudioStreamPlayerComponent
 
 
 func _ready() -> void:
-	_ambiancePlayer.play_random()
+	ambiancePlayer.play_random()
