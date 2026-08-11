@@ -14,7 +14,8 @@ func _ready() -> void:
 
 func on_mini_game_complete(result:bool)->void:
 	if not use_station_component.monitoring:return
-	if result and _using:
+	if result and _using and _player.item_manager.has_soda():
+		SignalHub.emit_remove_item()
 		soda_open_sfx.play_random()
 		soda_sfx.play_random()
 		await get_tree().create_timer(SODA_TIMER_SECONDS).timeout

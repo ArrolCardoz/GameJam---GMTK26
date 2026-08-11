@@ -19,6 +19,7 @@ var _item_collection_node:ItemCollectionNode
 
 func _ready() -> void:
 	energy_drink_timer.wait_time=energy_drink_buff_duration
+	SignalHub.remove_item.connect(delete_item)
 	acquire_player()
 	acquire_item_collection_node()
 
@@ -34,7 +35,7 @@ func acquire_item_collection_node() -> void:
 
 func use()->void:
 	if not _item:return
-	if _item.ItemID=="EnergyDrink":
+	if _item.ItemID=="Soda":
 		delete_item()
 		SignalHub.emit_remove_item()
 		if _player.animation_component.animated_sprite.animation=="IdelDown":
@@ -79,3 +80,7 @@ func _on_energy_drink_timer_timeout() -> void:
 	if not is_instance_valid(_player):
 		return
 	_player.modify_movement_multiplyer(ENERGY_DRINK_INVERSE)
+
+func has_soda()->bool:
+	if not _item: return false
+	return _item.ItemID=="Soda"

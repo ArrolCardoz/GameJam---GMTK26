@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bo1phcd6n6ol8" path="res://Scene/Item/Item.tscn" id="1_11ecb"]
 [ext_resource type="Script" uid="uid://c5hixw8q17j8f" path="res://Scene/Item/Items/energyDrink.gd" id="2_2sw3s"]
-[ext_resource type="Texture2D" uid="uid://crfm6pgiow732" path="res://Assets/EnergyDrink_ph/Sprite-0002.png" id="3_2sw3s"]
+[ext_resource type="Texture2D" uid="uid://bhxadjre14buh" path="res://Assets/EnergyDrink_ph/Soda.png" id="3_2sw3s"]
 
 [node name="EnergyDrink" unique_id=1078103799 instance=ExtResource("1_11ecb")]
 y_sort_enabled = true

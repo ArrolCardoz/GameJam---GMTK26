@@ -39,7 +39,7 @@ func _on_reset_time() -> void:
 
 func on_pick_item(i:ItemResource)->void:
 	item.visible=true
-	item_display.texture=i.Sprite
+	item_display.texture=i.inventorySprite
 	item_name.text=i.ItemName
 
 func on_remove_item()->void:

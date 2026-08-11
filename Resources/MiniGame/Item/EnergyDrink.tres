@@ -2,10 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://crfm6pgiow732" path="res://Assets/EnergyDrink_ph/Sprite-0002.png" id="1_fwgmr"]
 [ext_resource type="Script" uid="uid://btxhtkpqeigtx" path="res://Classes/Item/Item.gd" id="1_t266y"]
+[ext_resource type="Texture2D" uid="uid://cnjw5v8r5r31b" path="res://Assets/EnergyDrink_ph/SodaBig.png" id="2_ujk2g"]
 
 [resource]
 script = ExtResource("1_t266y")
 Sprite = ExtResource("1_fwgmr")
-ItemID = "EnergyDrink"
-ItemName = "Energy Drink"
+inventorySprite = ExtResource("2_ujk2g")
+ItemID = "Soda"
+ItemName = "Soda"
 metadata/_custom_type_script = "uid://btxhtkpqeigtx"

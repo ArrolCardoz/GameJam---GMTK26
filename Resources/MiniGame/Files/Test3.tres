@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="File" format=3 uid="uid://c3l46wawfmk16"]
 
 [ext_resource type="Script" uid="uid://bu17phycgddpl" path="res://Classes/File/File.gd" id="1_b15m2"]
-[ext_resource type="Texture2D" uid="uid://bnmue0xeausyd" path="res://Assets/Grass/Sprite-0001_Export-export.png" id="2_depbg"]
+[ext_resource type="Texture2D" uid="uid://bpq1a0ypsu1m7" path="res://Assets/ElectricGen/ElectricGenBig.png" id="2_depbg"]
 
 [resource]
 script = ExtResource("1_b15m2")
