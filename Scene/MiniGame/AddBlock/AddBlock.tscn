@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dxju123p3rivx"]
 
 [ext_resource type="Script" uid="uid://6kk1l3e4jlqu" path="res://Scene/MiniGame/AddBlock/addBlock.gd" id="1_ytp7b"]
-[ext_resource type="AudioStream" uid="uid://t5rc8sa7gqgf" path="res://Assets/Sound/SFX/Minigame/Placing/Future Weapons 2 - Source - ammunition_elements_13.wav" id="2_tkdf4"]
+[ext_resource type="AudioStream" uid="uid://cexl43yfig6g2" path="res://Assets/Sound/SFX/Minigame/Placing/Keeper_Punch_01.wav" id="2_tkdf4"]
 [ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="3_nfhhw"]
 
 [node name="AddBlock" type="Node2D" unique_id=1944159377]
