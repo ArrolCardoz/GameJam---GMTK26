@@ -10,7 +10,7 @@
 
 [node name="DoorGenerator" unique_id=1740181047 instance=ExtResource("1_f235f")]
 script = ExtResource("2_kfmbd")
-_cooldown = 0.0
+_cooldown = 1.0
 _level_pool = Array[ExtResource("3_1q3xq")]([ExtResource("4_1q3xq")])
 _uses_electricity = false
 
@@ -23,7 +23,6 @@ wait_time = 999999.0
 
 [node name="GeneratorOutSFX" type="AudioStreamPlayer2D" parent="." index="9" unique_id=1096298643]
 stream = ExtResource("6_u041u")
-volume_db = -15.79
 max_distance = 200.0
 bus = &"SFX"
 script = ExtResource("6_ky2x6")

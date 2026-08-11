@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dxju123p3rivx"]
 
 [ext_resource type="Script" uid="uid://6kk1l3e4jlqu" path="res://Scene/MiniGame/AddBlock/addBlock.gd" id="1_ytp7b"]
-[ext_resource type="AudioStream" uid="uid://cexl43yfig6g2" path="res://Assets/Sound/SFX/Minigame/Placing/Keeper_Punch_01.wav" id="2_tkdf4"]
+[ext_resource type="AudioStream" uid="uid://dpgjm4p0ms3k3" path="res://Assets/Sound/SFX/Minigame/Placing/Accent,Sound Design,Electric,Buzz,Resonant,Frayed Buzz,Insistent,Medium Fast.wav" id="2_tkdf4"]
 [ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="3_nfhhw"]
 
 [node name="AddBlock" type="Node2D" unique_id=1944159377]
@@ -12,7 +12,7 @@ unique_name_in_owner = true
 
 [node name="AddTileSFX" type="AudioStreamPlayer" parent="." unique_id=1708128006]
 stream = ExtResource("2_tkdf4")
-volume_db = -8.083
+volume_db = -26.943
 pitch_scale = 1.01
 script = ExtResource("3_nfhhw")
 streams = Array[AudioStream]([ExtResource("2_tkdf4")])

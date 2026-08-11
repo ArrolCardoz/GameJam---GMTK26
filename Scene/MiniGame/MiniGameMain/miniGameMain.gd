@@ -15,9 +15,6 @@ class_name MiniGameMain
 const END_DOOR_LEVEL: int = 7
 
 var _goal: int = 0
-var _level: int = 0
-var _station_ref: Station
-var _did_door_break: bool = false
 
 func _ready() -> void:
 	update_UI()
@@ -79,7 +76,4 @@ func end_game()->void:
 	var result: int = calculate_score.get_current_score(map_manager._get_map(GameManager._level))
 	SignalHub.emit_mini_game_complete(_goal <= result)
 
-	if _level == END_DOOR_LEVEL and not _did_door_break:
-		_did_door_break = true
-		_station_ref.on_door_generator_destroyed()
 	call_deferred("queue_free")

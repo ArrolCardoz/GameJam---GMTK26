@@ -89,7 +89,7 @@ max_pitch = 1.2
 
 [node name="OpenBoxSFX" type="AudioStreamPlayer" parent="." index="7" unique_id=1520347351]
 stream = ExtResource("17_teeix")
-volume_db = -12.394
+volume_db = -26.955
 pitch_scale = 1.11
 bus = &"SFX"
 script = ExtResource("12_6vjkn")
