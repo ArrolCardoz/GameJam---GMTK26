@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://ch24ek3j1fatc" path="res://Scene/FileCabinet/FilesUI.tscn" id="5_66shk"]
 [ext_resource type="PackedScene" uid="uid://btaant8tisysb" path="res://Scene/UI/PauseMenu.tscn" id="6_l12wf"]
 [ext_resource type="PackedScene" uid="uid://bw7c8s84a4073" path="res://Scene/UI/GameOver.tscn" id="7_v7uor"]
+[ext_resource type="AudioStream" uid="uid://u8ojnvnyrglq" path="res://Assets/Sound/Music/leberch-documentary-loop-254398.ogg" id="8_7iemq"]
+[ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="9_vf5fn"]
 
 [node name="Main" type="Node" unique_id=36756469]
 script = ExtResource("1_l12wf")
@@ -81,3 +83,12 @@ visible = false
 
 [node name="GameOver" parent="." unique_id=687443357 instance=ExtResource("7_v7uor")]
 visible = false
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1649301512]
+process_mode = 3
+stream = ExtResource("8_7iemq")
+volume_db = -25.996
+autoplay = true
+bus = &"Music"
+script = ExtResource("9_vf5fn")
+metadata/_custom_type_script = "uid://cl7vcr5emk84j"

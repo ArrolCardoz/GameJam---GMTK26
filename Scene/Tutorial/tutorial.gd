@@ -21,7 +21,7 @@ func _on_next_pressed() -> void:
 		update_pages()
 		button_click_sfx.play_random()
 	else:
-		get_tree().change_scene_to_file("res://Scene/UI/MainMenu.tscn")
+		queue_free()
 
 
 func _on_previous_pressed() -> void:
