@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://w5flh5toybuo"]
+
+[ext_resource type="Script" uid="uid://dhhevua4g7jt6" path="res://Scene/UI/soundButton.gd" id="1_4rpea"]
+[ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="1_pjejk"]
+[ext_resource type="AudioStream" uid="uid://cgus77toh1v1p" path="res://Assets/Sound/SFX/ButtonClick/GAMEVideo_Pressing SNES Start Button 4_RogueWaves_SuperCart.wav" id="2_sr8da"]
+
+[node name="SoundButton" type="Button" unique_id=2106656293]
+offset_right = 10.0
+offset_bottom = 8.0
+text = "Test"
+script = ExtResource("1_4rpea")
+
+[node name="ButtonSound" type="AudioStreamPlayer" parent="." unique_id=270505897]
+stream = ExtResource("2_sr8da")
+pitch_scale = 0.9
+bus = &"SFX"
+script = ExtResource("1_pjejk")
+streams = Array[AudioStream]([ExtResource("2_sr8da")])
+min_pitch = 0.9
+max_pitch = 1.1
+metadata/_custom_type_script = "uid://cl7vcr5emk84j"
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

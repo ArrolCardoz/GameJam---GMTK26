@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bwdr4dlh705dv"]
 
 [ext_resource type="Script" uid="uid://bcogypw3tridw" path="res://Scene/UI/mainMenu.gd" id="1_r6j2u"]
+[ext_resource type="PackedScene" uid="uid://w5flh5toybuo" path="res://Scene/UI/SoundButton.tscn" id="2_doa1c"]
 [ext_resource type="PackedScene" uid="uid://biamjntqog4cr" path="res://Scene/UI/ControlsUi.tscn" id="2_sqy52"]
-[ext_resource type="AudioStream" uid="uid://cgus77toh1v1p" path="res://Assets/Sound/SFX/ButtonClick/GAMEVideo_Pressing SNES Start Button 4_RogueWaves_SuperCart.wav" id="3_alu0m"]
 [ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="4_oc4j8"]
 [ext_resource type="AudioStream" uid="uid://u8ojnvnyrglq" path="res://Assets/Sound/Music/leberch-documentary-loop-254398.ogg" id="5_oc4j8"]
 
@@ -57,22 +57,22 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Start" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=769678947]
+[node name="Start" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=2106656293 instance=ExtResource("2_doa1c")]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Start"
 
-[node name="Tutorial" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1813643447]
+[node name="Tutorial" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=805308536 instance=ExtResource("2_doa1c")]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Tutorial"
 
-[node name="Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=143474265]
+[node name="Controls" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=289030600 instance=ExtResource("2_doa1c")]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Controls"
 
-[node name="Quit" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1599192254]
+[node name="Quit" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=222708553 instance=ExtResource("2_doa1c")]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Quit"
@@ -81,15 +81,6 @@ text = "Quit"
 unique_name_in_owner = true
 visible = false
 _parent = NodePath("..")
-
-[node name="ButtonClickSfx" type="AudioStreamPlayer" parent="." unique_id=1142859892]
-stream = ExtResource("3_alu0m")
-pitch_scale = 0.9
-script = ExtResource("4_oc4j8")
-streams = Array[AudioStream]([ExtResource("3_alu0m")])
-min_pitch = 0.9
-max_pitch = 1.1
-metadata/_custom_type_script = "uid://cl7vcr5emk84j"
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1613621855]
 stream = ExtResource("5_oc4j8")
@@ -101,5 +92,5 @@ metadata/_custom_type_script = "uid://cl7vcr5emk84j"
 
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/Tutorial" to="." method="_on_tutorial_pressed"]
-[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/Controls" to="." method="_on_controls_pressed"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

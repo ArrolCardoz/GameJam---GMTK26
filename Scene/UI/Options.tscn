@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://bdc5p3mjx4hr8"]
+
+[ext_resource type="PackedScene" uid="uid://w5flh5toybuo" path="res://Scene/UI/SoundButton.tscn" id="1_k21hy"]
+[ext_resource type="Script" uid="uid://ci6etpyeoa5cx" path="res://Scene/UI/options.gd" id="1_n5iti"]
+[ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="4_20y46"]
+[ext_resource type="AudioStream" uid="uid://u8ojnvnyrglq" path="res://Assets/Sound/Music/leberch-documentary-loop-254398.ogg" id="5_4ehlq"]
+
+[node name="Options" type="CanvasLayer" unique_id=310768543]
+process_mode = 3
+follow_viewport_enabled = true
+script = ExtResource("1_n5iti")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=598182805]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -12.0
+offset_right = 25.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1201497888]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=654483270]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer2" unique_id=114144440]
+layout_mode = 2
+theme_type_variation = &"AlternatePanelContainer"
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/PanelContainer" unique_id=20029467]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer2/PanelContainer/MarginContainer" unique_id=85078016]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 64
+text = "Options"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2" unique_id=1031333380]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2" unique_id=1799536984]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="SFXOptions" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1996229543]
+layout_mode = 2
+
+[node name="MasterVolumeContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions" unique_id=877907581]
+layout_mode = 2
+
+[node name="MasterVolumeLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions/MasterVolumeContainer" unique_id=36901523]
+layout_mode = 2
+text = "Master Volume"
+
+[node name="MasterVolumeSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions/MasterVolumeContainer" unique_id=696617728]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="MusicVolumeContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions" unique_id=1660380456]
+layout_mode = 2
+
+[node name="MusicVolumeLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions/MusicVolumeContainer" unique_id=2035391465]
+layout_mode = 2
+text = "Music Volume"
+
+[node name="MusicVolumeSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions/MusicVolumeContainer" unique_id=1273481756]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="SFXVolumeContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions" unique_id=1539771466]
+layout_mode = 2
+
+[node name="SFXVolumeLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions/SFXVolumeContainer" unique_id=1282466848]
+layout_mode = 2
+text = "SFX Volume"
+
+[node name="SFXVolumeSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions/SFXVolumeContainer" unique_id=556577432]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="AmbianceVolumeContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions" unique_id=605668935]
+layout_mode = 2
+
+[node name="AmbianceVolumeLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions/AmbianceVolumeContainer" unique_id=428279753]
+layout_mode = 2
+text = "Ambiance Volume"
+
+[node name="AmbianceVolumeSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions/AmbianceVolumeContainer" unique_id=209320268]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="BackButton" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=2106656293 instance=ExtResource("1_k21hy")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1613621855]
+stream = ExtResource("5_4ehlq")
+volume_db = -25.996
+autoplay = true
+bus = &"Music"
+script = ExtResource("4_20y46")
+metadata/_custom_type_script = "uid://cl7vcr5emk84j"
