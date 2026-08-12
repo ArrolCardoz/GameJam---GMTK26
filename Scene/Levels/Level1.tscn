@@ -545,7 +545,7 @@ position = Vector2(-14, 664)
 camParentNode = NodePath("../CamCollection/CamCollect")
 
 [node name="Player" parent="Entities" unique_id=596404860 instance=ExtResource("4_fxwvd")]
-position = Vector2(-264, 504)
+position = Vector2(-592, 504)
 motion_mode = 1
 
 [node name="CheckpointGroup" type="Node2D" parent="Entities" unique_id=1047208893]
@@ -792,6 +792,7 @@ position = Vector2(504, 496)
 position = Vector2(39, 604)
 
 [node name="VendingMachines" type="Node2D" parent="Entities" unique_id=458790253]
+y_sort_enabled = true
 
 [node name="VendingMachine" parent="Entities/VendingMachines" unique_id=5672425 instance=ExtResource("17_5hsaf")]
 position = Vector2(605, 411)
@@ -827,6 +828,7 @@ position = Vector2(268, -286)
 position = Vector2(-224, 633)
 
 [node name="ElectricBox_5" type="Node2D" parent="Entities" unique_id=131789473]
+y_sort_enabled = true
 
 [node name="ElectricBox" parent="Entities/ElectricBox_5" unique_id=764761797 instance=ExtResource("13_fxwvd")]
 position = Vector2(167, -357)
@@ -860,6 +862,7 @@ position = Vector2(1164.8206, -806.8645)
 polygon = PackedVector2Array(-1212.8206, 0.86450195, -3.8205566, 0.86450195, -4.8205566, 1085.8645, -1163.8206, 1085.8645, -1159.1163, 541.11487, -1158.8206, 506.8645, -1109.8206, 506.8645, -1109.8206, 1007.8645, -57.820557, 1008.8645, -58.820557, 76.8645, -1157.8206, 77.8645, -1156.8206, 480.8645, -1158.8206, 504.8645, -1159.8206, 542.8645, -1159.8206, 604.8645, -1207.8206, 603.8645, -1210.8206, 482.8645)
 
 [node name="EndGate" parent="." unique_id=724231777 instance=ExtResource("20_cu5qi")]
+y_sort_enabled = true
 position = Vector2(2, -649)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1476374910]
