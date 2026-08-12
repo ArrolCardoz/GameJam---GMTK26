@@ -33,9 +33,11 @@ region_rect = Rect2(18, 19, 13, 10)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sst3o"]
 texture = ExtResource("1_pvn3q")
-texture_margin_right = 10.0
-texture_margin_bottom = 3.0
-region_rect = Rect2(55, 7, 12, 5)
+texture_margin_left = 4.0
+texture_margin_top = 5.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(51, 2, 10, 11)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cfrbc"]
 texture = ExtResource("1_pvn3q")

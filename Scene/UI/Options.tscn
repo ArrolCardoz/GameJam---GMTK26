@@ -11,6 +11,7 @@ follow_viewport_enabled = true
 script = ExtResource("1_n5iti")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=598182805]
+custom_minimum_size = Vector2(306.235, 421.69)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -25,6 +26,8 @@ grow_vertical = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1201497888]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
 mouse_filter = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
@@ -33,6 +36,7 @@ theme_override_constants/margin_bottom = 16
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=654483270]
 layout_mode = 2
+size_flags_vertical = 0
 theme_override_constants/separation = 16
 
 [node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer2" unique_id=114144440]
@@ -51,70 +55,106 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 64
 text = "Options"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2" unique_id=1031333380]
+[node name="OptionsMenu" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer2" unique_id=980828608]
 layout_mode = 2
+theme_type_variation = &"AlternatePanelContainer"
+
+[node name="OptionsMenu" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/OptionsMenu" unique_id=1031333380]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="DisplayMenuButton" parent="PanelContainer/MarginContainer/VBoxContainer2/OptionsMenu/OptionsMenu" unique_id=2106656293 instance=ExtResource("1_k21hy")]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+text = "Display
+"
+
+[node name="AudioMenuButton" parent="PanelContainer/MarginContainer/VBoxContainer2/OptionsMenu/OptionsMenu" unique_id=614643779 instance=ExtResource("1_k21hy")]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+text = "Audio"
+
+[node name="KeyBindsMenuButton" parent="PanelContainer/MarginContainer/VBoxContainer2/OptionsMenu/OptionsMenu" unique_id=2142029765 instance=ExtResource("1_k21hy")]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+text = "Key Binds"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2" unique_id=1799536984]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="SFXOptions" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1996229543]
+[node name="DisplayOption" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=792889410]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="MasterVolumeContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions" unique_id=877907581]
+[node name="AudioOption" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1996229543]
+unique_name_in_owner = true
+visible = false
 layout_mode = 2
 
-[node name="MasterVolumeLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions/MasterVolumeContainer" unique_id=36901523]
+[node name="MasterVolumeContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/AudioOption" unique_id=877907581]
+layout_mode = 2
+
+[node name="MasterVolumeLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/AudioOption/MasterVolumeContainer" unique_id=36901523]
 layout_mode = 2
 text = "Master Volume"
 
-[node name="MasterVolumeSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions/MasterVolumeContainer" unique_id=696617728]
+[node name="MasterVolumeSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/AudioOption/MasterVolumeContainer" unique_id=696617728]
 unique_name_in_owner = true
 layout_mode = 2
 max_value = 1.0
 step = 0.01
 
-[node name="MusicVolumeContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions" unique_id=1660380456]
+[node name="MusicVolumeContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/AudioOption" unique_id=1660380456]
 layout_mode = 2
 
-[node name="MusicVolumeLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions/MusicVolumeContainer" unique_id=2035391465]
+[node name="MusicVolumeLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/AudioOption/MusicVolumeContainer" unique_id=2035391465]
 layout_mode = 2
 text = "Music Volume"
 
-[node name="MusicVolumeSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions/MusicVolumeContainer" unique_id=1273481756]
+[node name="MusicVolumeSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/AudioOption/MusicVolumeContainer" unique_id=1273481756]
 unique_name_in_owner = true
 layout_mode = 2
 max_value = 1.0
 step = 0.01
 
-[node name="SFXVolumeContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions" unique_id=1539771466]
+[node name="SFXVolumeContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/AudioOption" unique_id=1539771466]
 layout_mode = 2
 
-[node name="SFXVolumeLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions/SFXVolumeContainer" unique_id=1282466848]
+[node name="SFXVolumeLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/AudioOption/SFXVolumeContainer" unique_id=1282466848]
 layout_mode = 2
 text = "SFX Volume"
 
-[node name="SFXVolumeSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions/SFXVolumeContainer" unique_id=556577432]
+[node name="SFXVolumeSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/AudioOption/SFXVolumeContainer" unique_id=556577432]
 unique_name_in_owner = true
 layout_mode = 2
 max_value = 1.0
 step = 0.01
 
-[node name="AmbianceVolumeContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions" unique_id=605668935]
+[node name="AmbianceVolumeContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/AudioOption" unique_id=605668935]
 layout_mode = 2
 
-[node name="AmbianceVolumeLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions/AmbianceVolumeContainer" unique_id=428279753]
+[node name="AmbianceVolumeLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/AudioOption/AmbianceVolumeContainer" unique_id=428279753]
 layout_mode = 2
 text = "Ambiance Volume"
 
-[node name="AmbianceVolumeSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/SFXOptions/AmbianceVolumeContainer" unique_id=209320268]
+[node name="AmbianceVolumeSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/AudioOption/AmbianceVolumeContainer" unique_id=209320268]
 unique_name_in_owner = true
 layout_mode = 2
 max_value = 1.0
 step = 0.01
 
-[node name="BackButton" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=2106656293 instance=ExtResource("1_k21hy")]
+[node name="KeyBindOption" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=422441077]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="BackButton" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1685558315 instance=ExtResource("1_k21hy")]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Back"
