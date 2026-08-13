@@ -2,8 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://w5flh5toybuo" path="res://Scene/UI/SoundButton.tscn" id="1_k21hy"]
 [ext_resource type="Script" uid="uid://ci6etpyeoa5cx" path="res://Scene/UI/options.gd" id="1_n5iti"]
-[ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="4_20y46"]
-[ext_resource type="AudioStream" uid="uid://u8ojnvnyrglq" path="res://Assets/Sound/Music/leberch-documentary-loop-254398.ogg" id="5_4ehlq"]
 
 [node name="Options" type="CanvasLayer" unique_id=310768543]
 process_mode = 3
@@ -174,14 +172,6 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 text = "Back"
-
-[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1613621855]
-stream = ExtResource("5_4ehlq")
-volume_db = -25.996
-autoplay = true
-bus = &"Music"
-script = ExtResource("4_20y46")
-metadata/_custom_type_script = "uid://cl7vcr5emk84j"
 
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/DisplayOption/DisplayApplyButtton" to="." method="_on_display_apply_buttton_pressed"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

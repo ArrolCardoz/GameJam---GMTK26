@@ -1,5 +1,5 @@
 extends CanvasLayer
-class_name optionsMenu
+class_name OptionsMenu
 @onready var master_volume_slider: HSlider = %MasterVolumeSlider
 @onready var music_volume_slider: HSlider = %MusicVolumeSlider
 @onready var sfx_volume_slider: HSlider = %SFXVolumeSlider
@@ -92,4 +92,5 @@ func _on_display_apply_buttton_pressed() -> void:
 
 
 func _on_back_button_pressed() -> void:
+	SignalHub.emit_open_main_menu()
 	queue_free()

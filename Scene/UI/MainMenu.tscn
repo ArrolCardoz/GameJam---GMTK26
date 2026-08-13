@@ -11,7 +11,7 @@ process_mode = 3
 follow_viewport_enabled = true
 script = ExtResource("1_r6j2u")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=598182805]
+[node name="MainMenuPannel" type="PanelContainer" parent="." unique_id=598182805]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -24,7 +24,7 @@ offset_bottom = 12.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1201497888]
+[node name="MarginContainer" type="MarginContainer" parent="MainMenuPannel" unique_id=1201497888]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 16
@@ -32,47 +32,52 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=654483270]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MainMenuPannel/MarginContainer" unique_id=654483270]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer2" unique_id=114144440]
+[node name="PanelContainer" type="PanelContainer" parent="MainMenuPannel/MarginContainer/VBoxContainer2" unique_id=114144440]
 layout_mode = 2
 theme_type_variation = &"AlternatePanelContainer"
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/PanelContainer" unique_id=20029467]
+[node name="MarginContainer" type="MarginContainer" parent="MainMenuPannel/MarginContainer/VBoxContainer2/PanelContainer" unique_id=20029467]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer2/PanelContainer/MarginContainer" unique_id=85078016]
+[node name="Label" type="Label" parent="MainMenuPannel/MarginContainer/VBoxContainer2/PanelContainer/MarginContainer" unique_id=85078016]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 64
 text = "Patrol"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2" unique_id=1799536984]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenuPannel/MarginContainer/VBoxContainer2" unique_id=1799536984]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Start" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=2106656293 instance=ExtResource("2_doa1c")]
+[node name="Start" parent="MainMenuPannel/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=2106656293 instance=ExtResource("2_doa1c")]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Start"
 
-[node name="Tutorial" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=805308536 instance=ExtResource("2_doa1c")]
+[node name="Tutorial" parent="MainMenuPannel/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=805308536 instance=ExtResource("2_doa1c")]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Tutorial"
 
-[node name="Controls" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=289030600 instance=ExtResource("2_doa1c")]
+[node name="Controls" parent="MainMenuPannel/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=289030600 instance=ExtResource("2_doa1c")]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Controls"
 
-[node name="Quit" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=222708553 instance=ExtResource("2_doa1c")]
+[node name="Options" parent="MainMenuPannel/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1905595700 instance=ExtResource("2_doa1c")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Options"
+
+[node name="Quit" parent="MainMenuPannel/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=222708553 instance=ExtResource("2_doa1c")]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Quit"
@@ -90,7 +95,8 @@ bus = &"Music"
 script = ExtResource("4_oc4j8")
 metadata/_custom_type_script = "uid://cl7vcr5emk84j"
 
-[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/Start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/Tutorial" to="." method="_on_tutorial_pressed"]
-[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/Controls" to="." method="_on_controls_pressed"]
-[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="MainMenuPannel/MarginContainer/VBoxContainer2/VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="MainMenuPannel/MarginContainer/VBoxContainer2/VBoxContainer/Tutorial" to="." method="_on_tutorial_pressed"]
+[connection signal="pressed" from="MainMenuPannel/MarginContainer/VBoxContainer2/VBoxContainer/Controls" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="MainMenuPannel/MarginContainer/VBoxContainer2/VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="MainMenuPannel/MarginContainer/VBoxContainer2/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

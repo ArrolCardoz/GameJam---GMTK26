@@ -1,5 +1,5 @@
 extends CanvasLayer
-class_name Tutorial
+class_name TutorialMenu
 @onready var tutorial_collection: Control = %TutorialCollection
 @onready var previous: Button = %Previous
 @onready var next: Button = %Next
@@ -21,6 +21,7 @@ func _on_next_pressed() -> void:
 		update_pages()
 		button_click_sfx.play_random()
 	else:
+		SignalHub.emit_open_main_menu()
 		queue_free()
 
 
