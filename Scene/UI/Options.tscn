@@ -92,6 +92,22 @@ theme_override_constants/separation = 8
 unique_name_in_owner = true
 layout_mode = 2
 
+[node name="DisplayOptionButton" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/DisplayOption" unique_id=1411871650]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 1
+item_count = 2
+popup/item_0/text = "Windowed"
+popup/item_0/id = 0
+popup/item_1/text = "Fullscreen"
+popup/item_1/id = 1
+
+[node name="DisplayApplyButtton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/DisplayOption" unique_id=1755948508]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Apply"
+
 [node name="AudioOption" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1996229543]
 unique_name_in_owner = true
 visible = false
@@ -166,3 +182,6 @@ autoplay = true
 bus = &"Music"
 script = ExtResource("4_20y46")
 metadata/_custom_type_script = "uid://cl7vcr5emk84j"
+
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/DisplayOption/DisplayApplyButtton" to="." method="_on_display_apply_buttton_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
