@@ -21,7 +21,7 @@ func _on_next_pressed() -> void:
 		update_pages()
 		button_click_sfx.play_random()
 	else:
-		SignalHub.emit_open_main_menu()
+		SignalHub.emit_option_back_pressed()
 		queue_free()
 
 

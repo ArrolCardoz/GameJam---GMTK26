@@ -92,5 +92,5 @@ func _on_display_apply_buttton_pressed() -> void:
 
 
 func _on_back_button_pressed() -> void:
-	SignalHub.emit_open_main_menu()
+	SignalHub.emit_option_back_pressed()
 	queue_free()

@@ -5,9 +5,9 @@ const OPTIONS:PackedScene = preload("uid://bdc5p3mjx4hr8")
 @onready var main_menu_pannel: PanelContainer = $MainMenuPannel
 
 func _ready() -> void:
-	SignalHub.open_main_menu.connect(on_open_main_menu)
+	SignalHub.option_back_pressed.connect(on_option_back_pressed)
 
-func on_open_main_menu()->void:
+func on_option_back_pressed()->void:
 	main_menu_pannel.visible=true
 
 func _on_start_pressed() -> void:

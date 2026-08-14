@@ -101,10 +101,11 @@ popup/item_0/id = 0
 popup/item_1/text = "Fullscreen"
 popup/item_1/id = 1
 
-[node name="DisplayApplyButtton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/DisplayOption" unique_id=1755948508]
+[node name="DisplayApplyButtton" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/DisplayOption" unique_id=268426164 instance=ExtResource("1_k21hy")]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Apply"
+metadata/_custom_type_script = "uid://dhhevua4g7jt6"
 
 [node name="AudioOption" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1996229543]
 unique_name_in_owner = true

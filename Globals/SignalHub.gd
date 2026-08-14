@@ -96,9 +96,9 @@ signal update_checkpoint_pointer(new_zone:Vector2)
 func emit_update_checkpoint_pointer(new_zone:Vector2)->void:
 	update_checkpoint_pointer.emit(new_zone)
 
-signal open_main_menu()
-func emit_open_main_menu()->void:
-	open_main_menu.emit()
+signal option_back_pressed()
+func emit_option_back_pressed()->void:
+	option_back_pressed.emit()
 #------------------------MiniGame------------------------------------
 signal curr_rect_size(size: Rect2i,pos:Vector2i)
 func emit_curr_rect_size(size: Rect2i,pos:Vector2i)->void:

@@ -12,16 +12,20 @@ var _modulate_tween:Tween
 var _buttton_original_pos:Array[Vector2]
 var _buttons:Array[Button]
 
-@onready var button_click_sfx: AudioStreamPlayerComponent = $ButtonClickSfx
+const OPTIONS:PackedScene = preload("uid://bdc5p3mjx4hr8")
+
 @onready var resume: Button = %Resume
 @onready var controls: Button = %Controls
 @onready var main_menu: Button = %MainMenu
 @onready var back_ground: Panel = %BackGround
+@onready var options: Button = %Options
+@onready var options_back_ground: Panel = %OptionsBackGround
 
 func _ready() -> void:
-	_buttons=[resume,controls,main_menu]
+	_buttons=[resume,controls,options,main_menu]
 	_buttton_original_pos.resize(_buttons.size())
 	SignalHub.esc_pressed.connect(on_esc_pressed)
+	SignalHub.option_back_pressed.connect(on_option_back_pressed)
 	init_menu()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -89,7 +93,6 @@ func reset_tween()->void:
 
 
 func _on_resume_pressed() -> void:
-	button_click_sfx.play_random()
 	on_esc_pressed()
 
 
@@ -99,6 +102,14 @@ func _on_main_menu_pressed() -> void:
 
 
 func _on_controls_pressed() -> void:
-	button_click_sfx.play_random()
 	visible=false
 	%ControlsUI.visible=true
+
+
+func _on_options_pressed() -> void:
+	var option_instance:OptionsMenu=OPTIONS.instantiate()
+	get_tree().current_scene.add_child(option_instance)
+	options_back_ground.visible=true
+
+func on_option_back_pressed()->void:
+	options_back_ground.visible=false

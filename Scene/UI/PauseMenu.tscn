@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://btaant8tisysb"]
 
 [ext_resource type="Script" uid="uid://3qv2hi5xeayu" path="res://Scene/UI/pauseMenu.gd" id="1_eod5q"]
+[ext_resource type="PackedScene" uid="uid://w5flh5toybuo" path="res://Scene/UI/SoundButton.tscn" id="2_g2egt"]
 [ext_resource type="PackedScene" uid="uid://biamjntqog4cr" path="res://Scene/UI/ControlsUi.tscn" id="2_vya51"]
-[ext_resource type="AudioStream" uid="uid://cgus77toh1v1p" path="res://Assets/Sound/SFX/ButtonClick/GAMEVideo_Pressing SNES Start Button 4_RogueWaves_SuperCart.wav" id="3_nrejw"]
-[ext_resource type="Script" uid="uid://cl7vcr5emk84j" path="res://Scene/Sound/audioStreamPlayerComponent.gd" id="4_g2egt"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1410402844]
 process_mode = 3
@@ -46,7 +45,7 @@ offset_bottom = 38.5
 grow_vertical = 2
 theme_override_constants/separation = 16
 
-[node name="Resume" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=1669966863]
+[node name="Resume" parent="MarginContainer/Panel/HBoxContainer" unique_id=2106656293 instance=ExtResource("2_g2egt")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 custom_maximum_size = Vector2(-1, 55.79)
@@ -55,7 +54,7 @@ offset_transform_enabled = true
 theme_override_font_sizes/font_size = 42
 text = "Resume"
 
-[node name="Controls" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=171085932]
+[node name="Controls" parent="MarginContainer/Panel/HBoxContainer" unique_id=157377456 instance=ExtResource("2_g2egt")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 custom_maximum_size = Vector2(-1, 55.79)
@@ -64,7 +63,16 @@ offset_transform_enabled = true
 theme_override_font_sizes/font_size = 42
 text = "Controls"
 
-[node name="MainMenu" type="Button" parent="MarginContainer/Panel/HBoxContainer" unique_id=1123255209]
+[node name="Options" parent="MarginContainer/Panel/HBoxContainer" unique_id=829008455 instance=ExtResource("2_g2egt")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+custom_maximum_size = Vector2(-1, 55.79)
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 42
+text = "Options"
+
+[node name="MainMenu" parent="MarginContainer/Panel/HBoxContainer" unique_id=1084546822 instance=ExtResource("2_g2egt")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 custom_maximum_size = Vector2(-1, 55.79)
@@ -73,20 +81,23 @@ offset_transform_enabled = true
 theme_override_font_sizes/font_size = 42
 text = "MainMenu"
 
+[node name="OptionsBackGround" type="Panel" parent="." unique_id=1540325722]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
 [node name="ControlsUI" parent="." unique_id=1290249243 node_paths=PackedStringArray("_parent") instance=ExtResource("2_vya51")]
 unique_name_in_owner = true
 visible = false
 _parent = NodePath("..")
 
-[node name="ButtonClickSfx" type="AudioStreamPlayer" parent="." unique_id=495571001]
-stream = ExtResource("3_nrejw")
-pitch_scale = 0.9
-script = ExtResource("4_g2egt")
-streams = Array[AudioStream]([ExtResource("3_nrejw")])
-min_pitch = 0.9
-max_pitch = 1.1
-metadata/_custom_type_script = "uid://cl7vcr5emk84j"
-
 [connection signal="pressed" from="MarginContainer/Panel/HBoxContainer/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="MarginContainer/Panel/HBoxContainer/Controls" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/HBoxContainer/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="MarginContainer/Panel/HBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
