@@ -11,6 +11,8 @@ var _button_tween:Tween
 var _modulate_tween:Tween
 var _buttton_original_pos:Array[Vector2]
 var _buttons:Array[Button]
+var _using_options:bool=false
+
 
 const OPTIONS:PackedScene = preload("uid://bdc5p3mjx4hr8")
 
@@ -29,7 +31,7 @@ func _ready() -> void:
 	init_menu()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if(event.is_action_pressed("Esc")):
+	if(event.is_action_pressed("Esc")and not _using_options):
 		on_esc_pressed()
 		get_tree().root.set_input_as_handled()
 
@@ -110,6 +112,8 @@ func _on_options_pressed() -> void:
 	var option_instance:OptionsMenu=OPTIONS.instantiate()
 	get_tree().current_scene.add_child(option_instance)
 	options_back_ground.visible=true
+	_using_options=true
 
 func on_option_back_pressed()->void:
 	options_back_ground.visible=false
+	_using_options=false

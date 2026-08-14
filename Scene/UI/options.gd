@@ -17,12 +17,14 @@ class_name OptionsMenu
 @onready var display_option_button: OptionButton = %DisplayOptionButton
 @onready var display_apply_buttton: Button = %DisplayApplyButtton
 
+
 enum DISPLAY_MODE{
 	WINDOWED=0,
 	FULLSCREEN=1
 }
 func _ready() -> void:
 	update_audio_display()
+	set_current_window_mode()
 	master_volume_slider.value_changed.connect(on_audio_slider_changed.bind("Master"))
 	music_volume_slider.value_changed.connect(on_audio_slider_changed.bind("Music"))
 	sfx_volume_slider.value_changed.connect(on_audio_slider_changed.bind("SFX"))
@@ -76,8 +78,8 @@ func set_current_window_mode()->void:
 	var mode:DisplayServer.WindowMode= DisplayServer.window_get_mode()
 	match mode:
 		DisplayServer.WindowMode.WINDOW_MODE_FULLSCREEN:
-			display_option_button.selected=DISPLAY_MODE.WINDOWED
-		DisplayServer.WindowMode.WINDOW_MODE_FULLSCREEN:
+			display_option_button.selected=DISPLAY_MODE.FULLSCREEN
+		DisplayServer.WindowMode.WINDOW_MODE_WINDOWED:
 			display_option_button.selected=DISPLAY_MODE.WINDOWED
 
 
