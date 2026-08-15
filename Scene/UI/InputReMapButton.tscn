@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://foo5hx8t5c3h"]
+
+[ext_resource type="Script" uid="uid://b457q8lknopw6" path="res://Scene/UI/inputReMapButton.gd" id="1_jg1yk"]
+
+[node name="InputReMapButton" type="Button" unique_id=173695982]
+offset_right = 10.0
+offset_bottom = 8.0
+script = ExtResource("1_jg1yk")

@@ -12,7 +12,7 @@ class_name OptionsMenu
 
 @onready var display_option: HBoxContainer = %DisplayOption
 @onready var audio_option: VBoxContainer = %AudioOption
-@onready var key_bind_option: HBoxContainer = %KeyBindOption
+@onready var key_bind_option: VBoxContainer = %KeyBindOption
 
 @onready var display_option_button: OptionButton = %DisplayOptionButton
 @onready var display_apply_buttton: Button = %DisplayApplyButtton

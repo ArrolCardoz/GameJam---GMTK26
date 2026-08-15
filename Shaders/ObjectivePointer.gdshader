@@ -31,7 +31,7 @@ void fragment() {
 	vec4 final_radius=vec4(_ring_color.rgb,final_circle*_ring_color.a);
 
 	//Arrow
-		vec2 uv = UV * 2.0 - 1.0;
+	vec2 uv = UV * 2.0 - 1.0;
 
 	//ROTATION LOGIC
 	float rads = _rotation_degrees*TAU;
@@ -46,9 +46,9 @@ void fragment() {
 	uv = rotation_matrix * uv;
 
 	// pulsing effect
-	float pulse = sin(TIME * pulse_speed) * 0.1 + 0.9;
-	bool is_arrow = (uv.x > _arrow_base && uv.x < _arrow_head)
-	 		&& (abs(uv.y) < (_arrow_head - uv.x) * _arrow_width);
+	float pulse=sin(TIME* pulse_speed)*0.1 + 0.9;
+	bool is_arrow = (uv.x>_arrow_base && uv.x<_arrow_head)
+	 		&& (abs(uv.y)< (_arrow_head-uv.x)* _arrow_width);
 	vec3 final_arrow_color=min(vec3(_arrow_color * pulse),vec3(1.));
 	vec4 final_arrow = vec4(final_arrow_color,float(is_arrow));
 	COLOR=mix(final_radius,final_arrow,final_arrow.a);

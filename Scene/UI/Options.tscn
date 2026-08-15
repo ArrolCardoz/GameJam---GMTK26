@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://w5flh5toybuo" path="res://Scene/UI/SoundButton.tscn" id="1_k21hy"]
 [ext_resource type="Script" uid="uid://ci6etpyeoa5cx" path="res://Scene/UI/options.gd" id="1_n5iti"]
+[ext_resource type="PackedScene" uid="uid://foo5hx8t5c3h" path="res://Scene/UI/InputReMapButton.tscn" id="3_4u4bl"]
 
 [node name="Options" type="CanvasLayer" unique_id=310768543]
 process_mode = 3
@@ -88,6 +89,7 @@ theme_override_constants/separation = 8
 
 [node name="DisplayOption" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=792889410]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 
 [node name="DisplayOptionButton" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/DisplayOption" unique_id=1411871650]
@@ -103,6 +105,7 @@ popup/item_1/id = 1
 
 [node name="DisplayApplyButtton" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/DisplayOption" unique_id=268426164 instance=ExtResource("1_k21hy")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 text = "Apply"
 metadata/_custom_type_script = "uid://dhhevua4g7jt6"
@@ -164,10 +167,21 @@ layout_mode = 2
 max_value = 1.0
 step = 0.01
 
-[node name="KeyBindOption" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=422441077]
+[node name="KeyBindOption" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1460112494]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/KeyBindOption" unique_id=1422504485]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/KeyBindOption/HBoxContainer" unique_id=155905338]
+layout_mode = 2
+text = "Move UP"
+
+[node name="InputReMapButton" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/KeyBindOption/HBoxContainer" unique_id=173695982 instance=ExtResource("3_4u4bl")]
+layout_mode = 2
+size_flags_horizontal = 3
+action = "move_up"
 
 [node name="BackButton" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1685558315 instance=ExtResource("1_k21hy")]
 unique_name_in_owner = true
