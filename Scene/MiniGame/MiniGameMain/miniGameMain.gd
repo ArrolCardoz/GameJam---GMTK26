@@ -75,5 +75,4 @@ func set_energy(i: int) -> void:
 func end_game()->void:
 	var result: int = calculate_score.get_current_score(map_manager._get_map(GameManager._level))
 	SignalHub.emit_mini_game_complete(_goal <= result)
-
 	call_deferred("queue_free")

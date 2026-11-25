@@ -89,7 +89,6 @@ theme_override_constants/separation = 8
 
 [node name="DisplayOption" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=792889410]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 
 [node name="DisplayOptionButton" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/DisplayOption" unique_id=1411871650]
@@ -105,7 +104,6 @@ popup/item_1/id = 1
 
 [node name="DisplayApplyButtton" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/DisplayOption" unique_id=268426164 instance=ExtResource("1_k21hy")]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 text = "Apply"
 metadata/_custom_type_script = "uid://dhhevua4g7jt6"
@@ -169,6 +167,7 @@ step = 0.01
 
 [node name="KeyBindOption" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer" unique_id=1460112494]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer2/VBoxContainer/KeyBindOption" unique_id=1422504485]

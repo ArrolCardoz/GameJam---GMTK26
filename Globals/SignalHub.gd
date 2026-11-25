@@ -76,6 +76,10 @@ signal add_rep()
 func emit_add_rep()->void:
 	add_rep.emit()
 
+signal add_rep_UI()
+func emit_add_rep_UI()->void:
+	add_rep_UI.emit()
+
 signal remove_rep()
 func emit_remove_rep()->void:
 	remove_rep.emit()
