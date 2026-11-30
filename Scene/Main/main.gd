@@ -49,9 +49,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif(event.is_action_pressed("Esc")):
 		SignalHub.emit_esc_pressed()
 		get_tree().root.set_input_as_handled()
-	elif(event.is_action_pressed("Esc")):
-		SignalHub.emit_esc_pressed()
-		get_tree().root.set_input_as_handled()
 	elif(event.is_action_pressed("Testing")):
 		SignalHub.emit_door_generator_destroyed()
 		get_tree().root.set_input_as_handled()
