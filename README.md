@@ -4,6 +4,8 @@
 
 ![Gameplay](Assets/gameplayGIF/GIF_Gameplay.gif)
 
+You can play the current build here: **[Patrol!! - itch.io](https://airall.itch.io/patrol)**
+
 A top-down 2D stealth-puzzle prototype built in **Godot 4** with **GDScript** for GMTK Game Jam 2026.
 You sneak through a patrolled facility, keep a countdown from running out, and solve a small tile-placement
 puzzle at electric boxes to shut down power and take out the door generators that keep the exit locked.
