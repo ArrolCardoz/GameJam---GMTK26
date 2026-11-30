@@ -1,6 +1,8 @@
 # GMTK26 – Patrol (Godot 4 Game Jam Prototype)
+
 # Theme - Count Down
-![Gameplay](assets/gameplayGIF/GIF_Gameplay.gif)
+
+![Gameplay](Assets/gameplayGIF/GIF_Gameplay.gif)
 
 A top-down 2D stealth-puzzle prototype built in **Godot 4** with **GDScript** for GMTK Game Jam 2026.
 You sneak through a patrolled facility, keep a countdown from running out, and solve a small tile-placement
@@ -9,11 +11,11 @@ puzzle at electric boxes to shut down power and take out the door generators tha
 > **Status: game jam prototype / work in progress.** The core systems are in place and interact with each other,
 > but the project is not polished and has known bugs (see [Known Issues](#known-issues--technical-debt)).
 
->**Submission Note:** Withdrawn from GMTK Game Jam 2026 due to an export issue that prevented the project from being packaged into a playable build.
+> **Submission Note:** Withdrawn from GMTK Game Jam 2026 due to an export issue that prevented the project from being packaged into a playable build.
 
->**Development Note:** The tile-placement mini-game was originally developed as a standalone prototype before the jam and was subsequently integrated into this project
+> **Development Note:** The tile-placement mini-game was originally developed as a standalone prototype before the jam and was subsequently integrated into this project
 
-![Minigame](assets/gameplayGIF/GIF_MiniGame_Gameplay.gif)
+![Minigame](Assets/gameplayGIF/GIF_MiniGame_Gameplay.gif)
 
 ---
 
@@ -39,15 +41,15 @@ The goal is to reach the **end gate**. The gate is locked until **every door gen
 **Core loop**
 
 1. **Move and avoid enemies.** Patrolling enemies follow routes between checkpoints. If one has line of sight to you,
-   you lose a point of *reputation* (you start with 3). Losing all of it is a game over.
-2. **Beat the clock.** A 60-second countdown runs continuously. Reaching the next *checkpoint post*, in order,
+   you lose a point of _reputation_ (you start with 3). Losing all of it is a game over.
+2. **Beat the clock.** A 60-second countdown runs continuously. Reaching the next _checkpoint post_, in order,
    resets it. Running out of time is a game over. Returning to the first checkpoint also restores one reputation.
 3. **Grab energy drinks.** A vending machine dispenses soda. Drinking one gives a temporary movement-speed boost
    (x1.75 for 10 seconds). Soda is also the "key" for the electric-box puzzle.
 4. **Solve the electric-box puzzle.** Using an electric box opens a tile-based mini-game. Beat the score goal with a soda in
    your inventory and the nearby electrified stations are shut off for a cooldown, and nearby enemies are drawn to
    investigate the box.
-5. **Destroy the door generators.** A special variant of the electric box, the *door generator*, is destroyed with the same
+5. **Destroy the door generators.** A special variant of the electric box, the _door generator_, is destroyed with the same
    puzzle. Once all of them are gone, the end gate opens and reaching it wins the game.
 
 Supporting mechanics: **security cameras** (a 4-feed camera view), **safe zones** (brief immunity to detection), a
@@ -69,17 +71,17 @@ The mini-game is a grid of tiles loaded from a text file (see [Level format](#le
 
 ## Controls
 
-| Action | Input |
-| --- | --- |
-| Move | `W` `A` `S` `D` |
-| Use station / pick up item | `E` |
-| Use held item (drink soda) | `F` |
-| Drop held item | `Q` |
-| Pause / back out of a menu | `Esc` |
-| Place tile (mini-game) | Left mouse button |
-| Remove tile (mini-game) | Right mouse button |
-| Finish mini-game | `Enter` or `E` |
-| Reset mini-game level | `R` |
+| Action                     | Input              |
+| -------------------------- | ------------------ |
+| Move                       | `W` `A` `S` `D`    |
+| Use station / pick up item | `E`                |
+| Use held item (drink soda) | `F`                |
+| Drop held item             | `Q`                |
+| Pause / back out of a menu | `Esc`              |
+| Place tile (mini-game)     | Left mouse button  |
+| Remove tile (mini-game)    | Right mouse button |
+| Finish mini-game           | `Enter` or `E`     |
+| Reset mini-game level      | `R`                |
 
 Debug keys currently left in the project: `1` (reset the countdown), `2` (extend the countdown) and `K`
 (destroy a door generator). These should be removed or put behind a debug flag for release.
@@ -118,12 +120,12 @@ between scenes.
 
 ### Autoloads (global singletons)
 
-| Autoload | Responsibility |
-| --- | --- |
-| `SignalHub` | Central event bus. All cross-system events (checkpoints, reputation, mini-game start and finish, game over, camera and file UI) are declared here, each with an `emit_*` helper. Systems subscribe to the hub instead of to each other. |
-| `GameManager` | Holds the list of mini-game levels and builds a level's `TileMapLayer` from its text file, including noise-based tile corruption. |
-| `Enums` | Shared enums: tile types, tile property bitmasks, group IDs. |
-| `Constants` | Tile atlas mapping, tile property flags, place and remove energy costs, tile size. |
+| Autoload      | Responsibility                                                                                                                                                                                                                          |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SignalHub`   | Central event bus. All cross-system events (checkpoints, reputation, mini-game start and finish, game over, camera and file UI) are declared here, each with an `emit_*` helper. Systems subscribe to the hub instead of to each other. |
+| `GameManager` | Holds the list of mini-game levels and builds a level's `TileMapLayer` from its text file, including noise-based tile corruption.                                                                                                       |
+| `Enums`       | Shared enums: tile types, tile property bitmasks, group IDs.                                                                                                                                                                            |
+| `Constants`   | Tile atlas mapping, tile property flags, place and remove energy costs, tile size.                                                                                                                                                      |
 
 ### Design patterns used
 
@@ -154,11 +156,13 @@ Player presses Use at an ElectricBox
 ## Systems in Detail
 
 ### Player (`Scene/Player/player.gd`)
+
 `CharacterBody2D` with normalized 8-direction movement, a speed multiplier for the energy-drink buff, and an inventory limited to one item.
 Tracks the nearest usable station and nearby items, and resolves a single "Use" press by choosing the closer of the two.
 Locks movement while using a station or UI, and drives a shader-based goal pointer toward the next checkpoint.
 
 ### Enemies and patrolling
+
 - `PatrolManager` collects `EnemyCheckpoint` markers, sorts them by ID, and spreads enemies evenly around the route at startup.
 - `CommonEnemy` uses `NavigationAgent2D` for pathfinding, walks between checkpoints, pauses at each one, and sweeps its
   detection cone left and right (-60 to +60 degrees) before moving on.
@@ -167,49 +171,55 @@ Locks movement while using a station or UI, and drives a shader-based goal point
   and no wall is in between, one reputation point is removed.
 
 ### Reputation, checkpoints and the clock
+
 - `RepManager`: 3 reputation points, a grace period between hits, and game over at zero.
 - `CheckpointManager`: a 60-second timer, an ordered checkpoint list, and a rotating "next checkpoint" that the goal pointer follows.
 - `SafeZone`: gives the player immunity while inside and for 1 second after leaving.
 
 ### Items
+
 `ItemManager` holds a single item. Items can be picked up, dropped and used. The soda item gives a timed speed buff by multiplying
 and later dividing the player's speed multiplier.
 
 ### Security cameras
+
 The camera station shows four live feeds at once. Each feed is a `SubViewport` that shares the main world's `World2D`, so it
 renders the same scene from different `Camera2D` nodes with no duplicated gameplay.
 
-![Minigame](assets/gameplayGIF/CameraViewports.gif)
+![Minigame](Assets/gameplayGIF/CameraViewports.gif)
 
 ### Mini-game (`Scene/MiniGame/`)
-| Script | Role |
-| --- | --- |
-| `miniGameMain.gd` | Input handling, energy and goal UI, ending the game and reporting the result |
-| `addBlock.gd` / `removeBlock.gd` | Placing and removing tiles with bouncy scale tweens and sound |
-| `calculateScore.gd` | BFS flood fill that counts enclosed cells and paints the "current area" overlay |
-| `mapManager.gd` | Caches one `TileMapLayer` per level |
-| `mapCoordsManager.gd` | Lays out multiple level maps in rows and columns without overlap |
-| `stackLevelComponent.gd` | Creates and attaches a level's map to the scene |
-| `resourceManager.gd` | Tracks energy and score |
+
+| Script                           | Role                                                                            |
+| -------------------------------- | ------------------------------------------------------------------------------- |
+| `miniGameMain.gd`                | Input handling, energy and goal UI, ending the game and reporting the result    |
+| `addBlock.gd` / `removeBlock.gd` | Placing and removing tiles with bouncy scale tweens and sound                   |
+| `calculateScore.gd`              | BFS flood fill that counts enclosed cells and paints the "current area" overlay |
+| `mapManager.gd`                  | Caches one `TileMapLayer` per level                                             |
+| `mapCoordsManager.gd`            | Lays out multiple level maps in rows and columns without overlap                |
+| `stackLevelComponent.gd`         | Creates and attaches a level's map to the scene                                 |
+| `resourceManager.gd`             | Tracks energy and score                                                         |
 
 ### Shaders (`Shaders/`, `Scene/CamLight/`)
-| Shader | Purpose |
-| --- | --- |
-| `ObjectivePointer.gdshader` | Pulsing ring with a rotating arrow, drawn procedurally in the fragment shader |
-| `CurrentArea.gdshader` | Animated scrolling stripes that mark the enclosed score area |
-| `CeilingLight.gdshader`, `light_position.gdshader` | Lighting effects for ceiling and camera lights |
-| `outline.gdshader`, `Mask.gdshader`, `scale.gdshader` | Outline, masking and scale utility effects |
+
+| Shader                                                | Purpose                                                                       |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `ObjectivePointer.gdshader`                           | Pulsing ring with a rotating arrow, drawn procedurally in the fragment shader |
+| `CurrentArea.gdshader`                                | Animated scrolling stripes that mark the enclosed score area                  |
+| `CeilingLight.gdshader`, `light_position.gdshader`    | Lighting effects for ceiling and camera lights                                |
+| `outline.gdshader`, `Mask.gdshader`, `scale.gdshader` | Outline, masking and scale utility effects                                    |
 
 ### Level format
+
 Each mini-game level is a text file in `Resources/MiniGame/LevelText/`. Each character is a tile type from `Enums.TILES_TYPES`:
 
-| Value | Tile |
-| --- | --- |
-| `0` | Empty / invisible placeholder |
-| `1` | Grass (placeable and removable) |
-| `2` | Wall (can become corrupted) |
-| `3` | Corrupted wall |
-| `4` | Current-score overlay |
+| Value | Tile                            |
+| ----- | ------------------------------- |
+| `0`   | Empty / invisible placeholder   |
+| `1`   | Grass (placeable and removable) |
+| `2`   | Wall (can become corrupted)     |
+| `3`   | Corrupted wall                  |
+| `4`   | Current-score overlay           |
 
 A `MiniGameLevel` resource (`Resources/MiniGame/Level/`) links the file with a `number`, `goal` and `corrupt_blocks`.
 `Scene/MiniGame/LevelDesigner/levelDesigner.gd` is an `@tool` script that exports a hand-painted `TileMapLayer` to a level text file from inside the editor.
@@ -265,7 +275,6 @@ This is an honest list of what to fix next. Most of it is a result of the jam ti
 - [ ] Seeded corruption option for reproducible levels and easier testing
 - [ ] Implement Keybinds
 
-
 ---
 
 ## Credits & License
@@ -274,7 +283,7 @@ This is an honest list of what to fix next. Most of it is a result of the jam ti
 - Code licensed under the **MIT License** (see `LICENSE`). Third-party assets remain subject to their respective licenses.
 - **Third-party assets:** this repository contains music, ambience, sound effects and placeholder art.
 - Sprites - Modern_Interiors_Free - https://limezu.itch.io/moderninteriors - res://Assets/
--- Some sprites are made by me and others are from the above asset pack which I recolored it myself to fit the theme
--- The mini games sprites are all made by me.
+  -- Some sprites are made by me and others are from the above asset pack which I recolored it myself to fit the theme
+  -- The mini games sprites are all made by me.
 - Music - https://pixabay.com/music/main-title-documentary-music-195577/ - res://Assets/Sound/Music/
 - SFX - https://sonniss.com/gameaudiogdc/ - res://Assets/Sound/SFX/
